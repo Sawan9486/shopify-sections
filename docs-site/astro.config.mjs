@@ -13,5 +13,8 @@ export default defineConfig({
   build: { inlineStylesheets: 'never' },
   // Plain code blocks in the page's own colours.
   markdown: { syntaxHighlight: false },
+  // Every script and picture stays a file, never inline: the Content-Security-Policy in
+  // vercel.json allows files from this site only.
+  vite: { build: { assetsInlineLimit: 0 } },
   devToolbar: { enabled: false },
 });

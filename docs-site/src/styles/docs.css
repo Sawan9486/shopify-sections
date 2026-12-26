@@ -257,6 +257,32 @@ code {
   display: block;
 }
 
+.looks__sample {
+  line-height: 1.3;
+}
+
+.looks__sample--xl {
+  font-family: var(--display);
+  font-size: var(--text-xl);
+}
+
+.looks__sample--lg {
+  font-family: var(--display);
+  font-size: var(--text-lg);
+}
+
+.looks__sample--md {
+  font-size: var(--text-md);
+}
+
+.looks__sample--base {
+  font-size: var(--text-base);
+}
+
+.looks__sample--sm {
+  font-size: var(--text-sm);
+}
+
 .files {
   padding: 0;
   list-style: none;
@@ -482,6 +508,7 @@ figcaption {
 }
 
 .swatches__chip {
+  width: 100%;
   height: 3.5rem;
   border: 1px solid var(--line-strong);
   border-radius: 2px;

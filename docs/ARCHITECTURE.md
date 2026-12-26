@@ -383,6 +383,7 @@ Validation in Liquid: if `columns.size` ≠ `column_units.size`, or rows aren't 
 - No inline event handlers. One small inline guard script (no user data inside except the escaped deadline values via `| json`).
 - `localStorage` / `sessionStorage` wrapped in try/catch; store only unit preference and dismissal flags.
 - External links `rel="noopener"`.
+- The docs site sends its security headers from `vercel.json`. Its Content-Security-Policy allows files from the site itself and nothing inline, so scripts and styles stay in files; `pnpm docs:check` refuses inline code.
 - The store password and any CLI token live in `.env` only; they are never printed in test logs or screenshots.
 - Nothing ships to the storefront from npm.
 - Demo store uses Bogus Gateway only; labelled "Demo store: no real orders".

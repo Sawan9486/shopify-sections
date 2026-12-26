@@ -20,7 +20,7 @@ const type = [
   <ul class="swatches">
     {
       colours.map(([name, value]) => (
-        <li><span class="swatches__chip" style={`background: var(--${name})`} /><code>--{name}</code><span>{value}</span></li>
+        <li><svg class="swatches__chip" aria-hidden="true"><rect width="100%" height="100%" fill={value} /></svg><code>--{name}</code><span>{value}</span></li>
       ))
     }
   </ul>
@@ -30,7 +30,7 @@ const type = [
       type.map(([token, use, sample]) => (
         <div>
           <dt>{use}<code>{token}</code></dt>
-          <dd style={`font-size: var(${token}); font-family: ${token === '--text-xl' || token === '--text-lg' ? 'var(--display)' : 'var(--text)'}; line-height: 1.3`}>{sample}</dd>
+          <dd class={`looks__sample ${token.replace('--text-', 'looks__sample--')}`}>{sample}</dd>
         </div>
       ))
     }

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Check the built docs site (pnpm docs:build first): every setting of every section is in its
-// page, every internal link and file exists, the pages carry one small script and no more, every
+// page, every internal link and file exists, the pages carry one small script and nothing inline, every
 // recording is complete with a poster of its own, and the store's password is nowhere in the
 // output, except on the demo page when PUBLIC_DEMO_STORE_PASSWORD says so.
 import { createHash } from 'node:crypto';
@@ -65,6 +65,8 @@ for (const [file, html] of pages) {
     if (!found) problems.push(`${where} doesn't exist`);
   }
   const scripts = html.match(/<script\b/g)?.length ?? 0;
+  if (/<script\b(?![^>]*\ssrc=)|<style\b|<[^>]*\s(?:style|on[a-z]+)=/.test(html))
+    problems.push(`${path.relative(dist, file)} has inline code, which the site's policy blocks`);
   if (scripts > 1) problems.push(`${path.relative(dist, file)} has ${scripts} scripts`);
 }
 
