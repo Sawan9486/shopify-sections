@@ -1,0 +1,49 @@
+{
+  "name": "shopify-section-pack",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Six Online Store 2.0 sections that drop into any Shopify theme.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "packageManager": "pnpm@12.23.0",
+  "scripts": {
+    "themes:fetch": "node scripts/fetch-dawn.mjs",
+    "sync": "node scripts/sync.mjs",
+    "dev:witherod": "node scripts/dev.mjs witherod",
+    "dev:dawn": "node scripts/dev.mjs dawn",
+    "check": "node scripts/check.mjs",
+    "check:hex": "node scripts/check-hex.mjs",
+    "lint": "eslint . && prettier --check . && tsc -p tsconfig.json && node scripts/check-hex.mjs",
+    "format": "node scripts/format.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "size": "node scripts/size.mjs",
+    "e2e": "playwright test",
+    "install-section": "node scripts/install-section.mjs",
+    "package": "node scripts/package.mjs",
+    "products:build": "node scripts/build-products.mjs",
+    "products:validate": "node scripts/validate-products.mjs",
+    "schema-to-md": "node scripts/schema-to-md.mjs",
+    "docs:build": "pnpm --dir docs-site build",
+    "docs:check": "node scripts/check-docs.mjs",
+    "check:public": "node scripts/check-public.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.66.0",
+    "@shopify/cli": "5.2.8",
+    "@shopify/prettier-plugin-liquid": "1.11.9",
+    "@types/node": "26.6.12",
+    "eslint": "10.17.0",
+    "globals": "17.15.0",
+    "happy-dom": "21.0.4",
+    "lighthouse": "13.9.0",
+    "prettier": "3.10.3",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

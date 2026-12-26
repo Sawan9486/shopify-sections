@@ -1,0 +1,61 @@
+{
+  "section_pack": {
+    "general": {
+      "close": "Close",
+      "loading": "Adding…",
+      "error": "Something went wrong. Please try again."
+    },
+    "sticky_atc": {
+      "added": "Added to cart",
+      "region": "Buy {{ title }}",
+      "variant": "Option",
+      "sold_out_suffix": "(sold out)",
+      "busy": "The shop is busy. Wait a moment and try again."
+    },
+    "size_guide": {
+      "units": "Units",
+      "this_piece": "This piece",
+      "title": "{{ name }}: sizes",
+      "editor_none": "Size guide: this product has no size guide, so shoppers see nothing here.",
+      "editor_invalid": "Size guide: check this product's guide. It needs columns, one unit per column, and rows with one value per column. Shoppers see nothing here."
+    },
+    "bundle": {
+      "count": "{{ picked }} of {{ total }} picked",
+      "pick": "Add to bundle: {{ title }}",
+      "pick_short": "Add to bundle",
+      "quantity": "{{ title }}: how many",
+      "one_more": "One more {{ title }}",
+      "one_less": "One less {{ title }}",
+      "remove": "Remove {{ title }}",
+      "slot_empty": "Empty slot {{ number }}",
+      "just_sold_out": "{{ title }} just sold out. Pick {{ count }} more.",
+      "sold_out": "Sold out",
+      "sold_out_suffix": "(sold out)",
+      "show_picks": "Your picks",
+      "subtotal": "Subtotal",
+      "saving": "You save (est.)",
+      "total": "Total (est.)",
+      "applied_in_cart": "Discount applied in cart",
+      "added": "{{ count }} pieces added. The cart takes off {{ discount }}.",
+      "added_plain": "{{ count }} pieces added. The cart shows the final price.",
+      "editor_empty": "Bundle builder: choose a collection with products in the section settings."
+    },
+    "faq": {
+      "expand_all": "Expand all",
+      "collapse_all": "Collapse all"
+    },
+    "countdown": {
+      "region": "Announcement",
+      "dismiss": "Dismiss announcement",
+      "units": "d h m s",
+      "editor_date": "Check the dates: each must be YYYY-MM-DD, with an optional HH:MM (24-hour). A date that can't be read is left out.",
+      "editor_zone": "The time zone override isn't a known zone name, so the zone from the list is used.",
+      "editor_expired": "The last date has passed. Shoppers no longer see this bar.",
+      "date_format": "%a %-d %b",
+      "time_format": "%-l:%M %P"
+    },
+    "trust_badges": {
+      "label": "Good to know"
+    }
+  }
+}

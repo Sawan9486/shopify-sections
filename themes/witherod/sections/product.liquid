@@ -1,0 +1,396 @@
+{% comment %}
+  Product (DESIGN.md 8): exhibition-catalogue layout. Gallery 7 columns (main image 4:5,
+  thumbnails below on desktop, swipe on mobile); details 5 columns, sticky on desktop.
+  Details: title, price, glaze swatches (radio inputs), other options as text radios,
+  quantity, Add to cart, then a ruled caption block of specs from metafields, then the
+  description.
+
+  The form is a standard POST to routes.cart_add_url with the variant id, so it works
+  without JavaScript (a <noscript> select replaces the radios). product-form.js removes that
+  select where a section swap has made it a real field, and keeps the
+  price, ?variant=, image, availability and sold-out marks in step with the radios.
+{% endcomment %}
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  assign form_id = 'ProductForm-' | append: section.id
+  assign media_count = product.media.size
+-%}
+<div class="product page-width" data-section="{{ section.id }}">
+  <div class="product__gallery gallery" data-gallery>
+    <ul class="gallery__slides" role="list" data-gallery-slides>
+      {%- for media in product.media -%}
+        {%- liquid
+          assign is_current = false
+          if variant.featured_media.id == media.id
+            assign is_current = true
+          elsif variant.featured_media == blank and forloop.first
+            assign is_current = true
+          endif
+        -%}
+        <li
+          class="gallery__slide{% if is_current %} is-current{% endif %}"
+          data-media-id="{{ media.id }}"
+        >
+          {% render 'photo',
+            image: media.preview_image,
+            alt: media.alt,
+            sizes: '(min-width: 64em) 55vw, 100vw',
+            eager: forloop.first
+          %}
+        </li>
+      {%- else -%}
+        <li class="gallery__slide is-current">
+          {% render 'photo', sizes: '(min-width: 64em) 55vw, 100vw' %}
+        </li>
+      {%- endfor -%}
+    </ul>
+    {%- if media_count > 1 -%}
+      <ul class="gallery__thumbs" role="list">
+        {%- for media in product.media -%}
+          <li>
+            <button
+              class="gallery__thumb"
+              type="button"
+              data-gallery-thumb="{{ media.id }}"
+              aria-label="{{ 'product.show_image' | t: number: forloop.index, total: media_count }}"
+              {% if variant.featured_media.id == media.id or variant.featured_media == blank and forloop.first %}
+                aria-current="true"
+              {% endif %}
+            >
+              {{ media.preview_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}
+            </button>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+
+  <div class="product__details">
+    <div class="product__sticky">
+      <h1 class="product__title">{{ product.title | escape }}</h1>
+      <div class="product__price" data-price aria-live="polite">
+        {% render 'price', price: variant.price, compare_at: variant.compare_at_price %}
+      </div>
+
+      <variant-picker
+        class="product__picker"
+        data-form="{{ form_id }}"
+        data-add="{{ 'product.add_to_cart' | t }}"
+        data-sold-out="{{ 'general.sold_out' | t }}"
+        data-unavailable="{{ 'product.unavailable' | t }}"
+      >
+        {%- unless product.has_only_default_variant -%}
+          {%- for option in product.options_with_values -%}
+            {%- assign option_index = forloop.index0 -%}
+            {%- assign option_name = option.name | downcase -%}
+            <fieldset class="product__option{% if option_name == 'glaze' %} swatches{% else %} choices{% endif %}">
+              <legend class="field__label">
+                {{ option.name | escape }}:
+                <span class="product__option-value" data-option-value="{{ option_index }}">
+                  {{- option.selected_value | escape -}}
+                </span>
+              </legend>
+              {%- for value in option.values -%}
+                {%- liquid
+                  assign input_id = section.id | append: '-' | append: option_index | append: '-' | append: forloop.index0
+                  assign input_name = section.id | append: '-option-' | append: option_index
+                  assign sold_out = false
+                  unless value.available
+                    assign sold_out = true
+                  endunless
+                -%}
+                {%- if option_name == 'glaze' -%}
+                  {% render 'swatch',
+                    name: input_name,
+                    value: value.name,
+                    glaze: value.name,
+                    id: input_id,
+                    index: option_index,
+                    checked: value.selected,
+                    sold_out: sold_out
+                  %}
+                {%- else -%}
+                  {% render 'choice',
+                    name: input_name,
+                    value: value.name,
+                    id: input_id,
+                    index: option_index,
+                    checked: value.selected,
+                    sold_out: sold_out
+                  %}
+                {%- endif -%}
+              {%- endfor -%}
+            </fieldset>
+          {%- endfor -%}
+        {%- else -%}
+          {%- if product.variants.first.title != 'Default Title' -%}
+            <p class="product__single text-sm">{{ product.variants.first.title | escape }}</p>
+          {%- endif -%}
+        {%- endunless -%}
+        <script type="application/json" data-variants>
+          [
+            {%- for v in product.variants -%}
+              {
+                "id": {{ v.id }},
+                "options": {{ v.options | json }},
+                "available": {{ v.available | json }},
+                "price": {% capture price_html %}{% render 'price', price: v.price, compare_at: v.compare_at_price %}{% endcapture %}{{ price_html | strip | json }},
+                "mediaId": {{ v.featured_media.id | default: 'null' }}
+              }{% unless forloop.last %},{% endunless %}
+            {%- endfor -%}
+          ]
+        </script>
+      </variant-picker>
+
+      {%- comment -%} The size guide itself is the sp-size-guide section; this opens it. {%- endcomment -%}
+      {%- if product.metafields.custom.size_guide.value != blank -%}
+        <button
+          class="button button--text product__size-guide"
+          type="button"
+          aria-haspopup="dialog"
+          data-size-guide-open
+        >
+          {% render 'icon', name: 'ruler' %}
+          {{ 'product.size_guide' | t }}
+        </button>
+        <noscript>
+          <style>
+            /* Must match nothing once scripts run: see the note in sp-size-guide.liquid. */
+            variant-picker:not(:defined) ~ .product__size-guide {
+              display: none;
+            }
+          </style>
+        </noscript>
+      {%- endif -%}
+
+      <form
+        class="product__form"
+        id="{{ form_id }}"
+        action="{{ routes.cart_add_url }}"
+        method="post"
+        enctype="multipart/form-data"
+        data-product-form
+      >
+        <input type="hidden" name="id" value="{{ variant.id }}" data-variant-id>
+        <noscript>
+          <div class="field">
+            <label class="field__label" for="{{ form_id }}-select">{{ 'product.options' | t }}</label>
+            <select class="field__select" id="{{ form_id }}-select" name="id">
+              {%- for v in product.variants -%}
+                <option
+                  value="{{ v.id }}"
+                  {% if v == variant %}
+                    selected
+                  {% endif %}
+                  {% unless v.available %}
+                    disabled
+                  {% endunless %}
+                >
+                  {{ v.title | escape }} · {{ v.price | money }}
+                  {%- unless v.available %} · {{ 'general.sold_out' | t }}{% endunless %}
+                </option>
+              {%- endfor -%}
+            </select>
+          </div>
+        </noscript>
+        {%- assign quantity_id = 'Quantity-' | append: section.id -%}
+        {% render 'quantity-stepper', id: quantity_id %}
+        <button
+          class="button product__add"
+          type="submit"
+          name="add"
+          data-add-button
+          {% unless variant.available %}
+            disabled
+          {% endunless %}
+        >
+          {%- if variant.available -%}
+            {{- 'product.add_to_cart' | t -}}
+          {%- else -%}
+            {{- 'general.sold_out' | t -}}
+          {%- endif -%}
+        </button>
+      </form>
+
+      {%- liquid
+        assign capacity = product.metafields.custom.capacity_ml.value
+        assign dimensions = product.metafields.custom.dimensions_cm.value
+        assign care = product.metafields.custom.care.value
+      -%}
+      <dl class="product__specs">
+        {%- if capacity -%}
+          {%- assign oz = capacity | divided_by: 29.5735 | round -%}
+          <div class="product__spec">
+            <dt>{{ 'product.capacity' | t }}</dt>
+            <dd class="tabular">{{ 'product.capacity_value' | t: oz: oz, ml: capacity }}</dd>
+          </div>
+        {%- endif -%}
+        {%- if dimensions != blank -%}
+          <div class="product__spec">
+            <dt>{{ 'product.dimensions' | t }}</dt>
+            <dd class="tabular">{{ dimensions | escape }}</dd>
+          </div>
+        {%- endif -%}
+        {%- if variant.weight > 0 -%}
+          <div class="product__spec">
+            <dt>{{ 'product.weight' | t }}</dt>
+            <dd class="tabular">{{ variant.weight | weight_with_unit: 'g' }}</dd>
+          </div>
+        {%- endif -%}
+        {%- if care != blank -%}
+          <div class="product__spec">
+            <dt>{{ 'product.care' | t }}</dt>
+            <dd>{{ care | escape }}</dd>
+          </div>
+        {%- endif -%}
+      </dl>
+
+      {%- if product.description != blank -%}
+        <div class="product__description prose">{{ product.description }}</div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+<script src="{{ 'product-form.js' | asset_url }}" type="module" defer></script>
+
+{% stylesheet %}
+  .product {
+    display: grid;
+    gap: var(--space-6);
+    padding-top: var(--space-5);
+  }
+  .gallery__slides {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 100%;
+    gap: var(--gutter);
+    padding: 0;
+    margin: 0 calc(-1 * var(--page-margin));
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .gallery__slide {
+    scroll-snap-align: start;
+  }
+  .gallery__thumbs {
+    display: none;
+  }
+  .product__sticky {
+    display: grid;
+    gap: var(--space-5);
+  }
+  .product__title {
+    font-size: var(--text-xl);
+  }
+  .product__price .price__regular {
+    font-size: var(--text-md);
+  }
+  .product__picker {
+    display: grid;
+    gap: var(--space-5);
+  }
+  .product__option {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .product__option-value {
+    font-weight: 400;
+  }
+  .choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .choices legend {
+    margin-bottom: var(--space-2);
+  }
+  .product__form {
+    display: grid;
+    gap: var(--space-4);
+  }
+  .product__add {
+    width: 100%;
+  }
+  .product__size-guide {
+    justify-self: start;
+    padding-inline: 0;
+  }
+  .product__specs {
+    display: grid;
+    border-top: 1px solid var(--line);
+  }
+  .product__spec {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: var(--space-4);
+    padding-block: var(--space-2);
+    border-bottom: 1px solid var(--line);
+    font-size: var(--text-sm);
+  }
+  .product__spec dt {
+    color: var(--ink-soft);
+  }
+  .product__spec dd {
+    margin: 0;
+  }
+  @media (min-width: 64em) {
+    .product {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      column-gap: var(--space-8);
+      align-items: start;
+    }
+    .gallery__slides {
+      display: block;
+      margin: 0;
+      overflow: visible;
+    }
+    .gallery__slide:not(.is-current) {
+      display: none;
+    }
+    .gallery__thumbs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      padding: 0;
+      margin-top: var(--space-3);
+      list-style: none;
+    }
+    .gallery__thumb {
+      width: 4.5rem;
+      aspect-ratio: 4 / 5;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-1);
+      background: var(--oat);
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .gallery__thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .gallery__thumb[aria-current='true'] {
+      border-color: var(--ink);
+      box-shadow: inset 0 0 0 1px var(--ink);
+    }
+    .product__sticky {
+      position: sticky;
+      top: calc(4rem + var(--space-5));
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:general.product",
+  "settings": [],
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  }
+}
+{% endschema %}

@@ -1,0 +1,161 @@
+{% comment %}
+  Styleguide part 8b: kraft tag, badges, firing-log table (with highlight and empty state),
+  dialog (static copy plus a live one) and status messages.
+{% endcomment %}
+{%- capture table -%}
+  <table>
+    <caption>Mugs and cups: sizes</caption>
+    <thead>
+      <tr>
+        <th scope="col">Piece</th>
+        <th scope="col" class="num"><span>Capacity</span> (ml)</th>
+        <th scope="col" class="num"><span>Height</span> (cm)</th>
+        <th scope="col" class="num"><span>Width</span> (cm)</th>
+        <th scope="col" class="num"><span class="firing-log__wrap">Width with handle (cm)</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="is-highlight">
+        <th scope="row">Everyday Mug {%- render 'badge', type: 'this_piece' %}</th>
+        <td class="num">355</td>
+        <td class="num">9.5</td>
+        <td class="num">8.5</td>
+        <td class="num">11.5</td>
+      </tr>
+      <tr>
+        <th scope="row">Big Morning Mug</th>
+        <td class="num">475</td>
+        <td class="num">11</td>
+        <td class="num">9</td>
+        <td class="num">12.5</td>
+      </tr>
+      <tr>
+        <th scope="row">Espresso Cup</th>
+        <td class="num">90</td>
+        <td class="num">6</td>
+        <td class="num">6.5</td>
+        <td class="num">8.5</td>
+      </tr>
+      <tr>
+        <th scope="row">Handleless Tumbler</th>
+        <td class="num">300</td>
+        <td class="num">10</td>
+        <td class="num">8</td>
+        <td class="num">8</td>
+      </tr>
+      <tr>
+        <th scope="row">Seconds Mug</th>
+        <td class="num">355</td>
+        <td class="num">9.5</td>
+        <td class="num">8.5</td>
+        <td class="num">11.5</td>
+      </tr>
+    </tbody>
+  </table>
+{%- endcapture -%}
+
+<section class="sg sg--roomy page-width" id="sg-components" aria-labelledby="sg-components-title">
+  <div class="sg__head">
+    <span class="sg__number">08b</span>
+    <h2 id="sg-components-title">Tags, table, dialog</h2>
+  </div>
+
+  <div class="sg-split">
+    <div>
+      <h3 class="sg__sub">Kraft tag</h3>
+      <div class="sg-cluster">
+        {% render 'kraft-tag', label: 'Total (est.)', value: '$88.40' %}
+        {% render 'kraft-tag', label: 'Choose any three from this shelf.', value: 'The 15% comes off in your cart.' %}
+      </div>
+
+      <h3 class="sg__sub">Badges</h3>
+      <div class="sg-cluster">
+        {% render 'badge', type: 'next_kiln' %}
+        {% render 'badge', type: 'seconds' %}
+        {% render 'badge', type: 'sold_out' %}
+        {% render 'badge', type: 'this_piece' %}
+      </div>
+
+      <h3 class="sg__sub">Status messages</h3>
+      <div class="sg-matrix">
+        <p class="status status--success">
+          {%- render 'icon', name: 'check' -%}
+          <span>{{ 'section_pack.sticky_atc.added' | t }}</span>
+        </p>
+        <p class="status status--error">
+          {%- render 'icon', name: 'circle-alert' -%}
+          <span>{{ 'section_pack.general.error' | t }}</span>
+        </p>
+      </div>
+    </div>
+
+    <div>
+      <h3 class="sg__sub">Firing-log table</h3>
+      <div class="firing-log" role="region" aria-label="Mugs and cups: sizes" tabindex="0">
+        {{ table }}
+      </div>
+      <p class="sg__note">Capacity is filled to the brim. Handmade: each piece varies by up to 5%.</p>
+
+      <h3 class="sg__sub">Table, empty</h3>
+      <p class="firing-log__empty">No size guide for this piece yet.</p>
+    </div>
+  </div>
+
+  <h3 class="sg__sub">Dialog</h3>
+  <div class="sg-split">
+    <div class="sg-matrix">
+      <p class="sg__note">
+        Native dialog in the top layer: focus moves to the title, Tab stays inside, Escape or the backdrop closes it,
+        and focus returns to the button.
+      </p>
+      <div>
+        <button type="button" class="button button--text" data-dialog-open="sg-dialog">
+          {%- render 'icon', name: 'ruler' -%}
+          Size guide
+        </button>
+      </div>
+    </div>
+    <div class="dialog dialog--static" role="group" aria-label="Dialog, static copy">
+      <div class="dialog__header">
+        <p class="dialog__title h-lg">Mugs and cups: sizes</p>
+        <span class="button button--text dialog__close" aria-hidden="true">
+          {%- render 'icon', name: 'x' -%}
+        </span>
+      </div>
+      <div class="dialog__body">
+        <p class="sg__note">Capacity is filled to the brim. Handmade: each piece varies by up to 5%.</p>
+      </div>
+    </div>
+  </div>
+
+  <dialog class="dialog" id="sg-dialog" aria-labelledby="sg-dialog-title" data-scroll-lock>
+    <div class="dialog__header">
+      <h2 class="dialog__title" id="sg-dialog-title" tabindex="-1" data-dialog-title>Mugs and cups: sizes</h2>
+      <button
+        type="button"
+        class="button button--text dialog__close"
+        data-dialog-close
+        aria-label="{{ 'accessibility.close' | t }}"
+      >
+        {%- render 'icon', name: 'x' -%}
+      </button>
+    </div>
+    <div class="dialog__body">
+      <div class="firing-log" role="region" aria-label="Mugs and cups: sizes table" tabindex="0">
+        {{
+          table
+          | replace: '<caption>Mugs and cups: sizes</caption>',
+            '<caption class="visually-hidden">Mugs and cups: sizes</caption>'
+        }}
+      </div>
+      <p class="sg__note">Capacity is filled to the brim. Handmade: each piece varies by up to 5%.</p>
+    </div>
+  </dialog>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.styleguide.components",
+  "settings": []
+}
+{% endschema %}

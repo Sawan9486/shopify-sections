@@ -1,0 +1,64 @@
+{% comment %}
+  Styleguide part 4: spacing scale, radius samples and the two shadows.
+{% endcomment %}
+<section class="sg sg--tight page-width" id="sg-space" aria-labelledby="sg-space-title">
+  <div class="sg__head">
+    <span class="sg__number">04</span>
+    <h2 id="sg-space-title">Spacing, radius, shadow</h2>
+  </div>
+
+  <div class="sg-split">
+    <div>
+      <h3 class="sg__sub">Spacing, 4px base</h3>
+      <ul class="sg-space" role="list">
+        {%- assign steps = '4,8,12,16,24,32,48,64,96,128' | split: ',' -%}
+        {%- for px in steps -%}
+          <li>
+            <code>--space-{{ forloop.index }}</code>
+            <span class="tabular">{{ px }}</span>
+            <span class="sg-space__bar" style="--bar: var(--space-{{ forloop.index }});"></span>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+    <div>
+      <h3 class="sg__sub">Radius: nothing above 6px</h3>
+      <ul class="sg-shapes" role="list">
+        <li class="sg-shape">
+          <span class="sg-shape__box" style="border-radius: var(--radius-0);"></span>
+          <span><code>--radius-0</code> 0 · photos, bands</span>
+        </li>
+        <li class="sg-shape">
+          <span class="sg-shape__box" style="border-radius: var(--radius-1);"></span>
+          <span><code>--radius-1</code> 2px · buttons, inputs</span>
+        </li>
+        <li class="sg-shape">
+          <span class="sg-shape__box" style="border-radius: var(--radius-2);"></span>
+          <span><code>--radius-2</code> 6px · dialog, cards</span>
+        </li>
+      </ul>
+
+      <h3 class="sg__sub">Shadow: two levels only</h3>
+      <ul class="sg-shapes" role="list">
+        <li class="sg-shape">
+          <span class="sg-shape__box sg-shape__box--shadow" style="box-shadow: var(--shadow-1);"></span>
+          <span><code>--shadow-1</code> sticky bar, casts up</span>
+        </li>
+        <li class="sg-shape">
+          <span
+            class="sg-shape__box sg-shape__box--shadow"
+            style="box-shadow: var(--shadow-2); border-radius: var(--radius-2);"
+          ></span>
+          <span><code>--shadow-2</code> dialog only</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.styleguide.space",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,22 @@
+---
+// A short silent loop. It doesn't play by itself: the poster shows until someone presses play.
+// The browser takes the first file it can play: WebM, or else the MP4 copy.
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+import { ROOT } from '../../../scripts/lib/env.mjs';
+import { link } from '../lib/site.js';
+const { name, label } = Astro.props;
+const has = (file) => existsSync(path.join(ROOT, 'docs-site/public/media/loops', file));
+---
+
+{
+  has(`${name}.webm`) && (
+    <figure class="loop">
+      <video controls loop muted playsinline preload="none" width="1280" height="800" poster={link(`/media/loops/${name}.jpg`)} aria-label={label}>
+        <source src={link(`/media/loops/${name}.webm`)} type="video/webm" />
+        {has(`${name}.mp4`) && <source src={link(`/media/loops/${name}.mp4`)} type="video/mp4" />}
+      </video>
+      <figcaption>{label}</figcaption>
+    </figure>
+  )
+}

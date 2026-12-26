@@ -1,0 +1,103 @@
+{% comment %}
+  Studio page, part 1 (DESIGN.md 8): long-form story beside a firing-log timeline.
+  The story is a rich text setting (DEMO_DATA.md 1), so the page works before its content
+  is pasted into the admin; the timeline is one block per year.
+{% endcomment %}
+<div class="studio-story page-width">
+  <div class="studio-story__text">
+    <p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>
+    <h1>{% render 'tidy-lines', text: section.settings.heading %}</h1>
+    <div class="prose studio-story__body">{{ section.settings.story }}</div>
+  </div>
+  {%- if section.blocks.size > 0 -%}
+    <div class="studio-story__log firing-log">
+      <table>
+        <caption>
+          {{ section.settings.timeline_heading | escape }}
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'studio.year' | t }}</th>
+            <th scope="col">{{ 'studio.entry' | t }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {%- for block in section.blocks -%}
+            <tr {{ block.shopify_attributes }}>
+              <th scope="row" class="tabular">{{ block.settings.year | escape }}</th>
+              <td>{{ block.settings.entry | escape }}</td>
+            </tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+    </div>
+  {%- endif -%}
+</div>
+
+{% stylesheet %}
+  .studio-story {
+    display: grid;
+    gap: var(--space-7);
+    padding-top: var(--space-7);
+  }
+  .studio-story__text {
+    display: grid;
+    gap: var(--space-4);
+  }
+  .studio-story__body {
+    font-size: var(--text-md);
+    font-weight: 400;
+    line-height: var(--leading-body);
+  }
+  .studio-story__log td {
+    white-space: normal;
+  }
+  @media (min-width: 64em) {
+    .studio-story {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      column-gap: var(--space-8);
+      align-items: start;
+    }
+    .studio-story__log {
+      margin-top: var(--space-9);
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.studio_story.name",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "t:sections.studio_story.eyebrow", "default": "Since 2019" },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.studio_story.heading",
+      "default": "The shed in West Asheville"
+    },
+    {
+      "type": "richtext",
+      "id": "story",
+      "label": "t:sections.studio_story.story",
+      "default": "<p>June and Teo met in 2017 at a community clay studio in Asheville, both on the Tuesday night wheel. June kept throwing mugs. Teo kept testing glazes on the backs of June's failures.</p><p>In 2019 they bought a used electric kiln and fired it in June's garage. The first batch was forty mugs. Eleven survived. They sold the eleven at a craft fair and spent the money on better shelves.</p><p>In 2021 they moved into a shed behind a house in West Asheville. It has a concrete floor, one big window and enough power for two kilns. In 2024 they added a small gas kiln for the reduction glazes: Tenmoku, Iron Red, Creek Celadon.</p><p>Everything is made here, by the two of them. They fire about every three weeks. When a kiln opens, the pieces go online that week. When they sell out, the next kiln is the next chance.</p>"
+    },
+    {
+      "type": "text",
+      "id": "timeline_heading",
+      "label": "t:sections.studio_story.timeline_heading",
+      "default": "Firing log"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "year",
+      "name": "t:sections.studio_story.year",
+      "settings": [
+        { "type": "text", "id": "year", "label": "t:sections.studio_story.year", "default": "2019" },
+        { "type": "text", "id": "entry", "label": "t:sections.studio_story.entry", "default": "First kiln." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "t:sections.studio_story.name" }]
+}
+{% endschema %}

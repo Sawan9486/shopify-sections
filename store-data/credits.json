@@ -1,0 +1,173 @@
+{
+  "note": "Every photo in store-data/images/ is listed here: file, what it is for, author, source page and licence. Unsplash photos are under the Unsplash License (not Unsplash+); Pexels photos under the Pexels License. Product photos are cropped to 4:5.",
+  "images": [
+    {
+      "file": "everyday-mug.jpg",
+      "use": "Everyday Mug",
+      "author": "Annie Spratt",
+      "source": "https://unsplash.com/photos/n42ogaQn32o",
+      "licence": "Unsplash License"
+    },
+    {
+      "file": "big-morning-mug.jpg",
+      "use": "Big Morning Mug",
+      "author": "Tom Crew",
+      "source": "https://unsplash.com/photos/vu0lyZYeseY",
+      "licence": "Unsplash License"
+    },
+    {
+      "file": "espresso-cups-pair.jpg",
+      "use": "Espresso Cups, Pair",
+      "author": "sareh Askarzadeh",
+      "source": "https://unsplash.com/photos/7FdGXKejOE0",
+      "licence": "Unsplash License"
+    },
+    {
+      "file": "handleless-tumbler.jpg",
+      "use": "Handleless Tumbler",
+      "author": "cafeconcetto",
+      "source": "https://unsplash.com/photos/4fXPCj0_828",
+      "licence": "Unsplash License"
+    },
+    {
+      "file": "cereal-bowl.jpg",
+      "use": "Cereal Bowl",
+      "author": "Tom Crew",
+      "source": "https://unsplash.com/photos/Mz__0nr1AM8",
+      "licence": "Unsplash License"
+    },
+    {
+      "file": "noodle-bowl.jpg",
+      "use": "Noodle Bowl",
+      "author": "Lynnsey Schneider",
+      "source": "https://unsplash.com/photos/pP1hJErzGBw",
+      "licence": "Unsplash License"
+    },
+    {
+      "file": "wide-serving-bowl.jpg",
+      "use": "Wide Serving Bowl",
+      "author": "Tom Crew",
+      "source": "https://unsplash.com/photos/YA2E3d7a9Wo",
+      "licence": "Unsplash License"
+    },
+    {
+      "file": "dinner-plate.jpg",
+      "use": "Dinner Plate",
+      "author": "No Revisions",
+      "source": "https://unsplash.com/photos/Pu0sndkokuA",
+      "licence": "Unsplash License"
+    },
+    {
+      "file": "side-plate.jpg",
+      "use": "Side Plate",
+      "author": "No Revisions",
+      "source": "https://unsplash.com/photos/MMkqz915eZ0",
+      "licence": "Unsplash License"
+    },
+    {
+      "file": "ring-dish.jpg",
+      "use": "Ring Dish",
+      "author": "Tamara Harhai",
+      "source": "https://unsplash.com/photos/NgLO-4P2uok",
+      "licence": "Unsplash License"
+    },
+    {
+      "file": "bud-vase.jpg",
+      "use": "Bud Vase",
+      "author": "Sixteen Miles Out",
+      "source": "https://unsplash.com/photos/aFvxASlms2A",
+      "licence": "Unsplash License"
+    },
+    {
+      "file": "bottle-vase.jpg",
+      "use": "Bottle Vase",
+      "author": "Tom Crew",
+      "source": "https://unsplash.com/photos/iUFS1GCpEbk",
+      "licence": "Unsplash License"
+    },
+    {
+      "file": "hanging-planter.jpg",
+      "use": "Hanging Planter",
+      "author": "Lydia Mailloux",
+      "source": "https://unsplash.com/photos/_2CRxjjNrZw",
+      "licence": "Unsplash License"
+    },
+    {
+      "file": "footed-planter.jpg",
+      "use": "Footed Planter with Saucer",
+      "author": "Anna Manson",
+      "source": "https://unsplash.com/photos/4-liDCxOd-Y",
+      "licence": "Unsplash License"
+    },
+    {
+      "file": "pour-over-dripper.jpg",
+      "use": "Pour-Over Dripper",
+      "author": "Madeline Liu",
+      "source": "https://unsplash.com/photos/ed4DYzyS96s",
+      "licence": "Unsplash License"
+    },
+    {
+      "file": "seconds-mug.jpg",
+      "use": "Seconds Mug",
+      "author": "Diana Light",
+      "source": "https://unsplash.com/photos/u_jt9A7FADk",
+      "licence": "Unsplash License"
+    },
+    {
+      "file": "home-hero.jpg",
+      "use": "Home page top photo",
+      "author": "Katja Vogt",
+      "source": "https://unsplash.com/photos/CipURjPCXOo",
+      "licence": "Unsplash License"
+    },
+    {
+      "file": "studio-wheel.jpg",
+      "use": "Studio: hands at the wheel",
+      "author": "Laura Tommasina",
+      "source": "https://unsplash.com/photos/5fO9grtkVYo",
+      "licence": "Unsplash License"
+    },
+    {
+      "file": "studio-shelves.jpg",
+      "use": "Studio: shelves",
+      "author": "Manki Kim",
+      "source": "https://unsplash.com/photos/ZOeyUJB6t_Y",
+      "licence": "Unsplash License"
+    },
+    {
+      "file": "home-pick-any-3.jpg",
+      "use": "Home: Pick any 3 band",
+      "author": "Kimberly Ruano",
+      "source": "https://unsplash.com/photos/65KdUEmnYvE",
+      "licence": "Unsplash License"
+    },
+    {
+      "file": "collection-how-we-glaze.jpg",
+      "use": "Collection: shaping and glazing note",
+      "author": "Andy Kelly",
+      "source": "https://unsplash.com/photos/P21tYLUo_PI",
+      "licence": "Unsplash License"
+    },
+    {
+      "file": "product-how-its-made.jpg",
+      "use": "Product: How it's made",
+      "author": "Lindsey Elsey",
+      "source": "https://unsplash.com/photos/fmuykMXH-dY",
+      "licence": "Unsplash License"
+    },
+    {
+      "file": "bundle-kiln-shelf.jpg",
+      "use": "Pick any 3 page: shelf of cups",
+      "author": "sq lim",
+      "source": "https://unsplash.com/photos/zTKs8sngOpQ",
+      "licence": "Unsplash License"
+    },
+    {
+      "file": "404-cracked-bowl.jpg",
+      "use": "404 page",
+      "author": "Phil Hearing",
+      "source": "https://unsplash.com/photos/A1O5lTQRim8",
+      "licence": "Unsplash License"
+    }
+  ]
+}

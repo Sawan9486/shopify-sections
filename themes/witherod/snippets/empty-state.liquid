@@ -1,0 +1,21 @@
+{%- doc -%}
+  Empty state with a specific next step.
+  Text params use escape_once: `t` output is already HTML-escaped, and escaping it again
+  printed "Here&#39;s" on the page. Raw strings are still escaped.
+
+  @param {string} title - Heading text
+  @param {string} [text] - One or two sentences
+  @param {string} [button_label] - Button text
+  @param {string} [button_url] - Button link
+  @param {string} [heading_tag] - h2 (default) or h3
+{%- enddoc -%}
+{%- assign tag = heading_tag | default: 'h2' -%}
+<div class="empty-state">
+  <{{ tag }} class="empty-state__title">{{ title | escape_once }}</{{ tag }}>
+  {%- if text != blank -%}
+    <p class="prose">{{ text | escape_once }}</p>
+  {%- endif -%}
+  {%- if button_label != blank and button_url != blank -%}
+    <a class="button" href="{{ button_url }}">{{ button_label | escape_once }}</a>
+  {%- endif -%}
+</div>

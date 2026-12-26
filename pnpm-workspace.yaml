@@ -1,0 +1,8 @@
+packages:
+  - docs-site
+minimumReleaseAgeExclude:
+  - '@paulirish/trace_engine@0.0.72'
+  - '@shopify/cli@5.2.8'
+  - lighthouse@13.9.0
+allowBuilds:
+  esbuild: false

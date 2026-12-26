@@ -1,0 +1,10 @@
+---
+import Docs from '../layouts/Docs.astro';
+import { link } from '../lib/site.js';
+---
+
+<Docs title="Page not found" description="This page doesn't exist.">
+  <h1>That page isn't here</h1>
+  <p class="lead">The address may have changed. All six sections are listed on the overview.</p>
+  <p><a href={link('/')}>Go to the overview</a></p>
+</Docs>

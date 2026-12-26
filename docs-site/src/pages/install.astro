@@ -1,0 +1,82 @@
+---
+import Docs from '../layouts/Docs.astro';
+import { REPO, link, sections } from '../lib/site.js';
+---
+
+<Docs title="Install" description="Copy a section into your theme by hand or with one command, and add its text keys.">
+  <h1>Install</h1>
+  <p class="lead">Each section is a few files. Try it on a copy of your theme first.</p>
+  <h2>With the helper</h2>
+  <p>You need Node 22.12 or newer, pnpm, and your theme's files on your computer.</p>
+  <ol>
+    <li>
+      <p>Download your theme with Shopify CLI:</p>
+      <pre><code>shopify theme pull --path my-theme</code></pre>
+    </li>
+    <li>
+      <p>In a copy of <a href={REPO} rel="noopener">the repository</a>, install a section into it:</p>
+      <pre><code>pnpm install
+pnpm install-section faq ../my-theme --dry-run
+pnpm install-section faq ../my-theme</code></pre>
+      <p>
+        The dry run only lists the changes. The helper copies the files and adds the text keys your theme doesn't have.
+        It never changes a text you already have.
+      </p>
+    </li>
+    <li>
+      <p>Upload the result as a new, unpublished theme:</p>
+      <pre><code>shopify theme push --path my-theme --unpublished</code></pre>
+    </li>
+    <li><p>Open the theme editor, choose <strong>Add section</strong>, and pick the section by its name.</p></li>
+  </ol>
+  <h2>By hand</h2>
+  <ol>
+    <li>
+      <p>
+        In your Shopify admin, open <strong>Online Store &gt; Themes</strong>, make a copy of your theme, and choose
+        <strong>Edit code</strong> on the copy.
+      </p>
+    </li>
+    <li>
+      <p>Add the files listed on the section's page to the folders of the same name: sections, snippets and assets.</p>
+    </li>
+    <li>
+      <p>
+        Add the text keys. The texts for shoppers go into <code>locales/en.default.json</code> under
+        <code>section_pack</code>. The labels for the theme editor go into
+        <code>locales/en.default.schema.json</code> under <code>sections</code>. Add them next to what is there; don't
+        replace the file.
+      </p>
+    </li>
+    <li><p>Save, open the theme editor, and add the section.</p></li>
+  </ol>
+  <h2>Section names for the helper</h2>
+  <ul class="files">
+    {sections.map((s) => <li><code>{s.section.replace('sp-', '')}</code> <a href={s.href}>{s.title}</a></li>)}
+  </ul>
+  <h2>What your theme needs</h2>
+  <ul>
+    <li>Online Store 2.0: JSON templates, and sections on every page.</li>
+    <li>
+      Color schemes, the setting type that Dawn and other recent themes use. In a theme without them, Shopify refuses the section
+      file.
+    </li>
+    <li>
+      A class <code>page-width</code> for the page's side margins. If your theme names it differently, add that class in
+      the section files.
+    </li>
+  </ul>
+  <h2>Making it fit</h2>
+  <p>
+    All styles sit in a cascade layer called <code>sp</code>, so any rule in your theme wins without extra weight. Fonts
+    and colours come from the theme. Some details are open as custom properties, for example the line colour:
+  </p>
+  <pre><code>{`.sp-faq {
+  --sp-line: #cccccc;
+}`}</code></pre>
+  <h2>Taking a section out</h2>
+  <p>
+    Remove it in the theme editor, then delete its files. Text keys can stay: nothing uses them. See
+    <a href={link('/')}>the overview</a> for all six.
+  </p>
+</Docs>

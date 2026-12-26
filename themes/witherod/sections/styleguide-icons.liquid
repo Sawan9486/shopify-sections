@@ -1,0 +1,30 @@
+{% comment %}
+  Styleguide part 10: every Lucide icon in use, with its name. The first 16 are the pack set.
+{% endcomment %}
+<section class="sg sg--tight page-width" id="sg-icons" aria-labelledby="sg-icons-title">
+  <div class="sg__head">
+    <span class="sg__number">10</span>
+    <h2 id="sg-icons-title">Icons</h2>
+    <p class="sg__note">
+      Lucide, stroke 1.5, currentColor. The first sixteen ship with the pack; the rest are the theme's.
+    </p>
+  </div>
+  {%- assign names = 'truck,package-check,shield-check,hand,flame,leaf,recycle,refresh-ccw,ruler,clock,map-pin,gift,heart-handshake,droplets,microwave,sprout,chevron-down,x,plus,minus,circle-alert,check,copy,external-link'
+    | split: ','
+  -%}
+  <ul class="sg-icons" role="list">
+    {%- for name in names -%}
+      <li>
+        {%- render 'icon', name: name -%}
+        <code>{{ name }}</code>
+      </li>
+    {%- endfor -%}
+  </ul>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.styleguide.icons",
+  "settings": []
+}
+{% endschema %}

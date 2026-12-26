@@ -1,0 +1,113 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "story": {
+      "type": "studio-story",
+      "settings": {},
+      "blocks": {
+        "y2017": {
+          "type": "year",
+          "settings": {
+            "year": "2017",
+            "entry": "Meet at a community studio. Tuesday wheel night."
+          }
+        },
+        "y2019": {
+          "type": "year",
+          "settings": {
+            "year": "2019",
+            "entry": "First kiln, a used electric, in a garage. 40 mugs in, 11 out."
+          }
+        },
+        "y2021": {
+          "type": "year",
+          "settings": {
+            "year": "2021",
+            "entry": "Move to the West Asheville shed. Second electric kiln."
+          }
+        },
+        "y2024": {
+          "type": "year",
+          "settings": {
+            "year": "2024",
+            "entry": "Small gas kiln for reduction glazes."
+          }
+        },
+        "y2026": {
+          "type": "year",
+          "settings": {
+            "year": "2026",
+            "entry": "31 firings."
+          }
+        }
+      },
+      "block_order": ["y2017", "y2019", "y2021", "y2024", "y2026"]
+    },
+    "photo": {
+      "type": "photo-band",
+      "settings": {}
+    },
+    "quote": {
+      "type": "pull-quote",
+      "settings": {}
+    },
+    "visit": {
+      "type": "studio-visit",
+      "settings": {}
+    },
+    "trust": {
+      "type": "sp-trust-badges",
+      "settings": {
+        "layout": "grid",
+        "columns_desktop": 4,
+        "color_scheme": "scheme-3",
+        "padding_top": 40,
+        "padding_bottom": 40
+      },
+      "blocks": {
+        "b1": {
+          "type": "badge",
+          "settings": {
+            "icon": "map-pin",
+            "heading": "Made in West Asheville",
+            "text": "Thrown, glazed and fired in our own shed."
+          }
+        },
+        "b2": {
+          "type": "badge",
+          "settings": {
+            "icon": "shield-check",
+            "heading": "Lead-free, food-⁠safe glazes",
+            "text": "Mixed in the studio from tested recipes."
+          }
+        },
+        "b3": {
+          "type": "badge",
+          "settings": {
+            "icon": "flame",
+            "heading": "Fired to cone 6",
+            "text": "Stoneware that holds up to daily use."
+          }
+        },
+        "b4": {
+          "type": "badge",
+          "settings": {
+            "icon": "truck",
+            "heading": "Free US shipping over $120",
+            "text": "Flat $8 below that. Ships in 2⁠–⁠4 business days."
+          }
+        }
+      },
+      "block_order": ["b1", "b2", "b3", "b4"]
+    }
+  },
+  "order": ["story", "photo", "quote", "visit", "trust"]
+}

@@ -1,0 +1,129 @@
+{
+  "sections": {
+    "bar": {
+      "type": "sp-announcement-countdown",
+      "settings": {
+        "message": "Order by Fri 15 June, 10:00 am Eastern.",
+        "deadline_date": "2035-06-15",
+        "deadline_time": "10:00",
+        "time_zone": "America/New_York"
+      }
+    },
+    "row": {
+      "type": "sp-trust-badges",
+      "settings": {
+        "heading": "Good to know",
+        "layout": "row"
+      },
+      "blocks": {
+        "b1": {
+          "type": "badge",
+          "settings": {
+            "icon": "map-pin",
+            "heading": "Made in West Asheville",
+            "text": "Thrown, glazed and fired in our own shed."
+          }
+        },
+        "b2": {
+          "type": "badge",
+          "settings": {
+            "icon": "shield-check",
+            "heading": "Lead-free, food-⁠safe glazes",
+            "text": "Mixed in the studio from tested recipes."
+          }
+        },
+        "b3": {
+          "type": "badge",
+          "settings": {
+            "icon": "package-check",
+            "heading": "Arrives broken? We replace it",
+            "text": "Send us a photo within 7 days of delivery."
+          }
+        },
+        "b4": {
+          "type": "badge",
+          "settings": {
+            "icon": "truck",
+            "heading": "Free US shipping over $120",
+            "text": "Flat $8 below that. Ships in 2⁠–⁠4 business days."
+          }
+        }
+      },
+      "block_order": ["b1", "b2", "b3", "b4"]
+    },
+    "grid": {
+      "type": "sp-trust-badges",
+      "settings": {
+        "layout": "grid",
+        "columns_desktop": 4,
+        "color_scheme": "scheme-2"
+      },
+      "blocks": {
+        "b1": {
+          "type": "badge",
+          "settings": {
+            "icon": "shield-check",
+            "heading": "Lead-free, food-⁠safe glazes",
+            "text": "Mixed in the studio from tested recipes."
+          }
+        },
+        "b2": {
+          "type": "badge",
+          "settings": {
+            "icon": "flame",
+            "heading": "Fired to cone 6",
+            "text": "Stoneware that holds up to daily use."
+          }
+        },
+        "b3": {
+          "type": "badge",
+          "settings": {
+            "icon": "package-check",
+            "heading": "Arrives broken? We replace it",
+            "text": "Send us a photo within 7 days of delivery."
+          }
+        },
+        "b4": {
+          "type": "badge",
+          "settings": {
+            "icon": "truck",
+            "heading": "Free US shipping over $120",
+            "text": "Flat $8 below that. Ships in 2⁠–⁠4 business days."
+          }
+        }
+      },
+      "block_order": ["b1", "b2", "b3", "b4"]
+    },
+    "faq": {
+      "type": "sp-faq",
+      "settings": {
+        "heading": "Care questions"
+      },
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Is everything dishwasher safe?",
+            "answer": "<p>Mugs, cups, bowls and plates are dishwasher and microwave safe. Hand wash the Wide Serving Bowl because of its size. Vases and planters aren't meant for the dishwasher.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Can I put it in the oven?",
+            "answer": "<p>Not recommended. Stoneware can crack with sudden temperature changes, and we don't test for oven use.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Why doesn't my mug look exactly like the photo?",
+            "answer": "<p>Every piece is thrown by hand and glazes move in the kiln. Sizes vary by up to 5% and colour varies from piece to piece. We photograph pieces from the same kiln as the ones we ship.</p>"
+          }
+        }
+      },
+      "block_order": ["q1", "q2", "q3"]
+    }
+  },
+  "order": ["bar", "row", "grid", "faq"]
+}

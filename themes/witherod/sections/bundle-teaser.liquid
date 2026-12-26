@@ -1,0 +1,98 @@
+{% comment %}
+  Bundle teaser (DESIGN.md 8): a full-bleed photo of mugs with a text panel that
+  overlaps the photo's lower edge. The panel sits in the page flow (negative margin), so its
+  height never moves the photo.
+{% endcomment %}
+<section class="bundle-teaser section" aria-labelledby="BundleTeaser-{{ section.id }}">
+  {% render 'photo',
+    image: section.settings.image,
+    asset: section.settings.image_asset,
+    asset_widths: '640,960,1440,1920,2560',
+    asset_w: 16,
+    asset_h: 9,
+    position: '45% 50%',
+    alt: section.settings.image_alt,
+    w: 16,
+    h: 9,
+    sizes: '(min-width: 48em) 100vw, 134vw',
+    class: 'bundle-teaser__photo'
+  %}
+  <div class="page-width">
+    <div class="bundle-teaser__panel">
+      <h2 id="BundleTeaser-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+      <p>{{ section.settings.text | escape }}</p>
+      <a class="button" href="{{ section.settings.button_link | default: '/pages/pick-any-3' }}">
+        {{- section.settings.button_label | escape -}}
+      </a>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  /* Phones: a taller crop and less overlap, so the panel leaves the mugs in view. */
+  @media (max-width: 47.99em) {
+    .bundle-teaser__photo {
+      aspect-ratio: 4 / 3 !important; /* over the snippet's inline ratio */
+    }
+  }
+  .bundle-teaser__panel {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-4);
+    position: relative;
+    max-width: 30rem;
+    margin-top: calc(-1 * var(--space-5));
+    padding: var(--space-5);
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-1);
+  }
+  @media (min-width: 48em) {
+    .bundle-teaser__panel {
+      margin-top: calc(-1 * var(--space-7));
+    }
+  }
+  @media (min-width: 64em) {
+    .bundle-teaser__panel {
+      margin-top: calc(-1 * var(--space-9));
+      padding: var(--space-6);
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.bundle_teaser.name",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "t:sections.bundle_teaser.image" },
+    {
+      "type": "text",
+      "id": "image_asset",
+      "label": "t:sections.photo_asset.label",
+      "info": "t:sections.photo_asset.info",
+      "default": "home-pick-any-3"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "t:sections.bundle_teaser.image_alt",
+      "default": "Four handmade mugs on a wooden table in warm light: two green, one amber, one oatmeal."
+    },
+    { "type": "text", "id": "heading", "label": "t:sections.bundle_teaser.heading", "default": "Pick any 3, save 15%" },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:sections.bundle_teaser.text",
+      "default": "Mugs, tumblers, cereal bowls, side plates and bud vases. Mix them however you like."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.bundle_teaser.button_label",
+      "default": "Build a set of three"
+    },
+    { "type": "url", "id": "button_link", "label": "t:sections.bundle_teaser.button_link" }
+  ],
+  "presets": [{ "name": "t:sections.bundle_teaser.name" }]
+}
+{% endschema %}

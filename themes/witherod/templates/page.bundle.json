@@ -1,0 +1,80 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "intro": {
+      "type": "bundle-intro",
+      "settings": {}
+    },
+    "builder": {
+      "type": "sp-bundle-builder",
+      "settings": {
+        "heading": "",
+        "text": "",
+        "collection": "pick-any-3",
+        "products_limit": 12,
+        "bundle_size": 3,
+        "discount_percent": 15,
+        "allow_duplicates": true,
+        "columns_desktop": 3,
+        "columns_mobile": "2",
+        "image_ratio": "portrait",
+        "add_label": "Add 3 pieces to cart",
+        "after_add": "redirect",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "sells-out": {
+      "type": "text-note",
+      "settings": {}
+    },
+    "faq": {
+      "type": "sp-faq",
+      "settings": {
+        "heading": "Questions",
+        "padding_top": 0,
+        "padding_bottom": 0
+      },
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Is everything dishwasher safe?",
+            "answer": "<p>Mugs, cups, bowls and plates are dishwasher and microwave safe. Hand wash the Wide Serving Bowl because of its size. Vases and planters aren't meant for the dishwasher.</p>"
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "How much is shipping?",
+            "answer": "<p>Flat $8 in the US. Free over $120.</p>"
+          }
+        },
+        "q7": {
+          "type": "question",
+          "settings": {
+            "question": "What if it arrives broken?",
+            "answer": "<p>Email a photo of the piece and the box to hello@witherodkiln.example.com within 7 days of delivery. We'll send a replacement or refund you, your choice.</p>"
+          }
+        },
+        "q8": {
+          "type": "question",
+          "settings": {
+            "question": "Can I return something I don't like?",
+            "answer": "<p>Yes, within 30 days, unused. You pay return shipping. We refund the item price once it's back.</p>"
+          }
+        }
+      },
+      "block_order": ["q1", "q5", "q7", "q8"]
+    }
+  },
+  "order": ["intro", "builder", "sells-out", "faq"]
+}

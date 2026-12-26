@@ -1,0 +1,53 @@
+{% comment %}
+  Styleguide part 8: product card default, sold out, seconds and loading skeleton.
+  Built from DEMO_DATA.md values, so it works before the store has products.
+{% endcomment %}
+<section class="sg page-width" id="sg-cards" aria-labelledby="sg-cards-title">
+  <div class="sg__head">
+    <span class="sg__number">08</span>
+    <h2 id="sg-cards-title">Product card</h2>
+    <p class="sg__note">
+      4:5 image (an oat placeholder until the photos arrive), title, price in tabular figures, one meta line. The whole
+      card is one link.
+    </p>
+  </div>
+
+  <div class="sg-cards">
+    {% render 'product-card',
+      title: 'Everyday Mug',
+      price: 3800,
+      meta: '4 glazes · 12 oz (355 ml)',
+      badge: 'next_kiln'
+    %}
+    {% render 'product-card', title: 'Ring Dish', price: 2400, meta: '10 cm across', sold_out: true %}
+    {% render 'product-card', title: 'Seconds Mug', price: 2400, meta: 'Mixed glazes', badge: 'seconds' %}
+    {% render 'product-card', loading: true %}
+  </div>
+
+  <h3 class="sg__sub">Price</h3>
+  <div class="sg-cluster">
+    <div class="sg-state">
+      <span class="sg-state__name">regular</span>
+      {% render 'price', price: 3800 %}
+    </div>
+    <div class="sg-state">
+      <span class="sg-state__name">sale</span>
+      {% render 'price', price: 2400, compare_at: 3800 %}
+    </div>
+    <div class="sg-state">
+      <span class="sg-state__name">varies</span>
+      {% render 'price', price: 4200, from: true %}
+    </div>
+    <div class="sg-state">
+      <span class="sg-state__name">bundle estimate</span>
+      {% render 'price', price: 8840, note: '(est.)' %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.styleguide.cards",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,104 @@
+{%- doc -%}
+  A photo slot at a fixed aspect ratio. With an image: a responsive <img> cropped to the
+  ratio, with width and height set. Without one (no photos chosen yet): a plain oat block
+  of the same size, so a photo drops in later without moving anything (DESIGN.md 7, CLS 0).
+
+  @param {image} [image] - The photo (image_picker setting or product media)
+  @param {number} [w] - Ratio width, default 4
+  @param {number} [h] - Ratio height, default 5
+  @param {string} [sizes] - The img sizes attribute
+  @param {string} [alt] - Alt text; defaults to the image's own alt
+  @param {boolean} [eager] - Load eagerly with high priority (one hero image per page)
+  @param {string} [class] - Extra classes on the wrapper
+  @param {string} [asset] - Fallback when there is no image: a photo kept in the theme's assets as <asset>-<width>.jpg, e.g. "home-hero" for home-hero-640.jpg
+  @param {string} [asset_widths] - The widths that exist for that asset, e.g. "640,960,1200"
+  @param {number} [asset_w] - The asset file's own width ratio (for the img width/height)
+  @param {number} [asset_h] - The asset file's own height ratio
+  @param {string} [position] - CSS object-position for the crop, e.g. "40% 55%"
+  @param {string} [height] - A CSS height that replaces the ratio, e.g. to match the photos beside it. w and h then only set the crop of the image file.
+{%- enddoc -%}
+{%- liquid
+  assign rw = w | default: 4
+  assign rh = h | default: 5
+  assign img_h = 1600 | times: rh | divided_by: rw
+  assign img_alt = alt | default: image.alt | default: ''
+  assign has_photo = false
+  if image or asset != blank
+    assign has_photo = true
+  endif
+  if eager
+    assign load = 'eager'
+  else
+    assign load = 'lazy'
+  endif
+-%}
+<div
+  class="photo{% unless has_photo %} photo--empty{% endunless %}{% if class != blank %} {{ class }}{% endif %}"
+  {% if height != blank %}
+    style="height: {{ height }};"
+  {% else %}
+    style="aspect-ratio: {{ rw }} / {{ rh }};"
+  {% endif %}
+  {% unless has_photo %}
+    aria-hidden="true"
+  {% endunless %}
+>
+  {%- if image -%}
+    {%- if eager -%}
+      {{
+        image
+        | image_url: width: 1600, height: img_h, crop: 'center'
+        | image_tag:
+          widths: '400, 600, 800, 1000, 1200, 1600',
+          sizes: sizes,
+          alt: img_alt,
+          loading: load,
+          fetchpriority: 'high',
+          class: 'photo__img'
+      }}
+    {%- else -%}
+      {{
+        image
+        | image_url: width: 1600, height: img_h, crop: 'center'
+        | image_tag:
+          widths: '400, 600, 800, 1000, 1200, 1600',
+          sizes: sizes,
+          alt: img_alt,
+          loading: load,
+          class: 'photo__img'
+      }}
+    {%- endif -%}
+  {%- elsif asset != blank -%}
+    {%- liquid
+      assign aw = asset_w | default: rw
+      assign ah = asset_h | default: rh
+      assign list = asset_widths | default: '960' | split: ','
+      assign largest = list | last
+      assign src_h = largest | times: ah | divided_by: aw
+      capture srcset
+        for width in list
+          echo asset | append: '-' | append: width | append: '.jpg' | asset_url | append: ' ' | append: width | append: 'w'
+          unless forloop.last
+            echo ', '
+          endunless
+        endfor
+      endcapture
+    -%}
+    <img
+      class="photo__img"
+      src="{{ asset | append: '-' | append: largest | append: '.jpg' | asset_url }}"
+      srcset="{{ srcset }}"
+      sizes="{{ sizes | default: '100vw' }}"
+      width="{{ largest }}"
+      height="{{ src_h }}"
+      alt="{{ img_alt | escape }}"
+      loading="{{ load }}"
+      {% if eager %}
+        fetchpriority="high"
+      {% endif %}
+      {% if position != blank %}
+        style="object-position: {{ position }};"
+      {% endif %}
+    >
+  {%- endif -%}
+</div>

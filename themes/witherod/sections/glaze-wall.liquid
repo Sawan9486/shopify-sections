@@ -1,0 +1,127 @@
+{% comment %}
+  Glaze wall (DESIGN.md 8): the seven glazes as test tiles in one ruled row, dense and small.
+  Each tile links to the "all" collection filtered by its glaze tag (`glaze-<name>`, from the
+  product CSV). Tag URLs (/collections/all/<tag>) work without the Search & Discovery app.
+{% endcomment %}
+<section class="glaze-wall section page-width" aria-labelledby="GlazeWall-{{ section.id }}">
+  <h2 class="section__heading" id="GlazeWall-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+  <ul class="glaze-wall__list" role="list">
+    {%- for block in section.blocks -%}
+      {%- capture token -%}{%- render 'glaze-token', glaze: block.settings.glaze -%}{%- endcapture -%}
+      {%- assign tag = 'glaze-' | append: block.settings.glaze | handleize -%}
+      <li {{ block.shopify_attributes }}>
+        <a class="glaze-wall__tile" href="{{ routes.all_products_collection_url }}/{{ tag }}">
+          <span class="glaze-wall__swatch" style="--swatch: var({{ token | strip }});"></span>
+          <span class="glaze-wall__name">{{ block.settings.glaze | escape }}</span>
+          <span class="glaze-wall__note text-sm text-soft">{{ block.settings.note | escape }}</span>
+        </a>
+      </li>
+    {%- endfor -%}
+  </ul>
+</section>
+
+{% stylesheet %}
+  .glaze-wall__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+  .glaze-wall__list > li {
+    border-bottom: 1px solid var(--line);
+  }
+  .glaze-wall__tile {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: var(--space-3);
+    align-items: start;
+    height: 100%;
+    padding: var(--space-3) var(--space-3) var(--space-3) 0;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .glaze-wall__swatch {
+    grid-row: span 2;
+    position: relative;
+    width: 2rem;
+    aspect-ratio: 4 / 5;
+    background: var(--swatch);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-1);
+  }
+  .glaze-wall__swatch::before {
+    content: '';
+    position: absolute;
+    top: 0.375rem;
+    left: 50%;
+    width: 0.375rem;
+    height: 0.375rem;
+    margin-left: -0.1875rem;
+    border-radius: 50%;
+    background: var(--paper);
+    box-shadow: inset 0 0 0 1px var(--line-strong);
+  }
+  .glaze-wall__name {
+    font-weight: 500;
+  }
+  .glaze-wall__tile:hover .glaze-wall__name {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  @media (min-width: 48em) {
+    .glaze-wall__list {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 64em) {
+    .glaze-wall__list {
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      border-bottom: 1px solid var(--line);
+    }
+    .glaze-wall__list > li {
+      border-bottom: 0;
+    }
+    .glaze-wall__list > li + li {
+      border-left: 1px solid var(--line);
+    }
+    .glaze-wall__list > li + li .glaze-wall__tile {
+      padding-left: var(--space-3);
+    }
+    .glaze-wall__tile {
+      grid-template-columns: 1fr;
+      row-gap: var(--space-2);
+    }
+    .glaze-wall__swatch {
+      grid-row: auto;
+      width: 2.5rem;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.glaze_wall.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.glaze_wall.heading",
+      "default": "Seven glazes, all fired to cone 6"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "glaze",
+      "name": "t:sections.glaze_wall.glaze",
+      "settings": [
+        { "type": "text", "id": "glaze", "label": "t:sections.glaze_wall.glaze", "default": "Shino White" },
+        { "type": "text", "id": "note", "label": "t:sections.glaze_wall.note" }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [{ "name": "t:sections.glaze_wall.name" }]
+}
+{% endschema %}

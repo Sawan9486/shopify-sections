@@ -1,0 +1,318 @@
+{% comment %}
+  Size guide: a button that opens a dialog with the size table of this product, read
+  from a metaobject that a product metafield points to. One table can serve many products.
+  Values are stored once, in cm and ml; sp-size-guide.js converts them for inches and fl oz.
+  No guide on the product: nothing is printed. Any element with data-size-guide-open opens it
+  too, so a theme can put its own button in the product form (trigger style "None").
+  Needs: assets/sp-size-guide.css, assets/sp-size-guide.js.
+{% endcomment %}
+{%- liquid
+  assign ref = section.settings.metafield_ref | split: '.'
+  assign guide = product.metafields[ref[0]][ref[1]].value
+  assign columns = guide.columns.value
+  assign units = guide.column_units.value
+  assign rows = guide.rows.value
+
+  # Every row must have one cell per column, or a number would sit under the wrong heading.
+  assign valid = false
+  if columns.size > 0 and columns.size == units.size and rows.size > 0
+    assign valid = true
+    for row in rows
+      if row.size != columns.size
+        assign valid = false
+      endif
+    endfor
+  endif
+
+  # The row(s) of this product. "Bud Vase, Short" also marks "Bud Vase, Tall": the metafield
+  # belongs to the product, and the product comes in both sizes.
+  assign ref = section.settings.highlight_ref | split: '.'
+  assign highlight = product.metafields[ref[0]][ref[1]].value | downcase | strip
+  assign highlight_family = highlight | split: ',' | first
+  if highlight contains ','
+    assign highlight_family = highlight_family | append: ','
+  endif
+
+  assign dialog_id = 'SizeGuide-' | append: section.id
+-%}
+{%- if valid -%}
+  {{ 'sp-size-guide.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'sp-size-guide.js' | asset_url }}" type="module" defer></script>
+  <sp-size-guide class="sp-size-guide" data-default-unit="{{ section.settings.default_unit }}">
+    {%- if section.settings.trigger_style != 'none' -%}
+      <div class="sp-size-guide__trigger page-width">
+        <button
+          class="{% if section.settings.trigger_style == 'button' %}{{ section.settings.button_class | escape }}{% else %}sp-size-guide__link{% endif %}"
+          type="button"
+          aria-haspopup="dialog"
+          data-size-guide-open
+        >
+          <svg
+            class="sp-size-guide__icon"
+            aria-hidden="true"
+            focusable="false"
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z" /><path d="m14.5 12.5 2-2" /><path d="m11.5 9.5 2-2" /><path d="m8.5 6.5 2-2" /><path d="m17.5 15.5 2-2" />
+          </svg>
+          {{ section.settings.trigger_label | escape }}
+        </button>
+      </div>
+    {%- endif -%}
+
+    <dialog class="sp-size-guide__dialog" id="{{ dialog_id }}" aria-labelledby="{{ dialog_id }}-title">
+      <div class="sp-size-guide__panel">
+        <div class="sp-size-guide__header">
+          <h2 class="sp-size-guide__title h2" id="{{ dialog_id }}-title" tabindex="-1">
+            {{- 'section_pack.size_guide.title' | t: name: guide.name -}}
+          </h2>
+          <button
+            class="sp-size-guide__close"
+            type="button"
+            aria-label="{{ 'section_pack.general.close' | t | escape }}"
+            data-size-guide-close
+          >
+            <svg
+              aria-hidden="true"
+              focusable="false"
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M18 6 6 18" /><path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <fieldset class="sp-size-guide__units">
+          <legend class="sp-size-guide__hidden">{{ 'section_pack.size_guide.units' | t }}</legend>
+          {%- assign unit_values = 'metric,imperial' | split: ',' -%}
+          {%- for unit in unit_values -%}
+            {%- liquid
+              assign unit_label = section.settings.metric_label
+              if unit == 'imperial'
+                assign unit_label = section.settings.imperial_label
+              endif
+            -%}
+            <label class="sp-size-guide__unit">
+              <input
+                class="sp-size-guide__radio"
+                type="radio"
+                name="{{ dialog_id }}-unit"
+                value="{{ unit }}"
+                {% if unit == 'metric' %}
+                  checked
+                {% endif %}
+              >
+              <span>{{ unit_label | escape }}</span>
+            </label>
+          {%- endfor -%}
+        </fieldset>
+        {%- comment -%}
+          Only while the element is unknown to the browser. The theme editor, and themes that swap
+          a section with DOMParser, turn the content of a noscript into real elements: these rules
+          must then match nothing.
+        {%- endcomment -%}
+        <noscript>
+          <style>
+            sp-size-guide:not(:defined) .sp-size-guide__trigger,
+            sp-size-guide:not(:defined) .sp-size-guide__units,
+            sp-size-guide:not(:defined) .sp-size-guide__close {
+              display: none;
+            }
+            sp-size-guide:not(:defined) .sp-size-guide__dialog {
+              display: block;
+              position: static;
+              width: auto;
+              max-width: 100%;
+            }
+          </style>
+        </noscript>
+
+        {%- if section.settings.show_image and guide.measuring_image.value != blank -%}
+          {{-
+            guide.measuring_image.value
+            | image_url: width: 1200
+            | image_tag: loading: 'lazy', widths: '400, 800, 1200', class: 'sp-size-guide__image'
+          -}}
+        {%- endif -%}
+
+        <div class="sp-size-guide__frame">
+          <div class="sp-size-guide__scroller" role="group" aria-labelledby="{{ dialog_id }}-title" tabindex="0">
+            <table class="sp-size-guide__table">
+              <caption class="sp-size-guide__hidden">
+                {{- guide.name | escape -}}
+              </caption>
+              <thead>
+                <tr>
+                  {%- for column in columns -%}
+                    {%- assign unit = units[forloop.index0] -%}
+                    <th
+                      scope="col"
+                      {% if unit == 'cm' or unit == 'ml' %}
+                        class="sp-size-guide__number"
+                      {% endif %}
+                    >
+                      <span
+                        {% if column.size > 10 %}
+                          class="sp-size-guide__long"
+                        {% endif %}
+                      >
+                        {{- column | escape -}}
+                        {%- if unit == 'cm' or unit == 'ml' %}
+                          <span class="sp-size-guide__unit-name"
+                            >(<span data-unit="{{ unit }}">{{ unit }}</span>)</span
+                          >
+                        {%- endif -%}
+                      </span>
+                    </th>
+                  {%- endfor -%}
+                </tr>
+              </thead>
+              <tbody>
+                {%- for row in rows -%}
+                  {%- liquid
+                    assign label = row[0] | downcase
+                    assign is_this = false
+                    if highlight != blank
+                      if label == highlight
+                        assign is_this = true
+                      elsif highlight contains ',' and label contains highlight_family
+                        assign is_this = true
+                      endif
+                    endif
+                  -%}
+                  <tr
+                    {% if is_this %}
+                      class="sp-size-guide__this"
+                    {% endif %}
+                  >
+                    {%- for cell in row -%}
+                      {%- assign unit = units[forloop.index0] -%}
+                      {%- if forloop.first -%}
+                        <th scope="row">
+                          {{ cell | escape }}
+                          {%- if is_this %}
+                            <span class="sp-size-guide__tag">{{ 'section_pack.size_guide.this_piece' | t }}</span>
+                          {%- endif -%}
+                        </th>
+                      {%- elsif unit == 'cm' or unit == 'ml' -%}
+                        <td class="sp-size-guide__number" data-value="{{ cell | escape }}" data-in="{{ unit }}">
+                          {{- cell | escape -}}
+                        </td>
+                      {%- else -%}
+                        <td>{{ cell | escape }}</td>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </tr>
+                {%- endfor -%}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        {%- if guide.notes != blank -%}
+          <div class="sp-size-guide__notes rte">{{ guide.notes | metafield_tag }}</div>
+        {%- endif -%}
+      </div>
+    </dialog>
+  </sp-size-guide>
+{%- elsif request.design_mode -%}
+  <p class="page-width">
+    {%- if guide == blank -%}
+      {{- 'section_pack.size_guide.editor_none' | t -}}
+    {%- else -%}
+      {{- 'section_pack.size_guide.editor_invalid' | t -}}
+    {%- endif -%}
+  </p>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.sp_size_guide.name",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    {
+      "type": "text",
+      "id": "metafield_ref",
+      "label": "t:sections.sp_size_guide.settings.metafield_ref.label",
+      "info": "t:sections.sp_size_guide.settings.metafield_ref.info",
+      "default": "custom.size_guide"
+    },
+    {
+      "type": "text",
+      "id": "highlight_ref",
+      "label": "t:sections.sp_size_guide.settings.highlight_ref.label",
+      "info": "t:sections.sp_size_guide.settings.highlight_ref.info",
+      "default": "custom.size_guide_highlight"
+    },
+    {
+      "type": "text",
+      "id": "trigger_label",
+      "label": "t:sections.sp_size_guide.settings.trigger_label.label",
+      "default": "Size guide"
+    },
+    {
+      "type": "select",
+      "id": "trigger_style",
+      "label": "t:sections.sp_size_guide.settings.trigger_style.label",
+      "info": "t:sections.sp_size_guide.settings.trigger_style.info",
+      "options": [
+        { "value": "link", "label": "t:sections.sp_size_guide.settings.trigger_style.link" },
+        { "value": "button", "label": "t:sections.sp_size_guide.settings.trigger_style.button" },
+        { "value": "none", "label": "t:sections.sp_size_guide.settings.trigger_style.none" }
+      ],
+      "default": "link"
+    },
+    {
+      "type": "text",
+      "id": "button_class",
+      "label": "t:sections.sp_size_guide.settings.button_class.label",
+      "info": "t:sections.sp_size_guide.settings.button_class.info",
+      "default": "button button--secondary"
+    },
+    {
+      "type": "select",
+      "id": "default_unit",
+      "label": "t:sections.sp_size_guide.settings.default_unit.label",
+      "options": [
+        { "value": "imperial", "label": "t:sections.sp_size_guide.settings.default_unit.imperial" },
+        { "value": "metric", "label": "t:sections.sp_size_guide.settings.default_unit.metric" }
+      ],
+      "default": "imperial"
+    },
+    {
+      "type": "text",
+      "id": "metric_label",
+      "label": "t:sections.sp_size_guide.settings.metric_label.label",
+      "default": "cm"
+    },
+    {
+      "type": "text",
+      "id": "imperial_label",
+      "label": "t:sections.sp_size_guide.settings.imperial_label.label",
+      "default": "in"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_image",
+      "label": "t:sections.sp_size_guide.settings.show_image.label",
+      "default": true
+    }
+  ],
+  "presets": [{ "name": "t:sections.sp_size_guide.name" }]
+}
+{% endschema %}

@@ -1,0 +1,31 @@
+/* Colours and type of the docs: the demo shop's palette (docs/DESIGN.md 4 and 5). */
+:root {
+  --paper: #f5efe6;
+  --paper-raised: #fbf8f3;
+  --bisque: #eadfd0;
+  --oat: #d8c9b2;
+  --ink: #2b221d;
+  --ink-soft: #5e5048;
+  --line: #cdbba5;
+  --line-strong: #9b8672;
+  --brick: #9c4426;
+  --brick-press: #7e351c;
+  --rutile: #2f5866;
+
+  --display: 'Fraunces', georgia, serif;
+  --text: 'Instrument Sans', arial, sans-serif;
+  --mono: ui-monospace, 'SF Mono', menlo, consolas, monospace;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-md: 1.1875rem;
+  --text-lg: 1.5rem;
+  --text-xl: 1.875rem;
+}
+
+@media (min-width: 48em) {
+  :root {
+    --text-md: 1.3125rem;
+    --text-lg: 1.75rem;
+    --text-xl: 2.5rem;
+  }
+}

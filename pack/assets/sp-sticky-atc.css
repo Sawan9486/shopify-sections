@@ -1,0 +1,210 @@
+/* Sticky add to cart (sp-sticky-atc.liquid). Everything sits in @layer sp, so any theme rule wins.
+   A theme can tune it without editing this file: --sp-sticky-shadow, --sp-sticky-radius. */
+@layer sp {
+  .sp-sticky-atc {
+    display: block;
+  }
+
+  .sp-sticky-atc__bar {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    /* Low on purpose: headers, cart drawers, notices and cookie banners stay above it. */
+    z-index: 2;
+    visibility: hidden;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    border-radius: var(--sp-sticky-radius, 0);
+    background: rgb(var(--color-background, 255 255 255));
+    color: rgb(var(--color-foreground, 18 18 18));
+    box-shadow: var(--sp-sticky-shadow, 0 -1px 0 rgb(0 0 0 / 0.1), 0 -8px 24px rgb(0 0 0 / 0.06));
+    transform: translateY(100%);
+  }
+
+  .sp-sticky-atc__bar[data-shown] {
+    visibility: visible;
+    transform: none;
+  }
+
+  /* Phones: image, then title and price on one line, then picker and button. */
+  .sp-sticky-atc__inner {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 4px 12px;
+    max-width: var(--page-width, 1200px);
+    min-height: 72px;
+    margin-inline: auto;
+    padding-block: 8px;
+  }
+
+  .sp-sticky-atc__image {
+    grid-row: span 2;
+    display: block;
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+  }
+
+  .sp-sticky-atc__text {
+    grid-column: 2 / span 2;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .sp-sticky-atc__text:not(:has(+ .sp-sticky-atc__select)) {
+    display: block;
+    grid-column: 2;
+    grid-row: span 2;
+  }
+
+  .sp-sticky-atc__title,
+  .sp-sticky-atc__price,
+  .sp-sticky-atc__status {
+    margin: 0;
+    font-size: 0.94em;
+    line-height: 1.4;
+  }
+
+  .sp-sticky-atc__title {
+    overflow: hidden;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .sp-sticky-atc__price {
+    flex: none;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sp-sticky-atc__variant::before {
+    content: '· ';
+  }
+
+  .sp-sticky-atc__select {
+    grid-column: 2;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding-inline: 10px;
+    border: 1px solid color-mix(in srgb, currentColor 55%, transparent);
+    border-radius: var(--inputs-radius, 4px);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    /* Under 16px, iPhones zoom the page when the picker gets focus. */
+    font-size: max(16px, 0.94em);
+    text-overflow: ellipsis;
+  }
+
+  .sp-sticky-atc__button {
+    grid-column: 3;
+    min-width: 116px;
+    min-height: 44px;
+  }
+
+  .sp-sticky-atc__text:not(:has(+ .sp-sticky-atc__select)) + .sp-sticky-atc__button {
+    grid-row: 1 / span 2;
+  }
+
+  .sp-sticky-atc__select:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  /* Messages sit on top of the bar, so its height never changes. */
+  .sp-sticky-atc__status {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 100%;
+    padding: 10px 16px;
+    background: rgb(var(--color-foreground, 18 18 18));
+    color: rgb(var(--color-background, 255 255 255));
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .sp-sticky-atc__status:empty {
+    padding: 0;
+  }
+
+  /* The page's end keeps the bar's height free from the first paint: the footer stays reachable
+     and nothing moves when the bar appears. Focus scrolls clear of it too. */
+  :root:has(.sp-sticky-atc) {
+    --sp-sticky-height: calc(92px + env(safe-area-inset-bottom, 0px));
+    scroll-padding-bottom: calc(var(--sp-sticky-height) + 8px);
+  }
+
+  body:has(.sp-sticky-atc) {
+    padding-bottom: var(--sp-sticky-height);
+  }
+
+  @media (min-width: 750px) {
+    :root:has(.sp-sticky-atc) {
+      --sp-sticky-height: calc(72px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .sp-sticky-atc__inner {
+      grid-template-columns: auto minmax(0, 1fr) auto auto;
+      column-gap: 16px;
+    }
+
+    .sp-sticky-atc__image {
+      grid-row: 1;
+    }
+
+    .sp-sticky-atc__text,
+    .sp-sticky-atc__text:not(:has(+ .sp-sticky-atc__select)) {
+      display: block;
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .sp-sticky-atc__select {
+      grid-column: 3;
+      width: auto;
+      max-width: 260px;
+    }
+
+    .sp-sticky-atc__button,
+    .sp-sticky-atc__text:not(:has(+ .sp-sticky-atc__select)) + .sp-sticky-atc__button {
+      grid-column: 4;
+      grid-row: 1;
+      min-width: 160px;
+    }
+
+    .sp-sticky-atc--mobile .sp-sticky-atc__bar {
+      display: none;
+    }
+
+    :root:has(.sp-sticky-atc--mobile) {
+      --sp-sticky-height: 0px;
+      scroll-padding-bottom: 0;
+    }
+  }
+
+  @media (max-width: 749.98px) {
+    .sp-sticky-atc--desktop .sp-sticky-atc__bar {
+      display: none;
+    }
+
+    :root:has(.sp-sticky-atc--desktop) {
+      --sp-sticky-height: 0px;
+      scroll-padding-bottom: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sp-sticky-atc__bar {
+      transition:
+        transform 200ms ease-out,
+        visibility 0s 200ms;
+    }
+
+    .sp-sticky-atc__bar[data-shown] {
+      transition: transform 200ms ease-out;
+    }
+  }
+}

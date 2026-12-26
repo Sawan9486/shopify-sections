@@ -1,0 +1,126 @@
+{% comment %}
+  Home hero (DESIGN.md 8): asymmetric split, not centred. Left 5 columns: one sentence in
+  --text-2xl Fraunces 300 and one primary button. Right 7 columns: a 4:5 photo that bleeds to
+  the viewport edge. On mobile the photo runs edge to edge under the text.
+{% endcomment %}
+<div class="home-hero">
+  <div class="home-hero__text">
+    <h1 class="h-2xl">{% render 'tidy-lines', text: section.settings.heading %}</h1>
+    {%- if section.settings.button_label != blank -%}
+      <a class="button" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">
+        {{- section.settings.button_label | escape -}}
+      </a>
+    {%- endif -%}
+  </div>
+  {% render 'photo',
+    image: section.settings.image,
+    asset: section.settings.image_asset,
+    asset_widths: '640,960,1200',
+    asset_w: 2,
+    asset_h: 3,
+    position: section.settings.image_position,
+    alt: section.settings.image_alt,
+    sizes: '(min-width: 64em) 58vw, 100vw',
+    eager: true,
+    class: 'home-hero__photo'
+  %}
+</div>
+
+{% stylesheet %}
+  .home-hero {
+    display: grid;
+    gap: var(--space-6);
+    padding-top: var(--space-6);
+  }
+  .home-hero__text {
+    display: grid;
+    justify-items: start;
+    align-content: center;
+    gap: var(--space-6);
+    padding-inline: var(--page-margin);
+  }
+  .home-hero__text h1 {
+    max-width: 18ch;
+  }
+  /* 320px phones: "in West Asheville." must fit on one line. */
+  @media (max-width: 22.4em) {
+    .home-hero__text h1 {
+      font-size: var(--text-xl);
+    }
+  }
+  @media (min-width: 48em) {
+    .home-hero {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      column-gap: var(--gutter);
+      padding-top: 0;
+      /* The text starts on the page grid; the photo runs to the viewport edge. */
+      padding-left: max(var(--page-margin), (100% - var(--page-max)) / 2);
+    }
+    .home-hero__text {
+      padding: var(--space-7) 0;
+    }
+    /* A tablet's column is too narrow for the desktop size. */
+    .home-hero__text h1 {
+      font-size: var(--text-xl);
+    }
+  }
+  @media (min-width: 64em) {
+    .home-hero {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+    .home-hero__text h1 {
+      font-size: var(--text-2xl);
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.home_hero.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.home_hero.heading",
+      "default": "Mugs, bowls and planters, thrown and glazed by two people in West Asheville."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.home_hero.button_label",
+      "default": "Shop what's in stock"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:sections.home_hero.button_link"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.home_hero.image"
+    },
+    {
+      "type": "text",
+      "id": "image_asset",
+      "label": "t:sections.photo_asset.label",
+      "info": "t:sections.photo_asset.info",
+      "default": "home-hero"
+    },
+    {
+      "type": "text",
+      "id": "image_position",
+      "label": "t:sections.photo_asset.position",
+      "info": "t:sections.photo_asset.position_info",
+      "default": "40% 68%"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "t:sections.home_hero.image_alt",
+      "default": "Handmade stoneware mugs on a wooden shelf."
+    }
+  ],
+  "presets": [{ "name": "t:sections.home_hero.name" }]
+}
+{% endschema %}

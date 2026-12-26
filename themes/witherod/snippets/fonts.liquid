@@ -1,0 +1,64 @@
+{%- doc -%}
+  Self-hosted fonts (Latin subsets from Google Fonts, SIL Open Font License).
+  - Fraunces roman, variable opsz 9–144 and wght 300–500, SOFT 100 and WONK 0 fixed: preloaded.
+  - Instrument Sans, variable wght 400–600: preloaded.
+  - Fraunces italic, variable opsz 9–144 and wght 300–400 (SOFT 100, WONK 0): loads only
+    when italic text is on the page.
+  - Fraunces SOFT 0: used only by the styleguide comparison, so it loads only there.
+  Fallback faces use metric overrides from scripts/font-metrics.mjs (Fraunces vs Georgia
+  via Gelasio, Instrument Sans vs Arial via Liberation Sans), so the swap does not shift text.
+  The font-face rules live here, not in base.css, so their URLs match the preload links.
+
+  @param {boolean} [preload] - Output the two preload links (default false)
+{%- enddoc -%}
+{%- if preload -%}
+  {{ 'fraunces-roman.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: true }}
+  {{ 'instrument-sans.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: true }}
+{%- else -%}
+  {% style %}
+    @font-face {
+      font-family: 'Fraunces';
+      font-style: normal;
+      font-weight: 300 500;
+      font-display: swap;
+      src: url('{{ 'fraunces-roman.woff2' | asset_url }}') format('woff2');
+    }
+    @font-face {
+      font-family: 'Fraunces';
+      font-style: italic;
+      font-weight: 300 400;
+      font-display: swap;
+      src: url('{{ 'fraunces-italic.woff2' | asset_url }}') format('woff2');
+    }
+    @font-face {
+      font-family: 'Fraunces Soft 0';
+      font-style: normal;
+      font-weight: 300 500;
+      font-display: swap;
+      src: url('{{ 'fraunces-soft0.woff2' | asset_url }}') format('woff2');
+    }
+    @font-face {
+      font-family: 'Instrument Sans';
+      font-style: normal;
+      font-weight: 400 600;
+      font-display: swap;
+      src: url('{{ 'instrument-sans.woff2' | asset_url }}') format('woff2');
+    }
+    @font-face {
+      font-family: 'Fraunces fallback';
+      src: local('Georgia'), local('Gelasio');
+      size-adjust: 116.7%;
+      ascent-override: 83.8%;
+      descent-override: 21.85%;
+      line-gap-override: 0%;
+    }
+    @font-face {
+      font-family: 'Instrument Sans fallback';
+      src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Arimo');
+      size-adjust: 102.55%;
+      ascent-override: 94.59%;
+      descent-override: 24.38%;
+      line-gap-override: 0%;
+    }
+  {% endstyle %}
+{%- endif -%}

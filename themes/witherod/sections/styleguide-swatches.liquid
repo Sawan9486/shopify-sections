@@ -1,0 +1,56 @@
+{% comment %}
+  Styleguide part 7: glaze test-tile swatches as radio inputs. The Everyday Mug group mirrors
+  its real stock (Tenmoku sold out). Then all seven glazes, and forced hover and focus.
+{% endcomment %}
+<section class="sg sg--tight page-width" id="sg-swatches" aria-labelledby="sg-swatches-title">
+  <div class="sg__head">
+    <span class="sg__number">07</span>
+    <h2 id="sg-swatches-title">Swatches</h2>
+    <p class="sg__note">
+      Rectangles with a hole, labelled like test tiles on a nail. Selected: a brick ring and a heavier label. Sold out:
+      a line across the tile and the words "sold out"; it stays focusable so screen readers announce it.
+    </p>
+  </div>
+
+  <div class="sg-split">
+    <fieldset class="swatches">
+      <legend>Everyday Mug: {{ 'product.glaze' | t }}</legend>
+      {% render 'swatch', name: 'sg-everyday', id: 'sg-ev-1', value: 'Shino White', glaze: 'Shino White' %}
+      {% render 'swatch',
+        name: 'sg-everyday',
+        id: 'sg-ev-2',
+        value: 'Rutile Blue',
+        glaze: 'Rutile Blue',
+        checked: true
+      %}
+      {% render 'swatch', name: 'sg-everyday', id: 'sg-ev-3', value: 'Tenmoku', glaze: 'Tenmoku', sold_out: true %}
+      {% render 'swatch', name: 'sg-everyday', id: 'sg-ev-4', value: 'Speckled Oat', glaze: 'Speckled Oat' %}
+    </fieldset>
+
+    <fieldset class="swatches">
+      <legend>All seven glazes, with forced hover and focus</legend>
+      {%- assign glazes = 'Shino White,Speckled Oat,Creek Celadon,Rutile Blue,Ash Green,Iron Red,Tenmoku'
+        | split: ','
+      -%}
+      {%- for glaze in glazes -%}
+        {%- liquid
+          assign state = ''
+          if forloop.index == 2
+            assign state = 'is-hover'
+          elsif forloop.index == 3
+            assign state = 'is-focus'
+          endif
+          assign swatch_id = 'sg-all-' | append: forloop.index
+        -%}
+        {% render 'swatch', name: 'sg-all', id: swatch_id, value: glaze, glaze: glaze, state: state %}
+      {%- endfor -%}
+    </fieldset>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.styleguide.swatches",
+  "settings": []
+}
+{% endschema %}

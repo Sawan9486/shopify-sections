@@ -1,0 +1,130 @@
+{
+  "sections": {
+    "hide": {
+      "type": "sp-announcement-countdown",
+      "settings": {
+        "message": "Order by Fri 15 June, 10:00 am Eastern.",
+        "deadline_date": "2035-06-15",
+        "deadline_time": "10:00",
+        "time_zone": "America/New_York",
+        "after_deadline": "hide"
+      }
+    },
+    "message": {
+      "type": "sp-announcement-countdown",
+      "settings": {
+        "message": "Message bar.",
+        "deadline_date": "2035-06-15",
+        "deadline_time": "10:00",
+        "time_zone": "America/New_York",
+        "after_deadline": "message",
+        "expired_message": "Orders now ship <strong>Monday</strong>.",
+        "link": "/cart"
+      }
+    },
+    "days": {
+      "type": "sp-announcement-countdown",
+      "settings": {
+        "message": "Days bar.",
+        "deadline_date": "2035-06-15",
+        "deadline_time": "10:00",
+        "time_zone": "America/New_York",
+        "countdown_format": "days_text",
+        "deadline_label": "Ends"
+      }
+    },
+    "seconds": {
+      "type": "sp-announcement-countdown",
+      "settings": {
+        "message": "Seconds bar.",
+        "deadline_date": "2035-06-15",
+        "deadline_time": "10:00",
+        "time_zone": "America/New_York",
+        "seconds_final_hour": true,
+        "dismissible": true,
+        "color_scheme": "scheme-1"
+      }
+    },
+    "none": {
+      "type": "sp-announcement-countdown",
+      "settings": {
+        "message": "No countdown bar.",
+        "deadline_date": "2035-06-15",
+        "deadline_time": "10:00",
+        "time_zone": "America/New_York",
+        "countdown_format": "none"
+      }
+    },
+    "zone": {
+      "type": "sp-announcement-countdown",
+      "settings": {
+        "message": "Auckland bar.",
+        "deadline_date": "2035-06-15",
+        "deadline_time": "10:00",
+        "time_zone": "America/New_York",
+        "time_zone_override": "Pacific/Auckland"
+      }
+    },
+    "badzone": {
+      "type": "sp-announcement-countdown",
+      "settings": {
+        "message": "Wrong zone bar.",
+        "deadline_date": "2035-06-15",
+        "deadline_time": "10:00",
+        "time_zone": "America/New_York",
+        "time_zone_override": "Mars/Olympus"
+      }
+    },
+    "baddate": {
+      "type": "sp-announcement-countdown",
+      "settings": {
+        "message": "Wrong date bar.",
+        "deadline_date": "2035-02-30",
+        "deadline_time": "10:00",
+        "time_zone": "America/New_York"
+      }
+    },
+    "past": {
+      "type": "sp-announcement-countdown",
+      "settings": {
+        "message": "Past bar.",
+        "deadline_date": "2020-01-01",
+        "deadline_time": "10:00",
+        "time_zone": "America/New_York"
+      }
+    },
+    "plain": {
+      "type": "sp-announcement-countdown",
+      "settings": {
+        "message": "Message only.",
+        "deadline_date": ""
+      }
+    },
+    "list": {
+      "type": "sp-announcement-countdown",
+      "settings": {
+        "message": "Opens {date}, {time}. Bring boxes.",
+        "deadline_dates": "2035-11-02 10:00\nnot a date\n2035-06-15 10:00\n2035-07-06",
+        "deadline_time": "09:30",
+        "deadline_label": "Opens",
+        "time_zone": "America/New_York",
+        "after_deadline": "message",
+        "expired_message": "No more openings this year.",
+        "dismissible": true
+      }
+    }
+  },
+  "order": [
+    "hide",
+    "message",
+    "list",
+    "days",
+    "seconds",
+    "none",
+    "zone",
+    "badzone",
+    "baddate",
+    "past",
+    "plain"
+  ]
+}

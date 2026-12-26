@@ -1,0 +1,60 @@
+{% comment %}
+  The single --text-3xl use on the site (DESIGN.md 5): Fraunces 300 italic pull-quote.
+  Each line of the setting starts a new line on the page and is balanced on its own, so a
+  sentence never starts at the end of another one's line.
+  The italic font file loads only on pages that show this section.
+{% endcomment %}
+<figure class="pull-quote section page-width">
+  <blockquote class="pull-quote__text">
+    <p>
+      {%- assign lines = section.settings.quote | newline_to_br | split: '<br />' -%}
+      {%- for line in lines -%}
+        <span class="pull-quote__line">{% render 'tidy-lines', text: line %}</span>{{ ' ' }}
+      {%- endfor -%}
+    </p>
+  </blockquote>
+  <figcaption class="pull-quote__cite text-sm">{{ section.settings.cite | escape }}</figcaption>
+</figure>
+
+{% stylesheet %}
+  .pull-quote {
+    display: grid;
+    gap: var(--space-4);
+  }
+  .pull-quote__text {
+    font-family: var(--font-display);
+    /* 7.4vw: "and bought better shelves." fits one line from 320px up to the full size. */
+    font-size: clamp(1.375rem, 7.4vw, 5.5rem);
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.05;
+  }
+  .pull-quote__line {
+    display: block;
+    text-wrap: balance;
+  }
+  .pull-quote__cite {
+    color: var(--ink-soft);
+  }
+  @media (min-width: 64em) {
+    .pull-quote {
+      padding-left: calc((100% - var(--gutter) * 11) / 12 * 2 + var(--gutter) * 2);
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.pull_quote.name",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "quote",
+      "label": "t:sections.pull_quote.quote",
+      "default": "Forty mugs in, eleven out.\nWe sold the eleven and bought better shelves."
+    },
+    { "type": "text", "id": "cite", "label": "t:sections.pull_quote.cite", "default": "June Halloran" }
+  ],
+  "presets": [{ "name": "t:sections.pull_quote.name" }]
+}
+{% endschema %}

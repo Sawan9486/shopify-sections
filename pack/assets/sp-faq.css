@@ -1,0 +1,156 @@
+/* FAQ accordion (sp-faq.liquid). Everything sits in @layer sp, so any theme rule wins.
+   A theme can tune it without editing this file: --sp-faq-width, --sp-line. */
+@layer sp {
+  .sp-faq-section {
+    padding-block: calc(var(--sp-padding-top) * 0.75) calc(var(--sp-padding-bottom) * 0.75);
+    background: rgb(var(--color-background, 255 255 255));
+    color: rgb(var(--color-foreground, 18 18 18));
+  }
+
+  .sp-faq-section__inner {
+    max-width: var(--page-width, 1200px);
+    margin-inline: auto;
+  }
+
+  .sp-faq {
+    --sp-rule: 1px solid var(--sp-line, color-mix(in srgb, currentColor 12%, transparent));
+    display: block;
+    max-width: var(--sp-faq-width, 704px);
+    margin-inline: auto;
+  }
+
+  .sp-faq__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 24px;
+    padding-bottom: 16px;
+  }
+
+  .sp-faq__title,
+  .sp-faq__group,
+  .sp-faq__question {
+    margin: 0;
+  }
+
+  .sp-faq__intro {
+    padding-bottom: 16px;
+  }
+
+  .sp-faq__toggle {
+    min-height: 44px;
+    margin-inline-start: auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+
+  /* The button needs its script. Its space is kept, so nothing moves when it appears. */
+  .sp-faq:not(:defined) .sp-faq__toggle {
+    visibility: hidden;
+  }
+
+  .sp-faq__group {
+    padding-block: 32px 12px;
+    scroll-margin-top: 96px;
+  }
+
+  .sp-faq__header + .sp-faq__group,
+  .sp-faq__group:first-child {
+    padding-top: 0;
+  }
+
+  .sp-faq__item {
+    border-bottom: var(--sp-rule);
+  }
+
+  /* The top line of each run of questions. */
+  :not(.sp-faq__item) + .sp-faq__item,
+  .sp-faq__item:first-child {
+    border-top: var(--sp-rule);
+  }
+
+  .sp-faq__summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 44px;
+    padding-block: 14px;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .sp-faq__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .sp-faq__summary:hover .sp-faq__question {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .sp-faq__summary:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  .sp-faq__question {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .sp-faq__icon {
+    flex: none;
+    width: 20px;
+    height: 20px;
+  }
+
+  .sp-faq__item[open] > .sp-faq__summary .sp-faq__icon {
+    transform: rotate(180deg);
+  }
+
+  .sp-faq__answer {
+    padding: 0 36px 20px 0;
+    overflow-wrap: anywhere;
+  }
+
+  @media (min-width: 750px) {
+    .sp-faq-section {
+      padding-block: var(--sp-padding-top) var(--sp-padding-bottom);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sp-faq__icon {
+      transition: transform 200ms ease-out;
+    }
+
+    /* Height animation where the browser can do it; everywhere else it opens at once. */
+    @supports (interpolate-size: allow-keywords) and selector(::details-content) {
+      .sp-faq {
+        interpolate-size: allow-keywords;
+      }
+
+      .sp-faq__item::details-content {
+        height: 0;
+        overflow: clip;
+        transition:
+          height 200ms ease-out,
+          content-visibility 200ms ease-out allow-discrete;
+      }
+
+      .sp-faq__item[open]::details-content {
+        height: auto;
+      }
+    }
+  }
+}

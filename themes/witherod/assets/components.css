@@ -1,0 +1,1220 @@
+/*
+ * Witherod Kiln demo theme: base components (DESIGN.md section 7).
+ * Colours only through tokens from base.css; no hex here.
+ * Forced-state classes (.is-hover, .is-focus, .is-pressed, .is-loading) exist so the
+ * styleguide can show every state at once.
+ */
+
+/* ---------- Icon ---------- */
+.icon {
+  width: 1.25em;
+  height: 1.25em;
+  flex: none;
+}
+
+/* ---------- Chop mark (logo) ---------- */
+.chop-mark {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1.5px solid currentColor;
+  border-radius: var(--radius-2);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+/* ---------- Photo slot ---------- */
+.photo {
+  position: relative;
+  overflow: hidden;
+  background: var(--oat);
+}
+
+.photo__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- Opening hours ---------- */
+.hours {
+  display: grid;
+}
+
+.hours__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-4);
+  padding-block: var(--space-2);
+  border-bottom: 1px solid var(--line);
+}
+
+.hours dd {
+  margin: 0;
+  text-align: right;
+}
+
+/* ---------- Section rhythm ---------- */
+.section {
+  margin-block: var(--space-8);
+}
+
+.section__heading {
+  margin-bottom: var(--space-5);
+}
+
+.eyebrow {
+  color: var(--ink-soft);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+/* ---------- Button ---------- */
+.button {
+  --button-bg: var(--brick);
+  --button-fg: var(--paper);
+  --button-border: var(--brick);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--tap);
+  min-width: var(--tap);
+  padding: var(--space-2) var(--space-5);
+  border: 1px solid var(--button-border);
+  border-radius: var(--radius-1);
+  background: var(--button-bg);
+  color: var(--button-fg);
+  font-family: var(--font-text);
+  font-size: var(--text-base);
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.button:hover,
+.button.is-hover {
+  --button-bg: var(--brick-press);
+  --button-border: var(--brick-press);
+}
+
+.button:active,
+.button.is-pressed {
+  box-shadow: inset 0 1px 0 rgb(var(--ink-rgb) / 0.35);
+}
+
+.button--text:active,
+.button--text.is-pressed {
+  --button-fg: var(--brick-press);
+  box-shadow: none;
+  text-decoration-thickness: 2px;
+}
+
+.button.is-focus {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--paper);
+}
+
+.button--secondary {
+  --button-bg: transparent;
+  --button-fg: var(--ink);
+  --button-border: var(--ink);
+}
+
+.button--secondary:hover,
+.button--secondary.is-hover {
+  --button-bg: var(--bisque);
+  --button-border: var(--ink);
+}
+
+.button--text {
+  --button-bg: transparent;
+  --button-border: transparent;
+  --button-fg: var(--brick);
+  padding-inline: var(--space-2);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.button--text:hover,
+.button--text.is-hover {
+  --button-bg: transparent;
+  --button-border: transparent;
+  --button-fg: var(--brick-press);
+}
+
+.button:disabled,
+.button[aria-disabled='true']:not(.is-loading) {
+  --button-bg: var(--oat);
+  --button-border: var(--oat);
+  --button-fg: var(--ink-soft);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.button--text:disabled,
+.button--text[aria-disabled='true']:not(.is-loading) {
+  --button-bg: transparent;
+  --button-border: transparent;
+}
+
+/* Loading: label swapped for "Adding…", width kept by the hidden original label. */
+.button__loading {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.button.is-loading {
+  cursor: progress;
+}
+
+/* Hide the label and any icon; the absolutely placed "Adding…" sits over the kept width.
+   Loading keeps the variant's colours, so it reads differently from disabled (oat). */
+.button.is-loading > :not(.button__loading) {
+  visibility: hidden;
+}
+
+.button.is-loading .button__loading {
+  display: inline-flex;
+}
+
+/* ---------- Link ---------- */
+.link {
+  color: var(--brick);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+/* :visited before :hover (same specificity), so a visited link still shows hover. */
+.link:visited {
+  color: var(--brick);
+}
+
+.link:hover,
+.link.is-hover {
+  color: var(--brick-press);
+}
+
+.link-nav {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  min-width: var(--tap);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.link-nav:hover,
+.link-nav.is-hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.link.is-focus,
+.link-nav.is-focus {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--paper);
+}
+
+/* ---------- Field: input, select ---------- */
+.field {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 24rem;
+}
+
+.field__label {
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.field__input,
+.field__select {
+  width: 100%;
+  min-height: var(--tap);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-1);
+  background: var(--paper-raised);
+  color: var(--ink);
+  font-size: var(--text-base);
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+.field__select {
+  appearance: none;
+  padding-right: var(--space-7);
+}
+
+.field__select-wrap {
+  position: relative;
+}
+
+.field__select-wrap .icon {
+  position: absolute;
+  top: 50%;
+  right: var(--space-3);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.field__input:hover,
+.field__select:hover,
+.field__input.is-hover {
+  border-color: var(--ink);
+}
+
+.field__input:focus-visible,
+.field__select:focus-visible,
+.field__input.is-focus {
+  border-color: var(--ink);
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--paper);
+}
+
+.field--error .field__input {
+  border-color: var(--error);
+  border-width: 2px;
+}
+
+.field__message {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--error);
+  font-size: var(--text-sm);
+}
+
+.field__input::placeholder {
+  color: var(--ink-soft);
+  opacity: 1;
+}
+
+.field__input:disabled,
+.field__select:disabled {
+  background: var(--bisque);
+  border-color: var(--line);
+  color: var(--ink-soft);
+  cursor: not-allowed;
+}
+
+/* ---------- Quantity stepper ---------- */
+/* Disabled: the same look as a disabled input (bisque, line border, ink-soft). */
+.stepper:has(.stepper__input:disabled) {
+  border-color: var(--line);
+  background: var(--bisque);
+  color: var(--ink-soft);
+}
+
+.stepper:has(.stepper__input:disabled) .stepper__input {
+  color: var(--ink-soft);
+}
+
+.stepper {
+  display: inline-grid;
+  justify-self: start;
+  width: max-content;
+  grid-template-columns: var(--tap) 3.5rem var(--tap);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-1);
+  background: var(--paper-raised);
+}
+
+.stepper__button {
+  display: grid;
+  place-items: center;
+  min-height: var(--tap);
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.stepper__button:hover {
+  background: var(--bisque);
+}
+
+.stepper__button:disabled {
+  color: var(--ink-soft);
+  opacity: 0.6;
+  background: transparent;
+  cursor: not-allowed;
+}
+
+.stepper__input {
+  width: 100%;
+  min-height: var(--tap);
+  border: 0;
+  border-inline: 1px solid var(--line);
+  background: transparent;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.stepper__input::-webkit-inner-spin-button,
+.stepper__input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* ---------- Test-tile swatch (radio) ---------- */
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-3);
+  border: 0;
+  padding: 0;
+}
+
+.swatches legend {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.swatch {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  /* 8px: the focus outline (4px offset + 2px) and the selected ring clear the label. */
+  gap: var(--space-2);
+  min-width: var(--tap);
+  min-height: var(--tap);
+  cursor: pointer;
+}
+
+.swatch__input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: inherit;
+}
+
+/* Phones: four glazes to a row, two by two where a long name no longer fits. */
+@media (max-width: 47.99em) {
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-3) var(--space-2);
+  }
+}
+
+@media (max-width: 22.4em) {
+  .swatches {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* The tile: a small fired rectangle with a hole near the top. */
+.swatch__tile {
+  position: relative;
+  width: 2rem;
+  height: 2.5rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-1);
+  background: var(--swatch, var(--oat));
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.swatch__tile::before {
+  content: '';
+  position: absolute;
+  top: 0.3rem;
+  left: 50%;
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  transform: translateX(-50%);
+}
+
+.swatch__label {
+  max-width: 5.5rem;
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.swatch:hover .swatch__tile,
+.swatch.is-hover .swatch__tile {
+  border-color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.swatch__input:checked + .swatch__tile {
+  border-color: var(--brick);
+  box-shadow:
+    0 0 0 2px var(--paper),
+    0 0 0 4px var(--brick);
+}
+
+.swatch__input:checked ~ .swatch__label {
+  font-weight: 600;
+}
+
+.swatch__input:focus-visible + .swatch__tile,
+.swatch.is-focus .swatch__tile {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+
+/* Sold out: a diagonal line and the words "sold out"; still focusable. */
+.swatch--sold-out {
+  cursor: not-allowed;
+}
+
+.swatch--sold-out .swatch__tile {
+  overflow: hidden;
+}
+
+.swatch--sold-out .swatch__tile::after {
+  /* A plain rule laid corner to corner across the 32×40 tile (atan(40/32) ≈ 51.34°). */
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 3.25rem;
+  height: 2px;
+  background: var(--ink);
+  /* A paper edge keeps the line visible on dark glazes (Tenmoku, Rutile Blue). */
+  box-shadow:
+    0 -1px 0 var(--paper),
+    0 1px 0 var(--paper);
+  transform: translate(-50%, -50%) rotate(-51.34deg);
+}
+
+.swatch__note {
+  font-size: var(--text-xs);
+  color: var(--ink-soft);
+}
+
+.swatch__note[hidden] {
+  display: none;
+}
+
+/* ---------- Text choice (radio) ---------- */
+.choice {
+  position: relative;
+  display: inline-grid;
+  justify-items: center;
+  gap: var(--space-1);
+  cursor: pointer;
+}
+
+.choice__input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.choice__label {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-1);
+  background: var(--paper-raised);
+  font-size: var(--text-sm);
+}
+
+.choice:hover .choice__label {
+  border-color: var(--ink);
+}
+
+.choice__input:checked + .choice__label {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+  font-weight: 600;
+}
+
+.choice__input:focus-visible + .choice__label {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.choice--sold-out .choice__label {
+  color: var(--ink-soft);
+  text-decoration: line-through;
+}
+
+.choice__note {
+  color: var(--ink-soft);
+  font-size: var(--text-xs);
+}
+
+.choice__note[hidden] {
+  display: none;
+}
+
+/* ---------- Price ---------- */
+.price {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.price__regular {
+  font-weight: 500;
+}
+
+.price__compare {
+  color: var(--ink-soft);
+  text-decoration: line-through;
+}
+
+.price__note {
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
+
+/* ---------- Kraft tag ---------- */
+.kraft-tag {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4) var(--space-3) var(--space-6);
+  border-radius: var(--radius-1);
+  background: var(--oat);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* String hole. */
+.kraft-tag::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: var(--space-3);
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  transform: translateY(-50%);
+}
+
+.kraft-tag__value {
+  font-weight: 600;
+}
+
+/* ---------- Badge ---------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-1);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.badge--kiln {
+  background: var(--celadon);
+  color: var(--ink);
+}
+
+.badge--seconds {
+  background: var(--oat);
+  color: var(--ink);
+}
+
+.badge--sold-out {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+/* Neutral mark for a highlighted row ("This piece"): not celadon, which is kept for
+   "In the next kiln" (DESIGN.md 4). Bisque fill and a line border set it apart from
+   Seconds (oat fill, no border) and Sold out (ink outline, no fill). */
+.badge--piece {
+  border-color: var(--line-strong);
+  background: var(--bisque);
+  color: var(--ink);
+}
+
+/* ---------- Product card ---------- */
+.product-card {
+  position: relative;
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+}
+
+.product-card__media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--oat);
+}
+
+.product-card__media img,
+.product-card__media svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-card__media .placeholder-svg {
+  fill: var(--ink-soft);
+  opacity: 0.35;
+}
+
+.product-card__media img + img {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity var(--duration) var(--ease-out);
+}
+
+.product-card:hover .product-card__media img + img {
+  opacity: 1;
+}
+
+.product-card__badge {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+}
+
+/* Each badge keeps its own fill (DESIGN.md 7). On a photo or the oat placeholder, the
+   outline-only "Sold out" gets a paper fill, and oat "Seconds" a line border, so both
+   still read as a tag. */
+.product-card__badge.badge--sold-out {
+  background: var(--paper-raised);
+}
+
+.product-card__badge.badge--seconds {
+  border-color: var(--line-strong);
+}
+
+.product-card__title {
+  font-family: var(--font-text);
+  font-size: var(--text-md);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.product-card__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* The whole card is the link target. */
+.product-card__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.product-card__link:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.product-card__link:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.product-card:has(.product-card__link:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+
+.product-card__meta {
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
+
+.product-card--sold-out .product-card__media > :is(img, svg) {
+  opacity: 0.6;
+}
+
+/* Loading skeleton, shaped like the card. */
+.product-card--loading .product-card__media,
+.skeleton-line {
+  background: var(--oat);
+}
+
+.skeleton-line {
+  display: block;
+  height: 1em;
+  border-radius: var(--radius-1);
+}
+
+/* ---------- Firing-log table ---------- */
+.firing-log {
+  container-type: inline-size;
+  position: relative;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.firing-log table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.firing-log caption {
+  padding-bottom: var(--space-3);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  text-align: left;
+}
+
+.firing-log th,
+.firing-log td {
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--line);
+  /* Whole-pixel line boxes keep every row a whole number of pixels tall, so the sticky
+     first column's rules line up with the rest of the row. */
+  line-height: 1.5rem;
+  text-align: left;
+  vertical-align: top;
+  white-space: nowrap;
+}
+
+.firing-log thead th {
+  /* Headers may wrap, but only between the label and the unit: the label sits in a
+     <span> that stays on one line ("Width with handle" / "(cm)"). So the table fits a
+     desktop column, and narrow screens scroll it instead of squeezing a word per line. */
+  white-space: normal;
+  vertical-align: bottom;
+  background: var(--bisque);
+  border-bottom-color: var(--line-strong);
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.firing-log thead th > span {
+  white-space: nowrap;
+}
+
+/* A long header may wrap inside a floor of 5.5em ("Width with" / "handle (cm)"). */
+.firing-log thead th > .firing-log__wrap {
+  display: inline-block;
+  min-width: 5.5em;
+  white-space: normal;
+}
+
+/* "This piece" mark: 8px after the name; on its own line under the name when the table
+   is narrow, so the name column stays tight and the numbers show. */
+.firing-log th[scope='row'] .badge {
+  margin-inline-start: var(--space-2);
+  line-height: 1rem;
+  vertical-align: top;
+}
+
+@container (max-width: 32rem) {
+  .firing-log th[scope='row'] .badge {
+    display: flex;
+    width: max-content;
+    margin: var(--space-1) 0 0;
+  }
+}
+
+.firing-log td.num,
+.firing-log th.num {
+  text-align: right;
+}
+
+/* Sticky first column while the table scrolls sideways. */
+.firing-log :is(th, td):first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--firing-log-bg, var(--paper));
+}
+
+.firing-log thead th:first-child {
+  background: var(--bisque);
+}
+
+.firing-log tr.is-highlight > * {
+  background: var(--paper-raised);
+  font-weight: 600;
+}
+
+.firing-log + p {
+  margin-top: var(--space-3);
+}
+
+.firing-log__empty {
+  padding: var(--space-5) var(--space-4);
+  border-block: 1px solid var(--line);
+  color: var(--ink-soft);
+}
+
+/* ---------- Cart line ---------- */
+.cart-line .price__compare {
+  margin-inline-end: var(--space-2);
+}
+
+.cart-line__item {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  text-align: left;
+}
+
+.cart-line__thumb {
+  flex: none;
+  width: 4rem;
+  aspect-ratio: 4 / 5;
+  background: var(--oat);
+  overflow: hidden;
+}
+
+.cart-line__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cart-line__text {
+  display: grid;
+  gap: var(--space-1);
+  font-weight: 400;
+}
+
+.cart-line__title {
+  min-height: 0;
+  font-weight: 600;
+}
+
+.cart-line__discount {
+  color: var(--success);
+}
+
+.cart-line__amount-off {
+  white-space: nowrap;
+}
+
+.cart-line__problem {
+  color: var(--error);
+}
+
+.cart-line--grouped .cart-line__item {
+  padding-left: var(--space-5);
+}
+
+.cart-line__qty .field__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.cart-line__qty {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-1);
+}
+
+/* A long name wraps; the table never gets wider than its box because of it. */
+.cart-line__text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+/* Narrow: each line is stacked. The piece on top; quantity, Remove and price below it. */
+@container (max-width: 36rem) {
+  .cart__log :is(table, tbody, .cart__group, .cart__group th) {
+    display: block;
+  }
+
+  .cart__log .cart__group th {
+    background: none;
+  }
+
+  /* Out of sight, still read out as the column names. */
+  .cart__log thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .cart__log .cart-line {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-3);
+    align-items: center;
+    padding-block: var(--space-4);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .cart__log .cart-line--grouped {
+    padding-left: var(--space-3);
+  }
+
+  .cart__log .cart-line > :is(th, td) {
+    position: static;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .cart-line__qty > a {
+    padding-block: var(--space-3);
+  }
+
+  .cart-line > .cart-line__head {
+    grid-column: 1 / -1;
+  }
+
+  .cart-line--grouped .cart-line__item {
+    padding-left: 0;
+  }
+
+  .cart-line__qty {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1) var(--space-3);
+  }
+
+  .cart-line__price .price__compare {
+    display: block;
+    margin: 0;
+  }
+}
+
+/* ---------- Dialog ---------- */
+.dialog {
+  --firing-log-bg: var(--paper-raised);
+  /* The base reset sets margin: 0, which drops the UA's centring for <dialog>. */
+  margin: auto;
+  width: min(100% - 2 * var(--space-4), 40rem);
+  max-height: min(100% - 2 * var(--space-4), 48rem);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-2);
+  background: var(--paper-raised);
+  color: var(--ink);
+  box-shadow: var(--shadow-2);
+}
+
+.dialog::backdrop {
+  background: var(--backdrop);
+}
+
+.dialog__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-4) var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--line);
+}
+
+.dialog__title {
+  font-size: var(--text-lg);
+}
+
+/* Only the script gives the title focus, so that it is read out. It is not a control: no ring.
+   (Safari counts focus from a script as :focus-visible, also after a tap.) */
+.dialog__title:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.dialog__body {
+  padding: var(--space-5);
+}
+
+.dialog__close {
+  --button-fg: var(--ink);
+  padding: 0;
+}
+
+/* A dialog drawn in the page flow, for the styleguide. */
+.dialog--static {
+  position: static;
+  display: block;
+  margin: 0;
+  max-height: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dialog[open] {
+    animation: dialog-in 180ms var(--ease-out);
+  }
+
+  .dialog[open]::backdrop {
+    animation: backdrop-in 180ms var(--ease-out);
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- Empty state ---------- */
+.empty-state {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+  max-width: 34rem;
+  padding: var(--space-6) 0;
+  border-top: 1px solid var(--line);
+}
+
+.empty-state__title {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 400;
+}
+
+/* ---------- Status message ---------- */
+.status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.status--success {
+  color: var(--success);
+}
+
+.status--error {
+  color: var(--error);
+}
+
+.status--warning {
+  color: var(--warning);
+}
+
+/* ---------- Section pack: this theme's values for what the pack leaves to the theme ---------- */
+.sp-faq {
+  --sp-line: var(--line);
+  --sp-faq-width: 48rem;
+}
+
+/* The size guide as a firing log: bisque head, display italic, raised paper. */
+.sp-size-guide {
+  --sp-line: var(--line);
+  --sp-surface: var(--paper-raised);
+  --sp-size-guide-head: var(--bisque);
+}
+
+.sp-size-guide__dialog::backdrop {
+  background: var(--backdrop);
+}
+
+.sp-size-guide__table thead th {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.sp-size-guide__table thead th:first-child {
+  background: var(--bisque);
+}
+
+.sp-size-guide__tag {
+  border-color: var(--line-strong);
+}
+
+.sp-sticky-atc {
+  --sp-sticky-shadow: var(--shadow-1);
+  --sp-sticky-radius: var(--radius-2) var(--radius-2) 0 0;
+}
+
+.sp-sticky-atc__bar {
+  background: var(--paper-raised);
+}
+
+/* Product names and the count look the same whether they are h2 or h3. */
+.sp-bundle__name,
+.sp-bundle__count {
+  font-family: var(--font-text);
+  font-size: var(--text-md);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+/* The bundle tray as a kraft tag: raised paper, oat slots that turn celadon when filled. */
+.sp-bundle-section {
+  --sp-line: var(--line);
+  --sp-surface: var(--paper-raised);
+  --sp-picked: color-mix(in srgb, var(--celadon) 35%, var(--paper-raised));
+}
+
+.sp-bundle__tray {
+  box-shadow: var(--shadow-1);
+}
+
+@media (min-width: 990px) {
+  .sp-bundle__tray {
+    box-shadow: none;
+  }
+}
+
+/* Rich text from settings: paragraphs, as every theme spaces them. */
+.rte > * + * {
+  margin-top: var(--space-3);
+}
+
+/* A scheme-1 section is --paper too, so it gets the same grain as the page behind it. */
+.color-scheme-1 {
+  background-image: url('grain.png');
+}

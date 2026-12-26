@@ -1,0 +1,140 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Witherod Kiln demo",
+    "theme_version": "0.1.0",
+    "theme_author": "Sawan",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://support.shopify.com/"
+  },
+  {
+    "name": "t:settings_schema.colors.name",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "t:settings_schema.colors.info"
+      },
+      {
+        "type": "color_scheme_group",
+        "id": "color_schemes",
+        "definition": [
+          {
+            "type": "color",
+            "id": "background",
+            "label": "t:settings_schema.colors.background",
+            "default": "#F5EFE6"
+          },
+          {
+            "type": "color",
+            "id": "text",
+            "label": "t:settings_schema.colors.text",
+            "default": "#2B221D"
+          },
+          {
+            "type": "color",
+            "id": "button",
+            "label": "t:settings_schema.colors.button",
+            "default": "#9C4426"
+          },
+          {
+            "type": "color",
+            "id": "button_label",
+            "label": "t:settings_schema.colors.button_label",
+            "default": "#F5EFE6"
+          },
+          {
+            "type": "color",
+            "id": "secondary_button_label",
+            "label": "t:settings_schema.colors.secondary_button_label",
+            "default": "#2B221D"
+          },
+          {
+            "type": "color",
+            "id": "link",
+            "label": "t:settings_schema.colors.link",
+            "default": "#9C4426"
+          }
+        ],
+        "role": {
+          "text": "text",
+          "background": "background",
+          "links": "link",
+          "icons": "text",
+          "primary_button": "button",
+          "on_primary_button": "button_label",
+          "primary_button_border": "button",
+          "secondary_button": "background",
+          "on_secondary_button": "secondary_button_label",
+          "secondary_button_border": "secondary_button_label"
+        }
+      }
+    ]
+  },
+  {
+    "name": "t:settings_schema.studio.name",
+    "settings": [
+      {
+        "type": "textarea",
+        "id": "kiln_openings",
+        "label": "t:settings_schema.studio.kiln_openings",
+        "info": "t:settings_schema.studio.kiln_openings_info"
+      },
+      {
+        "type": "text",
+        "id": "studio_location",
+        "label": "t:settings_schema.studio.location",
+        "default": "West Asheville, NC 28806"
+      },
+      {
+        "type": "textarea",
+        "id": "studio_hours",
+        "label": "t:settings_schema.studio.hours",
+        "info": "t:settings_schema.studio.hours_info",
+        "default": "Monday – Wednesday | Closed (making days)\nThursday | 11:00 am – 5:00 pm\nFriday | 11:00 am – 5:00 pm\nSaturday | 11:00 am – 5:00 pm\nSunday | 12:00 pm – 4:00 pm"
+      },
+      {
+        "type": "text",
+        "id": "studio_hours_short",
+        "label": "t:settings_schema.studio.hours_short",
+        "default": "Thu–Sat 11–5, Sun 12–4"
+      },
+      {
+        "type": "text",
+        "id": "studio_hours_note",
+        "label": "t:settings_schema.studio.hours_note",
+        "default": "Closed the day after a kiln opening while we sort and photograph. Check the next kiln date in the header."
+      },
+      {
+        "type": "text",
+        "id": "studio_parking",
+        "label": "t:settings_schema.studio.parking",
+        "default": "Street parking. The shed is down the gravel path on the left."
+      },
+      {
+        "type": "text",
+        "id": "studio_email",
+        "label": "t:settings_schema.studio.email",
+        "default": "hello@witherodkiln.example.com"
+      },
+      {
+        "type": "text",
+        "id": "studio_phone",
+        "label": "t:settings_schema.studio.phone",
+        "default": "(828) 555-0147"
+      },
+      {
+        "type": "textarea",
+        "id": "home_description",
+        "label": "t:settings_schema.studio.home_description",
+        "info": "t:settings_schema.studio.home_description_info",
+        "default": "Witherod Kiln: mugs, bowls, plates, vases and planters, thrown and glazed by two people in West Asheville, NC. Fired about every three weeks. A fictional studio for a Shopify demo."
+      },
+      {
+        "type": "url",
+        "id": "credits_url",
+        "label": "t:settings_schema.studio.credits_url",
+        "info": "t:settings_schema.studio.credits_url_info"
+      }
+    ]
+  }
+]

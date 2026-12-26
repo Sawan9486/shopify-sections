@@ -1,0 +1,542 @@
+@font-face {
+  font-family: 'Fraunces';
+  src: url('/fonts/fraunces-roman.woff2') format('woff2');
+  font-weight: 300 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Instrument Sans';
+  src: url('/fonts/instrument-sans.woff2') format('woff2');
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 1.5rem;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: var(--text-base);
+  line-height: 1.55;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  background: var(--oat);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--text-xl);
+}
+
+h2 {
+  font-size: var(--text-lg);
+}
+
+h3 {
+  font-family: var(--text);
+  font-size: var(--text-md);
+  font-weight: 500;
+}
+
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--brick);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--brick-press);
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+main:focus {
+  outline: none;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+
+.skip {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: var(--paper-raised);
+  transform: translateY(-200%);
+}
+
+.skip:focus {
+  transform: none;
+}
+
+/* ---------- Frame ---------- */
+.top,
+.frame,
+.foot {
+  width: min(100% - 2rem, 76rem);
+  margin-inline: auto;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 1rem;
+  padding-block: 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.top__name {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: var(--text-md);
+  text-decoration: none;
+}
+
+.top__note {
+  color: var(--ink-soft);
+  font-size: var(--text-sm);
+}
+
+.frame {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  padding-block: 1.25rem 4rem;
+}
+
+.side {
+  font-size: var(--text-sm);
+}
+
+.side ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.side a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.side a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+.side a[aria-current] {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--brick);
+  text-decoration-thickness: 2px;
+}
+
+.side__label {
+  padding-top: 0.75rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- Text ---------- */
+.main > * + * {
+  margin-top: 1rem;
+}
+
+.main > :is(h2, .loop, .pair) {
+  margin-top: 2.5rem;
+}
+
+.main > h3 {
+  margin-top: 2rem;
+}
+
+.main > :is(p, ul, ol, dl) {
+  max-width: 42rem;
+}
+
+.main :is(ul, ol):not([class]) {
+  padding-left: 1.4rem;
+}
+
+.main :is(ul, ol):not([class]) > li + li {
+  margin-top: 0.6rem;
+}
+
+.main li > * + * {
+  margin-top: 0.75rem;
+}
+
+.main li::marker {
+  color: var(--ink-soft);
+}
+
+.lead {
+  color: var(--ink-soft);
+  font-size: var(--text-md);
+  line-height: 1.4;
+}
+
+.facts,
+.looks {
+  border-top: 1px solid var(--line);
+  font-size: var(--text-sm);
+}
+
+.facts > div,
+.looks > div {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
+  gap: 1rem;
+  padding-block: 0.6rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.facts dt,
+.looks dt {
+  color: var(--ink-soft);
+}
+
+.looks dt code {
+  display: block;
+}
+
+.files {
+  padding: 0;
+  list-style: none;
+}
+
+.files li {
+  padding-block: 0.4rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.none {
+  color: var(--ink-soft);
+}
+
+.tag {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 2px;
+  background: var(--oat);
+  font-weight: 600;
+}
+
+/* ---------- Tables ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+  line-height: 1.45;
+}
+
+th,
+td {
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+thead th {
+  border-bottom-color: var(--line-strong);
+  background: var(--bisque);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+tbody th {
+  font-weight: 500;
+}
+
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.settings {
+  table-layout: fixed;
+}
+
+.settings th:first-child {
+  width: 54%;
+}
+
+table code {
+  display: block;
+  color: var(--ink-soft);
+}
+
+.settings__info {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+
+.overview {
+  overflow-wrap: normal;
+}
+
+.overview th[scope='row'] {
+  white-space: nowrap;
+}
+
+/* Phones: one entry per row, with each value's heading in front of it. The ARIA roles in the
+   HTML keep it a table for screen readers, which display: block would undo. */
+@media (max-width: 43.99em) {
+  table,
+  tbody,
+  tr,
+  th,
+  td {
+    display: block;
+  }
+
+  table {
+    border-top: 1px solid var(--line);
+  }
+
+  thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  tbody tr {
+    padding-block: 0.75rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  tbody :is(th, td) {
+    padding: 0.15rem 0;
+    border: 0;
+  }
+
+  tbody th,
+  .settings th:first-child {
+    width: auto;
+    font-weight: 600;
+  }
+
+  td[data-label]::before {
+    content: attr(data-label) ': ';
+    color: var(--ink-soft);
+  }
+
+  td > code {
+    display: inline;
+  }
+
+  .num {
+    text-align: left;
+  }
+}
+
+/* ---------- Code ---------- */
+.code {
+  position: relative;
+}
+
+pre {
+  margin: 0;
+  padding: 1rem 5rem 1rem 1rem;
+  /* Long lines wrap: a block that scrolls would need its own keyboard stop. */
+  white-space: pre-wrap;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--paper-raised);
+  line-height: 1.5;
+}
+
+.copy {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding-inline: 0.75rem;
+  border: 0;
+  background: none;
+  color: var(--brick);
+  font: inherit;
+  font-size: var(--text-sm);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.code .copy {
+  position: absolute;
+  top: 0.2rem;
+  right: 0.2rem;
+  background: var(--paper-raised);
+}
+
+/* ---------- Pictures ---------- */
+.strip {
+  width: 100%;
+  aspect-ratio: 16 / 3;
+  object-fit: cover;
+}
+
+.pair {
+  display: grid;
+  gap: 1.5rem;
+}
+
+figure img,
+figure video {
+  width: 100%;
+  border: 1px solid var(--line);
+}
+
+/* The controls get a strip of their own: over the picture they would hide its lower edge, which is
+   where the sticky bar is. */
+.loop {
+  container-type: inline-size;
+}
+
+.loop video {
+  height: calc(62.5cqw + 5rem);
+  background: var(--ink);
+  object-fit: contain;
+  object-position: top;
+}
+
+figcaption {
+  padding-top: 0.5rem;
+  color: var(--ink-soft);
+  font-size: var(--text-sm);
+}
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+}
+
+.swatches li {
+  display: grid;
+}
+
+.swatches__chip {
+  height: 3.5rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+}
+
+/* ---------- Foot ---------- */
+.foot {
+  padding-block: 1.5rem 3rem;
+  border-top: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: var(--text-sm);
+}
+
+.foot summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.foot ul {
+  columns: 16rem;
+  padding: 0;
+  margin-top: 0.75rem;
+  list-style: none;
+}
+
+@media (min-width: 60em) {
+  .frame {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    column-gap: 3rem;
+    padding-top: 2.5rem;
+  }
+
+  .side {
+    position: sticky;
+    top: 1.5rem;
+    align-self: start;
+  }
+
+  .side ul {
+    display: block;
+  }
+
+  .side a {
+    min-height: 2.25rem;
+  }
+
+  .side ul + ul {
+    margin-top: 0.75rem;
+  }
+
+  .pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

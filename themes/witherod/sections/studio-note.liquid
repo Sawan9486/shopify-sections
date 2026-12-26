@@ -1,0 +1,104 @@
+{% comment %}
+  Studio note (DESIGN.md 8): two columns. Text, hours as a two-column ruled list and the
+  place on one side; a small photo of hands at the wheel (no faces) on the other.
+{% endcomment %}
+<section class="studio-note section page-width" aria-labelledby="StudioNote-{{ section.id }}">
+  <div class="studio-note__text">
+    <h2 id="StudioNote-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+    <p class="prose">{{ section.settings.text | escape }}</p>
+    {% render 'studio-hours' %}
+    <p class="text-sm">{{ settings.studio_location | escape }}. {{ section.settings.place_note | escape }}</p>
+    {%- if section.settings.link_label != blank -%}
+      <p>
+        <a class="link" href="{{ section.settings.link | default: '/pages/studio' }}">
+          {{- section.settings.link_label | escape -}}
+        </a>
+      </p>
+    {%- endif -%}
+  </div>
+  {%- comment -%} sizes: a 3:2 photo filling a 4:5 slot is shown 1.875x the slot's width. {%- endcomment -%}
+  {% render 'photo',
+    image: section.settings.image,
+    asset: section.settings.image_asset,
+    asset_widths: '640,960,1280,1600',
+    asset_w: 3,
+    asset_h: 2,
+    position: section.settings.image_position,
+    alt: section.settings.image_alt,
+    sizes: '(min-width: 48em) 75vw, 190vw',
+    class: 'studio-note__photo'
+  %}
+</section>
+
+{% stylesheet %}
+  .studio-note {
+    display: grid;
+    gap: var(--space-6);
+  }
+  .studio-note__text {
+    display: grid;
+    align-content: start;
+    gap: var(--space-4);
+  }
+  .studio-note__photo {
+    max-width: 24rem;
+  }
+  @media (min-width: 48em) {
+    .studio-note {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      column-gap: var(--space-8);
+    }
+    /* As tall as the text beside it, whatever the text's length. */
+    .studio-note__photo {
+      aspect-ratio: auto !important; /* over the snippet's inline ratio */
+      height: 0;
+      min-height: 100%;
+      max-width: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.studio_note.name",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "t:sections.studio_note.heading", "default": "Visit the shed" },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:sections.studio_note.text",
+      "default": "The studio shop is open Thursday to Sunday. You'll see the wheels, the kilns and whatever just came out of them."
+    },
+    { "type": "text", "id": "place_note", "label": "t:sections.studio_note.place_note", "default": "Street parking." },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "t:sections.studio_note.link_label",
+      "default": "More about the studio"
+    },
+    { "type": "url", "id": "link", "label": "t:sections.studio_note.link" },
+    { "type": "image_picker", "id": "image", "label": "t:sections.studio_note.image" },
+    {
+      "type": "text",
+      "id": "image_asset",
+      "label": "t:sections.photo_asset.label",
+      "info": "t:sections.photo_asset.info",
+      "default": "studio-wheel"
+    },
+    {
+      "type": "text",
+      "id": "image_position",
+      "label": "t:sections.photo_asset.position",
+      "info": "t:sections.photo_asset.position_info",
+      "default": "54% 50%"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "t:sections.studio_note.image_alt",
+      "default": "Clay-covered hands shaping a bowl on a potter's wheel."
+    }
+  ],
+  "presets": [{ "name": "t:sections.studio_note.name" }]
+}
+{% endschema %}

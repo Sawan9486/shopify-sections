@@ -1,0 +1,59 @@
+{%- doc -%}
+  One cart line as a firing-log row: thumbnail and title (with options and line discounts),
+  a quantity stepper posting updates[], a remove link, and the line price.
+
+  On narrow screens the row is stacked (components.css). The roles repeat what the elements mean,
+  because Safari drops a table's meaning when its display changes.
+
+  @param {object} item - A cart line item
+  @param {number} index - 1-based line position (for ids)
+  @param {boolean} [grouped] - Inside a "Pick any 3" group (indented)
+{%- enddoc -%}
+{%- assign qty_id = 'CartQty-' | append: index -%}
+{%- liquid
+  assign problem = item.error_message
+  if problem == blank and item.variant.available == false
+    assign problem = 'general.sold_out' | t
+  endif
+-%}
+<tr role="row" class="cart-line{% if grouped %} cart-line--grouped{% endif %}">
+  <th role="rowheader" scope="row" class="cart-line__head">
+    <div class="cart-line__item">
+      <div class="cart-line__thumb">
+        {%- if item.image -%}
+          {{ item.image | image_url: width: 160, height: 200, crop: 'center' | image_tag: loading: 'lazy', alt: '' }}
+        {%- endif -%}
+      </div>
+      <div class="cart-line__text">
+        <a class="link-nav cart-line__title" href="{{ item.url }}">{{ item.product.title | escape }}</a>
+        {%- unless item.product.has_only_default_variant -%}
+          <span class="text-sm text-soft">{{ item.variant.title | escape }}</span>
+        {%- endunless -%}
+        {%- for allocation in item.line_level_discount_allocations -%}
+          <span class="text-sm cart-line__discount">
+            {{- allocation.discount_application.title | escape }}
+            <span class="cart-line__amount-off">(−{{ allocation.amount | money }})</span>
+          </span>
+        {%- endfor -%}
+        {%- if problem != blank -%}
+          <span class="text-sm cart-line__problem">{{ problem | escape }}</span>
+        {%- endif -%}
+      </div>
+    </div>
+  </th>
+  <td role="cell">
+    <div class="cart-line__qty">
+      {% render 'quantity-stepper', id: qty_id, name: 'updates[]', value: item.quantity, min: 0 %}
+      <a class="link text-sm" href="{{ item.url_to_remove }}">
+        {{- 'cart.remove' | t -}}
+        <span class="visually-hidden">: {{ item.product.title | escape }}</span>
+      </a>
+    </div>
+  </td>
+  <td role="cell" class="num tabular cart-line__price">
+    {%- if item.original_line_price > item.final_line_price -%}
+      <s class="price__compare">{{ item.original_line_price | money }}</s>
+    {%- endif -%}
+    {{ item.final_line_price | money }}
+  </td>
+</tr>

@@ -1,0 +1,93 @@
+{% comment %}
+  404 (DESIGN.md 8): "That page cracked in the kiln." One sentence, one photo of a broken
+  bowl, a search field and a link to the shop. Split, not centred.
+{% endcomment %}
+<div class="not-found page-width">
+  <div class="not-found__text">
+    <h1>{{ '404.title' | t }}</h1>
+    <p class="prose">{{ '404.not_found' | t }}</p>
+    <form class="not-found__search" action="{{ routes.search_url }}" method="get" role="search">
+      <div class="field">
+        <label class="field__label" for="not-found-search">{{ 'general.search_label' | t }}</label>
+        <input
+          class="field__input"
+          type="search"
+          id="not-found-search"
+          name="q"
+          placeholder="{{ 'general.search_placeholder' | t }}"
+        >
+      </div>
+      <button class="button button--secondary" type="submit">
+        {% render 'icon', name: 'search' %}
+        {{ 'search.submit' | t }}
+      </button>
+    </form>
+    <p>
+      <a class="link" href="{{ routes.all_products_collection_url }}">{{ '404.back_to_shopping' | t }}</a>
+    </p>
+  </div>
+  {% render 'photo',
+    image: section.settings.image,
+    asset: section.settings.image_asset,
+    asset_widths: '480,960',
+    asset_w: 4,
+    asset_h: 5,
+    alt: section.settings.image_alt,
+    sizes: '(min-width: 48em) 40vw, 100vw',
+    class: 'not-found__photo'
+  %}
+</div>
+
+{% stylesheet %}
+  .not-found {
+    display: grid;
+    gap: var(--space-7);
+    padding-block: var(--space-7) 0;
+  }
+  .not-found__text {
+    display: grid;
+    align-content: start;
+    gap: var(--space-5);
+  }
+  .not-found__search {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: var(--space-3);
+  }
+  .not-found__search .field {
+    flex: 1 1 16rem;
+  }
+  .not-found__photo {
+    max-width: 28rem;
+  }
+  @media (min-width: 48em) {
+    .not-found {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      column-gap: var(--space-8);
+      padding-top: var(--space-9);
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:general.404",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "t:sections.not_found.image" },
+    {
+      "type": "text",
+      "id": "image_asset",
+      "label": "t:sections.photo_asset.label",
+      "info": "t:sections.photo_asset.info",
+      "default": "404-cracked-bowl"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "t:sections.not_found.image_alt",
+      "default": "A broken dark bowl with its pieces and a speckled bowl on a wooden table."
+    }
+  ]
+}
+{% endschema %}

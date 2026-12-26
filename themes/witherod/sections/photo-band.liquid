@@ -1,0 +1,47 @@
+{% comment %}
+  One full-bleed photo (studio page). 16:9; an oat block until the photo is chosen.
+{% endcomment %}
+<div class="photo-band section">
+  {% render 'photo',
+    image: section.settings.image,
+    asset: section.settings.image_asset,
+    asset_widths: '640,960,1280,1600',
+    asset_w: 3,
+    asset_h: 2,
+    position: section.settings.image_position,
+    alt: section.settings.image_alt,
+    w: 16,
+    h: 9,
+    sizes: '100vw'
+  %}
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.photo_band.name",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "t:sections.photo_band.image" },
+    {
+      "type": "text",
+      "id": "image_asset",
+      "label": "t:sections.photo_asset.label",
+      "info": "t:sections.photo_asset.info",
+      "default": "studio-shelves"
+    },
+    {
+      "type": "text",
+      "id": "image_position",
+      "label": "t:sections.photo_asset.position",
+      "info": "t:sections.photo_asset.position_info",
+      "default": "50% 45%"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "t:sections.photo_band.image_alt",
+      "default": "Wooden shelves of unfired bowls, vases and mugs."
+    }
+  ],
+  "presets": [{ "name": "t:sections.photo_band.name" }]
+}
+{% endschema %}

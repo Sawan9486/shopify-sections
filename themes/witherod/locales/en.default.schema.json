@@ -1,0 +1,580 @@
+{
+  "general": {
+    "404": "Not found",
+    "article": "Article",
+    "block": "Block",
+    "blog": "Blog",
+    "cart": "Cart",
+    "collection": "Collection",
+    "collections": "Collections",
+    "collection_card": "Collection card",
+    "collections_grid": "Collections grid",
+    "colors": "Colors",
+    "column": "Column",
+    "content": "Content",
+    "custom_section": "Custom section",
+    "fonts": "Fonts",
+    "footer": "Footer",
+    "group": "Group",
+    "header": "Header",
+    "layout": "Layout",
+    "main": "Main",
+    "page": "Page",
+    "password": "Password",
+    "primary": "Primary",
+    "product": "Product",
+    "row": "Row",
+    "search": "Search",
+    "secondary": "Secondary",
+    "section": "Section",
+    "settings": "Settings",
+    "sidebar": "Sidebar",
+    "text": "Text",
+    "theme": "Theme",
+    "typography": "Typography"
+  },
+  "labels": {
+    "alignment": "Alignment",
+    "background": "Background",
+    "foreground": "Foreground",
+    "grid_gap": "Grid spacing",
+    "grid_item_width": "Grid item width",
+    "input_corner_radius": "Input corner radius",
+    "layout_direction": "Layout direction",
+    "menu": "Menu",
+    "padding": "Padding",
+    "page_margin": "Page margin",
+    "page_width": "Page width",
+    "show_payment_icons": "Show payment icons",
+    "text_style": "Text style",
+    "text": "Text",
+    "show_next_kiln": "Show the next kiln opening"
+  },
+  "options": {
+    "alignment": {
+      "left": "Left",
+      "center": "Center",
+      "right": "Right"
+    },
+    "direction": {
+      "horizontal": "Horizontal",
+      "vertical": "Vertical"
+    },
+    "page_width": {
+      "narrow": "Narrow",
+      "wide": "Wide"
+    },
+    "size": {
+      "large": "Large",
+      "small": "Small"
+    },
+    "text_style": {
+      "title": "Title",
+      "subtitle": "Subtitle",
+      "normal": "Normal text"
+    }
+  },
+  "sections": {
+    "intro": {
+      "name": "Intro line",
+      "heading": "Line"
+    },
+    "styleguide": {
+      "header": "Styleguide: header",
+      "colour": "Styleguide: colour",
+      "type": "Styleguide: type",
+      "space": "Styleguide: spacing",
+      "buttons": "Styleguide: buttons",
+      "inputs": "Styleguide: inputs",
+      "swatches": "Styleguide: swatches",
+      "cards": "Styleguide: product card",
+      "components": "Styleguide: tags, dialog",
+      "pack": "Styleguide: pack sections",
+      "icons": "Styleguide: icons",
+      "states": "Styleguide: empty states",
+      "version": "Version",
+      "date": "Updated"
+    },
+    "footer": {
+      "shop_menu": "Shop column menu",
+      "studio_menu": "Studio column menu"
+    },
+    "pack_slot": {
+      "name": "Pack section slot",
+      "section": "Pack section",
+      "phase": "Phase"
+    },
+    "bundle_teaser": {
+      "name": "Bundle teaser",
+      "image": "Image",
+      "image_alt": "Image alt text",
+      "heading": "Heading",
+      "text": "Text",
+      "button_label": "Button label",
+      "button_link": "Button link"
+    },
+    "text_note": {
+      "name": "Text note",
+      "heading": "Heading",
+      "text": "Text"
+    },
+    "how_its_made": {
+      "name": "How it's made",
+      "heading": "Heading",
+      "text": "Text",
+      "image": "Image",
+      "image_alt": "Image alt text"
+    },
+    "studio_note": {
+      "name": "Studio note",
+      "heading": "Heading",
+      "text": "Text",
+      "place_note": "Place note",
+      "link_label": "Link label",
+      "link": "Link",
+      "image": "Image",
+      "image_alt": "Image alt text"
+    },
+    "product_row": {
+      "name": "Product row",
+      "heading": "Heading",
+      "subheading": "Subheading",
+      "collection": "Collection"
+    },
+    "bundle_intro": {
+      "name": "Pick any 3 intro",
+      "heading": "Heading",
+      "text": "Text",
+      "tag_label": "Tag label",
+      "tag_text": "Tag text",
+      "image": "Image",
+      "image_alt": "Image alt text"
+    },
+    "not_found": {
+      "image": "Image",
+      "image_alt": "Image alt text"
+    },
+    "studio_visit": {
+      "name": "Studio visit",
+      "heading": "Heading",
+      "map_asset": "Map image file in assets/",
+      "map_asset_info": "File name of the committed OpenStreetMap export, e.g. studio-map.png. Leave empty to show a plain block.",
+      "map_alt": "Map alt text"
+    },
+    "faq_shell": {
+      "name": "FAQ page",
+      "heading": "Heading",
+      "intro": "Intro",
+      "category": "Category"
+    },
+    "pull_quote": {
+      "name": "Pull-quote",
+      "quote": "Quote",
+      "cite": "Cite"
+    },
+    "home_hero": {
+      "name": "Home hero",
+      "heading": "Heading",
+      "button_label": "Button label",
+      "button_link": "Button link",
+      "image": "Image",
+      "image_alt": "Image alt text"
+    },
+    "photo_band": {
+      "name": "Full-width photo",
+      "image": "Image",
+      "image_alt": "Image alt text"
+    },
+    "studio_story": {
+      "name": "Studio story",
+      "eyebrow": "Eyebrow",
+      "heading": "Heading",
+      "story": "Story",
+      "timeline_heading": "Timeline heading",
+      "year": "Year",
+      "entry": "Entry"
+    },
+    "glaze_wall": {
+      "name": "Glaze wall",
+      "heading": "Heading",
+      "glaze": "Glaze",
+      "note": "Note"
+    },
+    "collection": {
+      "note_heading": "Note heading",
+      "note_text": "Note text",
+      "note_image": "Note image",
+      "note_image_alt": "Note image alt text"
+    },
+    "photo_asset": {
+      "label": "Photo in theme assets",
+      "info": "Used when no image is picked: the base name of a photo in assets/, saved at several widths (e.g. home-hero for home-hero-640.jpg).",
+      "position": "Photo focus",
+      "position_info": "CSS object-position, e.g. 40% 68%: keeps the subject in view when the photo is cropped."
+    },
+    "sp_all": {
+      "color_scheme": "Color scheme",
+      "padding_top": "Top padding",
+      "padding_bottom": "Bottom padding"
+    },
+    "sp_trust_badges": {
+      "name": "Trust badges",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        },
+        "layout": {
+          "label": "Layout",
+          "row": "Row (scrolls sideways on small screens)",
+          "grid": "Grid"
+        },
+        "columns_desktop": {
+          "label": "Columns on desktop",
+          "info": "Grid layout only. Small screens show 2 columns."
+        },
+        "icon_size": {
+          "label": "Icon size",
+          "info": "Compared with the text size."
+        },
+        "alignment": {
+          "label": "Alignment",
+          "left": "Left",
+          "center": "Center"
+        }
+      },
+      "blocks": {
+        "badge": {
+          "name": "Badge",
+          "icon": {
+            "label": "Icon",
+            "none": "None",
+            "truck": "Truck",
+            "package_check": "Package with check",
+            "shield_check": "Shield with check",
+            "hand": "Hand",
+            "flame": "Flame",
+            "leaf": "Leaf",
+            "recycle": "Recycle",
+            "refresh_ccw": "Return arrows",
+            "ruler": "Ruler",
+            "clock": "Clock",
+            "map_pin": "Map pin",
+            "gift": "Gift",
+            "heart_handshake": "Handshake heart",
+            "droplets": "Droplets",
+            "microwave": "Microwave",
+            "sprout": "Sprout"
+          },
+          "custom_icon": {
+            "label": "Custom icon",
+            "info": "Replaces the icon above. A square image works best."
+          },
+          "heading": {
+            "label": "Heading"
+          },
+          "text": {
+            "label": "Text"
+          },
+          "link": {
+            "label": "Link"
+          }
+        }
+      }
+    },
+    "sp_faq": {
+      "name": "FAQ",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        },
+        "heading_size": {
+          "label": "Heading size",
+          "h2": "Medium",
+          "h3": "Small"
+        },
+        "intro": {
+          "label": "Intro"
+        },
+        "exclusive": {
+          "label": "Only one question open at a time"
+        },
+        "open_first": {
+          "label": "Open the first question"
+        },
+        "show_expand_all": {
+          "label": "Show \"Expand all\"",
+          "info": "Loads a small script (under 1 KB)."
+        },
+        "output_schema": {
+          "label": "Output FAQPage structured data",
+          "info": "Use it in one FAQ section per page. It describes the page to search engines; it doesn't promise a rich result."
+        }
+      },
+      "blocks": {
+        "question": {
+          "name": "Question",
+          "question": {
+            "label": "Question"
+          },
+          "answer": {
+            "label": "Answer"
+          }
+        },
+        "group": {
+          "name": "Group title",
+          "title": {
+            "label": "Title",
+            "info": "Starts a new group. Link to it with #faq- and the title, e.g. #faq-shipping."
+          }
+        }
+      }
+    },
+    "sp_announcement_countdown": {
+      "name": "Announcement countdown",
+      "settings": {
+        "headers": {
+          "deadline": "Deadline",
+          "countdown": "Countdown",
+          "after": "After the deadline",
+          "bar": "Bar"
+        },
+        "message": {
+          "label": "Message",
+          "info": "Write {date} and {time} to show the next date, e.g. Sale ends {date}, {time}."
+        },
+        "link": {
+          "label": "Link"
+        },
+        "deadline_date": {
+          "label": "Date",
+          "info": "YYYY-MM-DD. Leave empty for a message without a deadline."
+        },
+        "deadline_time": {
+          "label": "Time",
+          "info": "24-hour HH:MM, in the time zone below."
+        },
+        "time_zone": {
+          "label": "Time zone"
+        },
+        "time_zone_override": {
+          "label": "Other time zone",
+          "info": "Any IANA name, e.g. Asia/Kathmandu. Replaces the choice above."
+        },
+        "countdown_format": {
+          "label": "Style",
+          "dhm": "2d 4h 12m",
+          "days_text": "Ends in 3 days",
+          "none": "No countdown"
+        },
+        "deadline_label": {
+          "label": "Word before the deadline",
+          "info": "For example Ends or Opens. Used in \"Ends in 3 days\" and in the tooltip."
+        },
+        "seconds_final_hour": {
+          "label": "Show seconds in the final hour"
+        },
+        "after_deadline": {
+          "label": "When the last date passes",
+          "hide": "Close the bar",
+          "message": "Show another message",
+          "info": "This is for pages already open. Pages loaded after the deadline never show the bar."
+        },
+        "expired_message": {
+          "label": "After-deadline message"
+        },
+        "dismissible": {
+          "label": "Shoppers can dismiss the bar"
+        },
+        "deadline_dates": {
+          "label": "Several dates",
+          "info": "One per line, YYYY-MM-DD or YYYY-MM-DD HH:MM. The bar shows the next one and moves on by itself."
+        },
+        "dates_setting": {
+          "label": "Theme setting with the dates",
+          "info": "Optional, for developers: the ID of a theme setting that holds such a list, so other parts of the theme can share it."
+        }
+      }
+    },
+    "sp_size_guide": {
+      "name": "Size guide",
+      "settings": {
+        "metafield_ref": {
+          "label": "Size guide metafield",
+          "info": "Product metafield that points to a size guide, as namespace.key."
+        },
+        "highlight_ref": {
+          "label": "Highlighted row metafield",
+          "info": "Product metafield with the name of this product's row, as namespace.key."
+        },
+        "trigger_label": {
+          "label": "Button label"
+        },
+        "trigger_style": {
+          "label": "Button style",
+          "info": "None: open it from your own element with the attribute data-size-guide-open.",
+          "link": "Text link",
+          "button": "Button",
+          "none": "None"
+        },
+        "button_class": {
+          "label": "Button classes",
+          "info": "Your theme's classes, used when the style is Button."
+        },
+        "default_unit": {
+          "label": "Units shown first",
+          "imperial": "Inches and fl oz",
+          "metric": "Centimetres and ml"
+        },
+        "metric_label": {
+          "label": "Label for metric"
+        },
+        "imperial_label": {
+          "label": "Label for imperial"
+        },
+        "show_image": {
+          "label": "Show the measuring image"
+        }
+      }
+    },
+    "sp_sticky_atc": {
+      "name": "Sticky add to cart",
+      "settings": {
+        "show_image": {
+          "label": "Show the product image"
+        },
+        "show_variant_picker": {
+          "label": "Show the variant picker",
+          "info": "Hidden when the product has one variant."
+        },
+        "visibility": {
+          "label": "Show on",
+          "both": "Phones and desktop",
+          "mobile": "Phones only",
+          "desktop": "Desktop only"
+        },
+        "add_label": {
+          "label": "Button label"
+        },
+        "sold_out_label": {
+          "label": "Sold-out label"
+        },
+        "after_add": {
+          "label": "After adding",
+          "refresh": "Stay and update the cart",
+          "redirect": "Go to the cart page",
+          "info": "Stay works with cart drawers and notifications built like Dawn's, or with the section IDs below. If neither is found, the cart page opens."
+        },
+        "cart_section_ids": {
+          "label": "Cart section IDs",
+          "info": "Comma-separated. These sections are redrawn after adding."
+        },
+        "main_form_selector": {
+          "label": "Main product form",
+          "info": "CSS selector. The first match with a submit button is used."
+        },
+        "button_class": {
+          "label": "Button classes",
+          "info": "Your theme's button classes."
+        }
+      }
+    },
+    "sp_bundle_builder": {
+      "name": "Bundle builder",
+      "settings": {
+        "headers": {
+          "deal": "The deal",
+          "layout": "Layout",
+          "cart": "Cart"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "collection": {
+          "label": "Collection",
+          "info": "The pieces shoppers can choose from. Use the same collection in the discount."
+        },
+        "products_limit": {
+          "label": "Most products to show"
+        },
+        "bundle_size": {
+          "label": "Pieces in a bundle",
+          "info": "Must match the discount's minimum quantity."
+        },
+        "discount_percent": {
+          "label": "Discount shown",
+          "info": "Keep 0 until the discount is active: shoppers then see no saving. After that, enter the same percentage here."
+        },
+        "discount_help": "This section shows the deal; Shopify gives it. Create it once: Discounts > Create discount > Amount off products > Automatic discount. Set the same percentage, the same collection, and a minimum quantity of items equal to the pieces in a bundle. It then applies to any such number of pieces from the collection, however they were added.",
+        "allow_duplicates": {
+          "label": "Allow the same piece more than once"
+        },
+        "show_variant_select": {
+          "label": "Show a variant picker"
+        },
+        "columns_desktop": {
+          "label": "Columns on desktop"
+        },
+        "columns_mobile": {
+          "label": "Columns on phones",
+          "one": "1",
+          "two": "2"
+        },
+        "image_ratio": {
+          "label": "Image shape",
+          "adapt": "As uploaded",
+          "square": "Square",
+          "portrait": "Portrait (4:5)"
+        },
+        "add_label": {
+          "label": "Button label"
+        },
+        "after_add": {
+          "label": "After adding",
+          "refresh": "Stay and update the cart",
+          "redirect": "Go to the cart page",
+          "info": "Stay works with cart drawers and notifications built like Dawn's, or with the section IDs below. If neither is found, the cart page opens."
+        },
+        "cart_section_ids": {
+          "label": "Cart section IDs",
+          "info": "Comma-separated, five at most. These sections are redrawn after adding."
+        },
+        "button_class": {
+          "label": "Button classes",
+          "info": "Your theme's button classes."
+        }
+      }
+    }
+  },
+  "settings_schema": {
+    "colors": {
+      "name": "Colors",
+      "info": "scheme-1 is paper and ink, scheme-2 is rutile and paper. Pack sections pick one with their own color scheme setting.",
+      "background": "Background",
+      "text": "Text",
+      "button": "Button",
+      "button_label": "Button label",
+      "secondary_button_label": "Secondary button and outline",
+      "link": "Link"
+    },
+    "studio": {
+      "name": "Studio",
+      "kiln_openings": "Kiln openings",
+      "kiln_openings_info": "One per line, YYYY-MM-DD HH:MM, in the store's time zone. The header, the empty cart and the announcement bar show the next one by themselves.",
+      "location": "Location line",
+      "hours": "Opening hours",
+      "hours_info": "One line per day: day | hours.",
+      "hours_short": "Opening hours, short",
+      "hours_note": "Note under the hours",
+      "parking": "Parking note",
+      "email": "Contact email",
+      "phone": "Contact phone",
+      "home_description": "Home page description",
+      "home_description_info": "Used for search engines when Online Store > Preferences has no description.",
+      "credits_url": "Photo credits link",
+      "credits_url_info": "Links \"credits\" in the footer line. Leave empty until the photos are in."
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "bundle": {
+      "type": "sp-bundle-builder",
+      "settings": {
+        "heading": "Pick any 3, save 15%",
+        "collection": "pick-any-3",
+        "bundle_size": 3,
+        "discount_percent": 15,
+        "columns_desktop": 4
+      }
+    }
+  },
+  "order": ["bundle"]
+}

@@ -1,0 +1,196 @@
+{
+  "404": {
+    "title": "That page cracked in the kiln.",
+    "not_found": "It might have moved or sold out. Try a search, or start from what's in stock.",
+    "back_to_shopping": "Shop what's in stock"
+  },
+  "accessibility": {
+    "skip_to_content": "Skip to content",
+    "close": "Close",
+    "decrease_quantity": "Decrease quantity",
+    "increase_quantity": "Increase quantity"
+  },
+  "general": {
+    "loading": "Adding…",
+    "sold_out": "Sold out",
+    "quantity": "Quantity",
+    "shop_in_stock": "Shop what's in stock",
+    "search_label": "Search the shop",
+    "search_placeholder": "Mugs, bowls, a glaze name"
+  },
+  "header": {
+    "home": "{{ shop }} home",
+    "next_kiln_html": "Next kiln opening: <span class=\"tabular\">{{ date }}</span>",
+    "cart": "Cart ({{ count }})",
+    "menu": "Main menu",
+    "shop_all": "Shop all",
+    "menu_button": "Menu"
+  },
+  "footer": {
+    "fictional": "Witherod Kiln is a fictional studio for a Shopify demo.",
+    "location": "West Asheville, NC 28806",
+    "shop_menu": "Shop",
+    "studio_menu": "Studio",
+    "visit": "Visit",
+    "contact": "Contact",
+    "photos_html": "Photos: Unsplash and Pexels contributors (<a class=\"link\" href=\"{{ url }}\">credits</a>)."
+  },
+  "badges": {
+    "next_kiln": "In the next kiln",
+    "seconds": "Seconds",
+    "sold_out": "Sold out",
+    "this_piece": "This piece"
+  },
+  "product": {
+    "swatch_sold_out": "sold out",
+    "glaze": "Glaze",
+    "size_guide": "Size guide",
+    "add_to_cart": "Add to cart",
+    "from_price_html": "From {{ price }}",
+    "regular_price": "Regular price",
+    "sale_price": "Sale price",
+    "show_image": "Show image {{ number }} of {{ total }}",
+    "options": "Options",
+    "capacity": "Capacity",
+    "capacity_value": "{{ oz }} oz ({{ ml }} ml)",
+    "dimensions": "Size (cm)",
+    "weight": "Weight",
+    "care": "Care",
+    "unavailable": "Unavailable",
+    "how_its_made": "How it's made"
+  },
+  "blog": {
+    "article_comments": "Comments",
+    "article_metadata_html": "{{ date }} by {{ author }}",
+    "comment_form_body": "Comment",
+    "comment_form_email": "Email",
+    "comment_form_name": "Name",
+    "comment_form_submit": "Post",
+    "comment_form_title": "Add a comment"
+  },
+  "cart": {
+    "checkout": "Checkout",
+    "title": "Cart",
+    "update": "Update",
+    "remove": "Remove",
+    "empty": "Your cart is empty.",
+    "empty_kiln": "The next kiln opens {{ date }}. Until then, here's what's in stock.",
+    "empty_no_kiln": "Here's what's in stock.",
+    "demo_note": "Demo store: no real orders. Test payments only.",
+    "item": "Piece",
+    "price": "Price",
+    "subtotal": "Subtotal",
+    "total": "Total",
+    "bundle_label": "Pick any 3",
+    "taxes_shipping": "Shipping and taxes are worked out at checkout."
+  },
+  "customers": {
+    "login": {
+      "email": "Email",
+      "password": "Password",
+      "submit": "Sign in",
+      "title": "Login"
+    }
+  },
+  "collections": {
+    "title": "Collections"
+  },
+  "gift_card": {
+    "add_to_apple_wallet": "Add to Apple Wallet",
+    "card": "Gift card",
+    "expired": "This gift card has expired",
+    "expires_on": "Expires on {{ expires_on }}",
+    "use_at_checkout": "Use this gift card at checkout"
+  },
+  "password": {
+    "title": "This shop is private",
+    "password": "Password",
+    "enter": "Enter"
+  },
+  "search": {
+    "title": "Search",
+    "placeholder": "Search articles, pages, or products",
+    "submit": "Search",
+    "no_results_html": "No results found for {{ terms }}",
+    "results_for_html": "{{ count }} results found for {{ terms }}"
+  },
+  "section_pack": {
+    "general": {
+      "close": "Close",
+      "loading": "Adding…",
+      "error": "Something went wrong. Please try again."
+    },
+    "sticky_atc": {
+      "added": "Added to cart",
+      "region": "Buy {{ title }}",
+      "variant": "Option",
+      "sold_out_suffix": "(sold out)",
+      "busy": "The shop is busy. Wait a moment and try again."
+    },
+    "size_guide": {
+      "units": "Units",
+      "this_piece": "This piece",
+      "title": "{{ name }}: sizes",
+      "editor_none": "Size guide: this product has no size guide, so shoppers see nothing here.",
+      "editor_invalid": "Size guide: check this product's guide. It needs columns, one unit per column, and rows with one value per column. Shoppers see nothing here."
+    },
+    "bundle": {
+      "count": "{{ picked }} of {{ total }} picked",
+      "pick": "Add to bundle: {{ title }}",
+      "pick_short": "Add to bundle",
+      "quantity": "{{ title }}: how many",
+      "one_more": "One more {{ title }}",
+      "one_less": "One less {{ title }}",
+      "remove": "Remove {{ title }}",
+      "slot_empty": "Empty slot {{ number }}",
+      "just_sold_out": "{{ title }} just sold out. Pick {{ count }} more.",
+      "sold_out": "Sold out",
+      "sold_out_suffix": "(sold out)",
+      "show_picks": "Your picks",
+      "subtotal": "Subtotal",
+      "saving": "You save (est.)",
+      "total": "Total (est.)",
+      "applied_in_cart": "Discount applied in cart",
+      "added": "{{ count }} pieces added. The cart takes off {{ discount }}.",
+      "added_plain": "{{ count }} pieces added. The cart shows the final price.",
+      "editor_empty": "Bundle builder: choose a collection with products in the section settings."
+    },
+    "faq": {
+      "expand_all": "Expand all",
+      "collapse_all": "Collapse all"
+    },
+    "countdown": {
+      "region": "Announcement",
+      "dismiss": "Dismiss announcement",
+      "units": "d h m s",
+      "editor_date": "Check the dates: each must be YYYY-MM-DD, with an optional HH:MM (24-hour). A date that can't be read is left out.",
+      "editor_zone": "The time zone override isn't a known zone name, so the zone from the list is used.",
+      "editor_expired": "The last date has passed. Shoppers no longer see this bar.",
+      "date_format": "%a %-d %b",
+      "time_format": "%-l:%M %P"
+    },
+    "trust_badges": {
+      "label": "Good to know"
+    }
+  },
+  "sections": {
+    "pack_slot": {
+      "note": "{{ name }} goes here ({{ phase }})."
+    }
+  },
+  "collection": {
+    "filter_glaze": "Filter by glaze",
+    "all_glazes": "All glazes",
+    "pages": "Pages",
+    "empty": "Nothing in this glaze right now.",
+    "empty_text": "It sold out at the last kiln. Try another glaze, or see everything in stock."
+  },
+  "studio": {
+    "year": "Year",
+    "entry": "Entry",
+    "map_credit": "Map data: © OpenStreetMap contributors"
+  },
+  "faq": {
+    "categories": "Question categories"
+  }
+}

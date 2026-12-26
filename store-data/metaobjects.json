@@ -1,0 +1,114 @@
+{
+  "note": "column_units: 'cm' and 'ml' convert to inches and fl oz; '-' means a text column that does not convert (the admin does not accept an empty list item). rows: paste as JSON.",
+  "definition": {
+    "name": "Size guide",
+    "type": "size_guide",
+    "access": {
+      "storefronts": true
+    },
+    "fields": [
+      {
+        "key": "name",
+        "label": "Name",
+        "type": "single_line_text_field",
+        "required": true
+      },
+      {
+        "key": "columns",
+        "label": "Columns",
+        "type": "list.single_line_text_field",
+        "required": true
+      },
+      {
+        "key": "column_units",
+        "label": "Column units",
+        "type": "list.single_line_text_field",
+        "required": true
+      },
+      {
+        "key": "rows",
+        "label": "Rows",
+        "type": "json",
+        "required": true
+      },
+      {
+        "key": "notes",
+        "label": "Notes",
+        "type": "rich_text_field",
+        "required": false
+      },
+      {
+        "key": "measuring_image",
+        "label": "Measuring image",
+        "type": "file_reference",
+        "required": false
+      }
+    ]
+  },
+  "entries": [
+    {
+      "handle": "mugs-and-cups",
+      "name": "Mugs and cups",
+      "columns": ["Piece", "Capacity", "Height", "Width", "Width with handle"],
+      "column_units": ["-", "ml", "cm", "cm", "cm"],
+      "rows": [
+        ["Everyday Mug", 355, 9.5, 8.5, 11.5],
+        ["Big Morning Mug", 475, 11, 9, 12.5],
+        ["Espresso Cup", 90, 6, 6.5, 8.5],
+        ["Handleless Tumbler", 300, 10, 8, 8],
+        ["Seconds Mug", 355, 9.5, 8.5, 11.5]
+      ],
+      "notes": "Capacity is filled to the brim. Handmade: each piece varies by up to 5%."
+    },
+    {
+      "handle": "bowls",
+      "name": "Bowls",
+      "columns": ["Piece", "Capacity", "Diameter", "Height"],
+      "column_units": ["-", "ml", "cm", "cm"],
+      "rows": [
+        ["Cereal Bowl", 650, 15, 6.5],
+        ["Noodle Bowl", 1100, 19, 8],
+        ["Wide Serving Bowl", 2800, 28, 9]
+      ],
+      "notes": "Diameter is measured across the rim."
+    },
+    {
+      "handle": "plates-and-dishes",
+      "name": "Plates and dishes",
+      "columns": ["Piece", "Diameter", "Height"],
+      "column_units": ["-", "cm", "cm"],
+      "rows": [
+        ["Dinner Plate", 27, 2.5],
+        ["Side Plate", 20, 2],
+        ["Ring Dish", 10, 2]
+      ],
+      "notes": "Our dinner plate fits a standard 30 cm (12 in) cupboard and most dishwashers."
+    },
+    {
+      "handle": "vases",
+      "name": "Vases",
+      "columns": ["Piece", "Height", "Width", "Opening"],
+      "column_units": ["-", "cm", "cm", "cm"],
+      "rows": [
+        ["Bud Vase, Short", 10, 7, 1.5],
+        ["Bud Vase, Tall", 16, 7.5, 1.5],
+        ["Bottle Vase", 26, 13, 3]
+      ],
+      "notes": ""
+    },
+    {
+      "handle": "planters",
+      "name": "Planters",
+      "columns": ["Piece", "Fits nursery pot", "Inner diameter", "Inner depth", "Outer height"],
+      "column_units": ["-", "-", "cm", "cm", "cm"],
+      "rows": [
+        ["Hanging, for 4 in pot", "4 in (10 cm)", 11, 9, 11],
+        ["Hanging, for 6 in pot", "6 in (15 cm)", 16, 12, 14],
+        ["Footed, Small", "4 in (10 cm)", 11, 10, 13],
+        ["Footed, Medium", "6 in (15 cm)", 16, 14, 17],
+        ["Footed, Large", "8 in (20 cm)", 21, 18, 22]
+      ],
+      "notes": "Nursery pot sizes are the pot's top diameter. All planters have a drainage hole."
+    }
+  ]
+}

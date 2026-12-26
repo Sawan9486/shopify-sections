@@ -1,0 +1,87 @@
+{% comment %}
+  Pick any 3 page, header area (DESIGN.md 8): a kraft-tag card on the left with the rule in
+  plain words, and a photo of shelves of cups on the right. The builder (sp-bundle-builder) follows.
+{% endcomment %}
+<div class="bundle-intro page-width">
+  <div class="bundle-intro__text">
+    <h1>{{ section.settings.heading | escape }}</h1>
+    <p class="prose">{{ section.settings.text | escape }}</p>
+    <div class="bundle-intro__tag">
+      {% render 'kraft-tag', label: section.settings.tag_label, value: section.settings.tag_text %}
+    </div>
+  </div>
+  {% render 'photo',
+    image: section.settings.image,
+    asset: section.settings.image_asset,
+    asset_widths: '480,800,1380',
+    asset_w: 3,
+    asset_h: 2,
+    alt: section.settings.image_alt,
+    w: 3,
+    h: 2,
+    sizes: '(min-width: 48em) 55vw, 100vw',
+    eager: true
+  %}
+</div>
+
+{% stylesheet %}
+  .bundle-intro {
+    display: grid;
+    gap: var(--space-6);
+    padding-top: var(--space-7);
+  }
+  .bundle-intro__text {
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    gap: var(--space-4);
+  }
+  @media (min-width: 48em) {
+    .bundle-intro {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      column-gap: var(--space-7);
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.bundle_intro.name",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "t:sections.bundle_intro.heading", "default": "Pick any 3, save 15%" },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:sections.bundle_intro.text",
+      "default": "Mugs, tumblers, cereal bowls, side plates and bud vases. Pick the same piece twice if you like."
+    },
+    {
+      "type": "text",
+      "id": "tag_label",
+      "label": "t:sections.bundle_intro.tag_label",
+      "default": "Choose any three from this shelf."
+    },
+    {
+      "type": "text",
+      "id": "tag_text",
+      "label": "t:sections.bundle_intro.tag_text",
+      "default": "The 15% comes off in your cart."
+    },
+    { "type": "image_picker", "id": "image", "label": "t:sections.bundle_intro.image" },
+    {
+      "type": "text",
+      "id": "image_asset",
+      "label": "t:sections.photo_asset.label",
+      "info": "t:sections.photo_asset.info",
+      "default": "bundle-kiln-shelf"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "t:sections.bundle_intro.image_alt",
+      "default": "Two wooden shelves of small cups in turquoise, white, blue and plum."
+    }
+  ],
+  "presets": [{ "name": "t:sections.bundle_intro.name" }]
+}
+{% endschema %}

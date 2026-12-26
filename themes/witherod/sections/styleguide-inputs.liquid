@@ -1,0 +1,93 @@
+{% comment %}
+  Styleguide part 6: text input, native select and quantity stepper in default, focus,
+  error and disabled states. Forced states use .is-focus and are taken out of the tab order.
+{% endcomment %}
+<section class="sg sg--roomy page-width" id="sg-inputs" aria-labelledby="sg-inputs-title">
+  <div class="sg__head">
+    <span class="sg__number">06</span>
+    <h2 id="sg-inputs-title">Inputs</h2>
+  </div>
+
+  <div class="sg-fields">
+    <div class="field">
+      <label class="field__label" for="sg-input-default">{{ 'general.search_label' | t }}</label>
+      <input
+        class="field__input"
+        type="search"
+        id="sg-input-default"
+        placeholder="{{ 'general.search_placeholder' | t }}"
+      >
+      <span class="sg-state__name">default (live)</span>
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="sg-input-focus">{{ 'general.search_label' | t }}</label>
+      <input class="field__input is-focus" type="search" id="sg-input-focus" value="Rutile Blue" tabindex="-1">
+      <span class="sg-state__name">focus (forced)</span>
+    </div>
+
+    <div class="field field--error">
+      <label class="field__label" for="sg-input-error">Email</label>
+      <input
+        class="field__input"
+        type="email"
+        id="sg-input-error"
+        value="hello@witherodkiln"
+        aria-invalid="true"
+        aria-describedby="sg-input-error-message"
+      >
+      <p class="field__message" id="sg-input-error-message">
+        {%- render 'icon', name: 'circle-alert' -%}
+        <span>Enter a full email address, like hello@witherodkiln.example.com.</span>
+      </p>
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="sg-input-disabled">Store password</label>
+      <input class="field__input" type="text" id="sg-input-disabled" value="Shared on the demo page" disabled>
+      <span class="sg-state__name">disabled</span>
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="sg-select">{{ 'product.glaze' | t }}</label>
+      <div class="field__select-wrap">
+        <select class="field__select" id="sg-select">
+          <option>Shino White</option>
+          <option selected>Rutile Blue</option>
+          <option disabled>Tenmoku (sold out)</option>
+          <option>Speckled Oat</option>
+        </select>
+        {%- render 'icon', name: 'chevron-down' -%}
+      </div>
+      <span class="sg-state__name">select (live; sold-out option disabled)</span>
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="sg-select-disabled">{{ 'product.glaze' | t }}</label>
+      <div class="field__select-wrap">
+        <select class="field__select" id="sg-select-disabled" disabled>
+          <option>Creek Celadon (sold out)</option>
+        </select>
+        {%- render 'icon', name: 'chevron-down' -%}
+      </div>
+      <span class="sg-state__name">select disabled</span>
+    </div>
+
+    <div>
+      {% render 'quantity-stepper', id: 'sg-qty', value: 1, max: 9 %}
+      <span class="sg-state__name">stepper (live, 1 to 9)</span>
+    </div>
+
+    <div>
+      {% render 'quantity-stepper', id: 'sg-qty-disabled', value: 1, disabled: true %}
+      <span class="sg-state__name">stepper disabled</span>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.styleguide.inputs",
+  "settings": []
+}
+{% endschema %}

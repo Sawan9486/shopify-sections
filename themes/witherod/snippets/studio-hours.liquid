@@ -1,0 +1,17 @@
+{%- doc -%}
+  Studio opening hours from the theme setting (one "day | hours" pair per line), as a
+  two-column ruled list. Used in the footer, the home studio note and the studio page.
+{%- enddoc -%}
+{%- assign lines = settings.studio_hours | newline_to_br | split: '<br />' -%}
+<dl class="hours">
+  {%- for line in lines -%}
+    {%- assign parts = line | split: '|' -%}
+    {%- assign day = parts[0] | strip -%}
+    {%- if day != blank -%}
+      <div class="hours__row">
+        <dt>{{ day | escape }}</dt>
+        <dd class="tabular">{{ parts[1] | strip | escape }}</dd>
+      </div>
+    {%- endif -%}
+  {%- endfor -%}
+</dl>

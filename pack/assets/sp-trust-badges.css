@@ -1,0 +1,161 @@
+/* Trust badges (sp-trust-badges.liquid). Everything sits in @layer sp, so any theme rule wins.
+   Sizes are in px and em: some themes (Dawn) set the root font size to 10px. */
+@layer sp {
+  .sp-trust-badges {
+    padding-block: calc(var(--sp-padding-top) * 0.75) calc(var(--sp-padding-bottom) * 0.75);
+    background: rgb(var(--color-background, 255 255 255));
+    color: rgb(var(--color-foreground, 18 18 18));
+  }
+
+  .sp-trust-badges__inner {
+    max-width: var(--page-width, 1200px);
+    margin-inline: auto;
+  }
+
+  .sp-trust-badges__title {
+    margin: 0;
+    padding-bottom: 24px;
+  }
+
+  .sp-trust-badges--center .sp-trust-badges__title {
+    text-align: center;
+  }
+
+  .sp-trust-badges__list {
+    display: grid;
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Grid: 2 columns on small screens, the chosen number from 990px. */
+  .sp-trust-badges--grid .sp-trust-badges__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Row: one line. It scrolls sideways with snap while the badges don't fit. The column count
+     comes from the markup, so badges still loading have their place and the others don't move. */
+  .sp-trust-badges--row .sp-trust-badges__list {
+    grid-template-columns: repeat(var(--sp-count, 4), minmax(230px, 1fr));
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+  }
+
+  /* Small screens: the row runs to both screen edges, so a cut badge reads as "scroll me".
+     Done with position and padding, not margins: many themes reset margins to 0. */
+  @media (max-width: 749.98px) {
+    .sp-trust-badges--row {
+      overflow-x: clip;
+    }
+
+    .sp-trust-badges--row .sp-trust-badges__list {
+      position: relative;
+      left: calc(50% - 50vw);
+      box-sizing: border-box;
+      width: 100vw;
+      padding-inline: calc(50vw - 50%);
+      scroll-padding-inline: 16px;
+    }
+  }
+
+  .sp-trust-badges__item {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75em;
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+
+  .sp-trust-badges--center .sp-trust-badges__item {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  /* Two narrow columns: the icon goes above the text, so the text keeps the full width. */
+  @media (max-width: 749.98px) {
+    .sp-trust-badges--grid .sp-trust-badges__list {
+      gap: 24px 16px;
+    }
+
+    .sp-trust-badges--grid .sp-trust-badges__item {
+      flex-direction: column;
+      gap: 0.5em;
+    }
+  }
+
+  /* The icon scales with the text: 1em here is the badge's own text size. */
+  .sp-trust-badges__icon {
+    flex: none;
+    font-size: var(--sp-icon-size, 1.25em);
+    line-height: 1;
+  }
+
+  .sp-trust-badges__icon > * {
+    display: block;
+    width: 1em;
+    height: 1em;
+  }
+
+  .sp-trust-badges__image {
+    object-fit: contain;
+  }
+
+  .sp-trust-badges__content {
+    display: grid;
+    gap: 0.25em;
+    min-width: 0;
+  }
+
+  .sp-trust-badges__heading {
+    margin: 0;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .sp-trust-badges__text {
+    font-size: 0.9em;
+    line-height: 1.5;
+    text-wrap: balance;
+  }
+
+  .sp-trust-badges__link {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  /* The whole badge is the tap target; links inside the text stay on top of it. */
+  .sp-trust-badges__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    min-height: 44px;
+  }
+
+  .sp-trust-badges__text a {
+    position: relative;
+    z-index: 1;
+    color: inherit;
+  }
+
+  @media (min-width: 750px) {
+    .sp-trust-badges {
+      padding-block: var(--sp-padding-top) var(--sp-padding-bottom);
+    }
+  }
+
+  @media (min-width: 990px) {
+    .sp-trust-badges--grid .sp-trust-badges__list {
+      grid-template-columns: repeat(var(--sp-columns, 4), minmax(0, 1fr));
+    }
+
+    .sp-trust-badges--row .sp-trust-badges__list {
+      grid-template-columns: repeat(var(--sp-count, 4), minmax(150px, 1fr));
+    }
+  }
+}

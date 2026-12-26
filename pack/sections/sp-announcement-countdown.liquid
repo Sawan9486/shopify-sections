@@ -1,0 +1,354 @@
+{% comment %}
+  Announcement bar with an optional countdown. The deadline is a wall-clock time in one
+  time zone, the same moment for every shopper. Every date is a real one the merchant entered: nothing
+  restarts by itself. With several dates the bar moves on to the next one when one passes.
+  After the last: Liquid stops printing the bar, the inline guard hides copies already cached, and an
+  open page switches to the after-deadline message or closes the bar (sp-announcement-countdown.js).
+  Needs: snippets/sp-countdown-guard.liquid, assets/sp-announcement-countdown.css and .js.
+{% endcomment %}
+{%- liquid
+  assign s = section.settings
+  assign default_time = s.deadline_time | strip | default: '23:59'
+
+  # Three places can hold dates, and all of them count: the single date, the list, and a theme
+  # setting named by the merchant, so a header or cart line can share the same list.
+  assign shared = settings[s.dates_setting]
+  assign lines = s.deadline_dates | append: '<br />' | append: shared | newline_to_br | prepend: '<br />' | prepend: s.deadline_date | split: '<br />'
+  assign valid = ''
+  for line in lines
+    assign parts = line | strip | split: ' '
+    if parts.size == 0
+      continue
+    endif
+    assign date = parts[0]
+    assign time = parts[1] | default: default_time
+    # A date is valid when it survives a round trip: 2027-02-30 comes back as 2 March.
+    assign date_back = date | append: ' 12:00' | date: '%s' | times: 1 | date: '%Y-%m-%d'
+    assign time_back = '2001-01-15 ' | append: time | date: '%H:%M'
+    if date_back == date and time_back == time
+      assign valid = valid | append: date | append: ' ' | append: time | append: ','
+    else
+      assign invalid = true
+    endif
+  endfor
+  assign valid = valid | split: ',' | sort | uniq
+
+  # Liquid can't resolve a zone's offset, so it drops a date once it is past in every zone.
+  assign now = 'now' | date: '%s' | times: 1
+  assign upcoming = ''
+  for wall in valid
+    assign over_everywhere = wall | append: ' +0000' | date: '%s' | plus: 50400
+    if now <= over_everywhere
+      assign upcoming = upcoming | append: wall | append: ','
+    endif
+  endfor
+  assign upcoming = upcoming | split: ','
+  assign deadline = upcoming.first
+
+  assign date_format = 'section_pack.countdown.date_format' | t
+  assign time_format = 'section_pack.countdown.time_format' | t
+  assign has_slots = false
+  if s.message contains '{date}' or s.message contains '{time}'
+    assign has_slots = true
+  endif
+
+  assign show = true
+  if s.message == blank
+    assign show = false
+  elsif deadline == blank and valid.size > 0
+    assign show = false
+  elsif deadline == blank and has_slots
+    assign show = false
+  endif
+  if request.design_mode
+    assign show = true
+  endif
+
+  assign counting = false
+  if deadline and s.countdown_format != 'none'
+    assign counting = true
+  endif
+
+  # {date} and {time} in the message follow the next date.
+  assign message = s.message
+  if has_slots and deadline
+    assign day = deadline | date: date_format
+    assign hour = deadline | date: time_format
+    assign day_slot = '<span data-when="1">' | append: day | append: '</span>'
+    assign hour_slot = '<span data-when="2">' | append: hour | append: '</span>'
+    assign message = message | replace: '{date}', day_slot | replace: '{time}', hour_slot
+  endif
+  if s.dismissible
+    assign campaign = s.message | md5
+    assign key = 'sp-bar:' | append: campaign
+  endif
+-%}
+{%- capture dates_json -%}
+  [{%- for wall in upcoming limit: 60 -%}
+    {%- assign day = wall | date: date_format -%}
+    {%- assign hour = wall | date: time_format -%}
+    [{{ wall | json }},{{ day | json }},{{ hour | json }}]{%- unless forloop.last -%},{%- endunless -%}
+  {%- endfor -%}]
+{%- endcapture -%}
+{%- if show -%}
+  {{ 'sp-announcement-countdown.css' | asset_url | stylesheet_tag }}
+  {%- if deadline or s.dismissible or request.design_mode -%}
+    <script src="{{ 'sp-announcement-countdown.js' | asset_url }}" type="module" defer></script>
+  {%- endif -%}
+  <sp-countdown
+    class="sp-countdown color-{{ s.color_scheme }} gradient"
+    role="region"
+    aria-label="{{ 'section_pack.countdown.region' | t | escape }}"
+    {% if deadline %}
+      data-dates="{{ dates_json | strip | escape }}"
+      data-zone="{{ s.time_zone | escape }}"
+      data-zone-override="{{ s.time_zone_override | strip | escape }}"
+      data-format="{{ s.countdown_format }}"
+      data-label="{{ s.deadline_label | escape }}"
+      data-units="{{ 'section_pack.countdown.units' | t | escape }}"
+      data-after="{{ s.after_deadline }}"
+      {% if s.seconds_final_hour %}
+        data-seconds
+      {% endif %}
+    {% endif %}
+    {% if s.dismissible %}
+      data-key="{{ key }}"
+    {% endif %}
+  >
+    {%- unless request.design_mode -%}
+      {%- if deadline or s.dismissible -%}
+        {%- render 'sp-countdown-guard' -%}
+      {%- endif -%}
+    {%- endunless -%}
+    <div class="sp-countdown__inner page-width{% if s.dismissible %} sp-countdown__inner--dismissible{% endif %}">
+      <div class="sp-countdown__body{% if counting %} sp-countdown__body--timed{% endif %} h5">
+        {%- comment -%} A message with its own links keeps them; one link can't sit inside another. {%- endcomment -%}
+        {%- if s.link != blank and s.message contains '<a ' -%}
+          {%- assign own_links = true -%}
+        {%- endif -%}
+        {%- if s.link != blank and own_links != true -%}
+          <a class="sp-countdown__message sp-countdown__link" href="{{ s.link }}" data-message>{{ message }}</a>
+        {%- else -%}
+          <span class="sp-countdown__message" data-message>{{ message }}</span>
+        {%- endif -%}
+        {%- if has_slots and upcoming.size > 1 -%}
+          <script>
+            ((b) =>
+              b.spAt > 0 &&
+              b
+                .querySelectorAll('[data-when]')
+                .forEach((e) => (e.textContent = JSON.parse(b.dataset.dates)[b.spAt][e.dataset.when])))(
+              document.currentScript.closest('sp-countdown'),
+            );
+          </script>
+        {%- endif -%}
+        {%- if counting -%}
+          {%- comment -%}
+            The hidden sample keeps the countdown's width from the first paint, so the ticking
+            digits never move the message.
+          {%- endcomment -%}
+          {%- liquid
+            assign units = 'section_pack.countdown.units' | t | split: ' '
+            if s.countdown_format == 'days_text'
+              assign sample = s.deadline_label | append: ' in 00 minutes'
+            else
+              assign widest = upcoming[1] | default: deadline
+              assign days = widest | append: ' +0000' | date: '%s' | plus: 50400 | minus: now | divided_by: 86400
+              assign sample = '' | append: days | append: units[0] | append: ' 00' | append: units[1] | append: ' 00' | append: units[2]
+            endif
+          -%}
+          <span class="sp-countdown__timer" data-timer>
+            <span class="sp-countdown__sample" aria-hidden="true">{{ sample | escape }}</span>
+            <time class="sp-countdown__value" role="timer" aria-live="off" data-value></time>
+          </span>
+        {%- endif -%}
+      </div>
+      {%- if s.dismissible -%}
+        <button
+          class="sp-countdown__dismiss"
+          type="button"
+          aria-label="{{ 'section_pack.countdown.dismiss' | t | escape }}"
+          data-dismiss
+        >
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M18 6 6 18" /><path d="m6 6 12 12" />
+          </svg>
+        </button>
+      {%- endif -%}
+    </div>
+    {%- if deadline and s.after_deadline == 'message' and s.expired_message != blank -%}
+      <template data-expired>{{ s.expired_message }}</template>
+    {%- endif -%}
+    {%- if request.design_mode -%}
+      <p
+        class="sp-countdown__warning"
+        data-warning
+        data-expired-text="{{ 'section_pack.countdown.editor_expired' | t | escape }}"
+        data-zone-text="{{ 'section_pack.countdown.editor_zone' | t | escape }}"
+        {% unless invalid %}
+          hidden
+        {% endunless %}
+      >
+        {{- 'section_pack.countdown.editor_date' | t -}}
+      </p>
+    {%- endif -%}
+  </sp-countdown>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.sp_announcement_countdown.name",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "message",
+      "label": "t:sections.sp_announcement_countdown.settings.message.label",
+      "info": "t:sections.sp_announcement_countdown.settings.message.info",
+      "default": "Order by Dec 12 for delivery by Dec 24"
+    },
+    { "type": "url", "id": "link", "label": "t:sections.sp_announcement_countdown.settings.link.label" },
+    {
+      "type": "header",
+      "content": "t:sections.sp_announcement_countdown.settings.headers.deadline"
+    },
+    {
+      "type": "text",
+      "id": "deadline_date",
+      "label": "t:sections.sp_announcement_countdown.settings.deadline_date.label",
+      "info": "t:sections.sp_announcement_countdown.settings.deadline_date.info",
+      "placeholder": "2027-12-12"
+    },
+    {
+      "type": "text",
+      "id": "deadline_time",
+      "label": "t:sections.sp_announcement_countdown.settings.deadline_time.label",
+      "info": "t:sections.sp_announcement_countdown.settings.deadline_time.info",
+      "default": "23:59"
+    },
+    {
+      "type": "textarea",
+      "id": "deadline_dates",
+      "label": "t:sections.sp_announcement_countdown.settings.deadline_dates.label",
+      "info": "t:sections.sp_announcement_countdown.settings.deadline_dates.info",
+      "placeholder": "2027-01-08 10:00"
+    },
+    {
+      "type": "text",
+      "id": "dates_setting",
+      "label": "t:sections.sp_announcement_countdown.settings.dates_setting.label",
+      "info": "t:sections.sp_announcement_countdown.settings.dates_setting.info"
+    },
+    {
+      "type": "select",
+      "id": "time_zone",
+      "label": "t:sections.sp_announcement_countdown.settings.time_zone.label",
+      "options": [
+        { "value": "America/New_York", "label": "New York (Eastern)" },
+        { "value": "America/Chicago", "label": "Chicago (Central)" },
+        { "value": "America/Denver", "label": "Denver (Mountain)" },
+        { "value": "America/Phoenix", "label": "Phoenix (Arizona)" },
+        { "value": "America/Los_Angeles", "label": "Los Angeles (Pacific)" },
+        { "value": "America/Anchorage", "label": "Anchorage (Alaska)" },
+        { "value": "Pacific/Honolulu", "label": "Honolulu (Hawaii)" },
+        { "value": "America/Toronto", "label": "Toronto" },
+        { "value": "America/Sao_Paulo", "label": "São Paulo" },
+        { "value": "Europe/London", "label": "London" },
+        { "value": "Europe/Paris", "label": "Paris" },
+        { "value": "Europe/Berlin", "label": "Berlin" },
+        { "value": "Europe/Lisbon", "label": "Lisbon" },
+        { "value": "Africa/Johannesburg", "label": "Johannesburg" },
+        { "value": "Asia/Dubai", "label": "Dubai" },
+        { "value": "Asia/Kolkata", "label": "Kolkata" },
+        { "value": "Asia/Singapore", "label": "Singapore" },
+        { "value": "Asia/Tokyo", "label": "Tokyo" },
+        { "value": "Australia/Sydney", "label": "Sydney" },
+        { "value": "Pacific/Auckland", "label": "Auckland" }
+      ],
+      "default": "America/New_York"
+    },
+    {
+      "type": "text",
+      "id": "time_zone_override",
+      "label": "t:sections.sp_announcement_countdown.settings.time_zone_override.label",
+      "info": "t:sections.sp_announcement_countdown.settings.time_zone_override.info"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.sp_announcement_countdown.settings.headers.countdown"
+    },
+    {
+      "type": "select",
+      "id": "countdown_format",
+      "label": "t:sections.sp_announcement_countdown.settings.countdown_format.label",
+      "options": [
+        { "value": "dhm", "label": "t:sections.sp_announcement_countdown.settings.countdown_format.dhm" },
+        { "value": "days_text", "label": "t:sections.sp_announcement_countdown.settings.countdown_format.days_text" },
+        { "value": "none", "label": "t:sections.sp_announcement_countdown.settings.countdown_format.none" }
+      ],
+      "default": "dhm"
+    },
+    {
+      "type": "text",
+      "id": "deadline_label",
+      "label": "t:sections.sp_announcement_countdown.settings.deadline_label.label",
+      "info": "t:sections.sp_announcement_countdown.settings.deadline_label.info",
+      "default": "Ends"
+    },
+    {
+      "type": "checkbox",
+      "id": "seconds_final_hour",
+      "label": "t:sections.sp_announcement_countdown.settings.seconds_final_hour.label",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "t:sections.sp_announcement_countdown.settings.headers.after"
+    },
+    {
+      "type": "select",
+      "id": "after_deadline",
+      "label": "t:sections.sp_announcement_countdown.settings.after_deadline.label",
+      "info": "t:sections.sp_announcement_countdown.settings.after_deadline.info",
+      "options": [
+        { "value": "hide", "label": "t:sections.sp_announcement_countdown.settings.after_deadline.hide" },
+        { "value": "message", "label": "t:sections.sp_announcement_countdown.settings.after_deadline.message" }
+      ],
+      "default": "hide"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "expired_message",
+      "label": "t:sections.sp_announcement_countdown.settings.expired_message.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.sp_announcement_countdown.settings.headers.bar"
+    },
+    {
+      "type": "checkbox",
+      "id": "dismissible",
+      "label": "t:sections.sp_announcement_countdown.settings.dismissible.label",
+      "default": false
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.sp_all.color_scheme",
+      "default": "scheme-2"
+    }
+  ],
+  "presets": [{ "name": "t:sections.sp_announcement_countdown.name" }]
+}
+{% endschema %}

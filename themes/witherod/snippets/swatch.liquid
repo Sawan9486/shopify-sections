@@ -1,0 +1,49 @@
+{%- doc -%}
+  Glaze test-tile swatch: a radio input with a visible text label (DESIGN.md 7, 12).
+  Sold out: a line across the tile plus the words "sold out"; the input stays focusable
+  and carries aria-disabled, so it can still be read and the shopper learns why. The note
+  sits inside the label, so it is already part of the accessible name: no aria-describedby,
+  or screen readers would say it twice.
+
+  @param {string} name - Radio group name
+  @param {string} value - Input value
+  @param {string} glaze - Glaze name, also the visible label
+  @param {string} id - Unique input id
+  @param {boolean} [checked] - Selected
+  @param {boolean} [sold_out] - No stock for this option
+  @param {string} [state] - Forced state class for the styleguide: "is-hover" or "is-focus"
+  @param {number} [index] - Option position (0-based), for the product page's variant picker
+{%- enddoc -%}
+{%- capture token -%}{%- render 'glaze-token', glaze: glaze -%}{%- endcapture -%}
+<label
+  class="swatch{% if sold_out %} swatch--sold-out{% endif %}{% if state != blank %} {{ state }}{% endif %}"
+  for="{{ id }}"
+>
+  <input
+    class="swatch__input"
+    type="radio"
+    id="{{ id }}"
+    name="{{ name | escape }}"
+    value="{{ value | escape }}"
+    {% if index != blank %}
+      data-option-index="{{ index }}"
+    {% endif %}
+    {% if checked %}
+      checked
+    {% endif %}
+    {% if sold_out %}
+      aria-disabled="true"
+    {% endif %}
+  >
+  <span class="swatch__tile" style="--swatch: var({{ token | strip }});"></span>
+  <span class="swatch__label">{{ glaze | escape }}</span>
+  {%- comment -%} Always present (hidden when in stock) so the variant picker can show it. {%- endcomment -%}
+  <span
+    class="swatch__note"
+    {% unless sold_out %}
+      hidden
+    {% endunless %}
+  >
+    {{- 'product.swatch_sold_out' | t -}}
+  </span>
+</label>

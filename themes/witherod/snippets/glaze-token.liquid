@@ -1,0 +1,27 @@
+{%- doc -%}
+  Outputs the swatch token for a glaze name, e.g. "Rutile Blue" → "--glaze-rutile".
+  Unknown names fall back to --oat (a plain test tile).
+
+  @param {string} glaze - Glaze name from DEMO_DATA.md section 3
+{%- enddoc -%}
+{%- liquid
+  assign key = glaze | downcase
+  case key
+    when 'shino white'
+      echo '--glaze-shino'
+    when 'speckled oat'
+      echo '--glaze-oat'
+    when 'creek celadon'
+      echo '--glaze-celadon'
+    when 'rutile blue'
+      echo '--glaze-rutile'
+    when 'ash green'
+      echo '--glaze-ash'
+    when 'iron red'
+      echo '--glaze-iron'
+    when 'tenmoku'
+      echo '--glaze-tenmoku'
+    else
+      echo '--oat'
+  endcase
+-%}

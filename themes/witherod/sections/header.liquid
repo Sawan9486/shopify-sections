@@ -1,0 +1,336 @@
+{% comment %}
+  Header (DESIGN.md 8, 12): chop-mark logo left, nav centre-left, "Next kiln opening" right, cart.
+  Below 64em the nav moves into a menu dialog (theme.js opens it, traps focus natively, and
+  returns focus to the button). Sticky; a line appears once the page scrolls (theme.js adds
+  .is-scrolled from a sentinel, so nothing measures on scroll). Menu items with children open
+  as a disclosure (<details>) on desktop and as a nested list in the dialog.
+{% endcomment %}
+{%- liquid
+  assign menu = section.settings.menu
+-%}
+{%- if section.settings.show_next_kiln -%}
+  {%- capture kiln_json -%}{% render 'kiln-dates' %}{%- endcapture -%}
+  {%- capture kiln_date -%}{% render 'kiln-dates', next_only: true %}{%- endcapture -%}
+{%- endif -%}
+<div class="site-header__sentinel" data-header-sentinel aria-hidden="true"></div>
+<header class="site-header" data-header>
+  <div class="site-header__inner page-width">
+    <a class="site-header__logo link-nav" href="{{ routes.root_url }}">
+      {% render 'chop-mark' %}
+      <span>{{ shop.name | escape }}</span>
+    </a>
+
+    {%- if menu.links.size > 0 -%}
+      <nav class="site-header__nav" aria-label="{{ 'header.menu' | t }}">
+        <ul class="site-header__menu" role="list">
+          {%- for link in menu.links -%}
+            <li>
+              {%- if link.links.size > 0 -%}
+                <details class="nav-disclosure" data-disclosure>
+                  <summary class="link-nav nav-disclosure__summary">
+                    {{- link.title | escape -}}
+                    {% render 'icon', name: 'chevron-down' %}
+                  </summary>
+                  <ul class="nav-disclosure__list" role="list">
+                    <li>
+                      <a class="link-nav" href="{{ link.url }}">{{ 'header.shop_all' | t }}</a>
+                    </li>
+                    {%- for child in link.links -%}
+                      <li>
+                        <a
+                          class="link-nav"
+                          href="{{ child.url }}"
+                          {% if child.current %}
+                            aria-current="page"
+                          {% endif %}
+                        >
+                          {{- child.title | escape -}}
+                        </a>
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                </details>
+              {%- else -%}
+                <a
+                  class="link-nav"
+                  href="{{ link.url }}"
+                  {% if link.current %}
+                    aria-current="page"
+                  {% endif %}
+                >
+                  {{- link.title | escape -}}
+                </a>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+    {%- endif -%}
+
+    <div class="site-header__end{% if menu.links.size > 0 %} site-header__end--menu{% endif %}">
+      {%- if kiln_date != blank -%}
+        <p class="site-header__kiln text-xs" data-kiln="{{ kiln_json | escape }}">
+          {{ 'header.next_kiln_html' | t: date: kiln_date }}
+        </p>
+      {%- endif -%}
+      <a class="site-header__cart link-nav tabular" href="{{ routes.cart_url }}">
+        {{- 'header.cart' | t: count: cart.item_count -}}
+      </a>
+      {%- if menu.links.size > 0 -%}
+        <button
+          class="site-header__menu-button button button--text"
+          type="button"
+          data-dialog-open="MenuDialog"
+          aria-haspopup="dialog"
+        >
+          {% render 'icon', name: 'menu' %}
+          <span>{{ 'header.menu_button' | t }}</span>
+        </button>
+      {%- endif -%}
+    </div>
+  </div>
+</header>
+
+{%- if menu.links.size > 0 -%}
+  <dialog
+    class="dialog menu-dialog"
+    id="MenuDialog"
+    aria-labelledby="MenuDialogTitle"
+    data-scroll-lock
+  >
+    <div class="dialog__header">
+      <h2 class="dialog__title" id="MenuDialogTitle" tabindex="-1" data-dialog-title>
+        {{ 'header.menu' | t }}
+      </h2>
+      <button class="dialog__close button button--text" type="button" data-dialog-close>
+        {% render 'icon', name: 'x' %}
+        <span class="visually-hidden">{{ 'accessibility.close' | t }}</span>
+      </button>
+    </div>
+    <nav class="dialog__body menu-dialog__body" aria-labelledby="MenuDialogTitle">
+      <ul class="menu-dialog__list" role="list">
+        {%- for link in menu.links -%}
+          <li>
+            <a
+              class="link-nav menu-dialog__link"
+              href="{{ link.url }}"
+              {% if link.current %}
+                aria-current="page"
+              {% endif %}
+            >
+              {{- link.title | escape -}}
+            </a>
+            {%- if link.links.size > 0 -%}
+              <ul class="menu-dialog__sublist" role="list">
+                {%- for child in link.links -%}
+                  <li>
+                    <a
+                      class="link-nav"
+                      href="{{ child.url }}"
+                      {% if child.current %}
+                        aria-current="page"
+                      {% endif %}
+                    >
+                      {{- child.title | escape -}}
+                    </a>
+                  </li>
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+      {%- if kiln_date != blank -%}
+        <p class="menu-dialog__kiln text-sm" data-kiln="{{ kiln_json | escape }}">
+          {{ 'header.next_kiln_html' | t: date: kiln_date }}
+        </p>
+      {%- endif -%}
+    </nav>
+  </dialog>
+{%- endif -%}
+
+{% stylesheet %}
+  .site-header__sentinel {
+    height: 0;
+  }
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background-color: var(--paper);
+    border-bottom: 1px solid transparent;
+    transition: border-color var(--duration) var(--ease-out);
+  }
+  .site-header.is-scrolled {
+    border-bottom-color: var(--line);
+  }
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2) var(--space-6);
+    min-height: 4rem;
+  }
+  .site-header__logo {
+    flex: 0 1 auto;
+    min-width: 0;
+    gap: var(--space-3);
+    font-family: var(--font-display);
+    font-size: var(--text-md);
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .site-header__nav {
+    display: none;
+  }
+  .site-header__menu {
+    display: flex;
+    gap: 0 var(--space-5);
+    padding: 0;
+    list-style: none;
+  }
+  .site-header__end {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    margin-left: auto;
+  }
+  /* Right-aligned: painted before the menu button arrives, the cart link would jump. */
+  .site-header__end--menu:not(:has(.site-header__menu-button > span)) {
+    visibility: hidden;
+  }
+  .site-header__kiln {
+    display: none;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+  .site-header__cart {
+    white-space: nowrap;
+  }
+  .site-header__menu-button {
+    --button-fg: var(--ink);
+    gap: var(--space-2);
+    padding-inline: var(--space-2);
+  }
+  .nav-disclosure {
+    position: relative;
+  }
+  .nav-disclosure__summary {
+    gap: var(--space-1);
+    list-style: none;
+    cursor: pointer;
+  }
+  .nav-disclosure__summary::-webkit-details-marker {
+    display: none;
+  }
+  .nav-disclosure__summary .icon {
+    width: 1rem;
+    height: 1rem;
+    transition: transform var(--duration) var(--ease-out);
+  }
+  .nav-disclosure[open] .nav-disclosure__summary .icon {
+    transform: rotate(180deg);
+  }
+  .nav-disclosure__list {
+    position: absolute;
+    top: 100%;
+    left: calc(-1 * var(--space-4));
+    z-index: 2;
+    min-width: 14rem;
+    margin-top: var(--space-1);
+    padding: var(--space-2) var(--space-4);
+    list-style: none;
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-1);
+  }
+  .menu-dialog {
+    width: min(100% - var(--space-7), 26rem);
+    height: 100%;
+    max-height: none;
+    margin: 0 0 0 auto;
+    border-radius: 0;
+  }
+  .menu-dialog__list,
+  .menu-dialog__sublist {
+    padding: 0;
+    list-style: none;
+  }
+  .menu-dialog__list > li {
+    border-bottom: 1px solid var(--line);
+    padding-block: var(--space-2);
+  }
+  .menu-dialog__link {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+  }
+  .menu-dialog__sublist {
+    display: grid;
+    padding: 0 0 var(--space-2) var(--space-4);
+  }
+  .menu-dialog__kiln {
+    margin-top: var(--space-5);
+    color: var(--ink-soft);
+  }
+  /* Small phones: the menu icon stands alone, and the word stays as its accessible name. */
+  @media (max-width: 25.99em) {
+    .site-header__inner {
+      column-gap: var(--space-4);
+    }
+    .site-header__end {
+      gap: var(--space-3);
+    }
+    .site-header__menu-button span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+  @media (max-width: 22.4em) {
+    .site-header__inner {
+      column-gap: var(--space-2);
+    }
+    .site-header__logo {
+      gap: var(--space-2);
+    }
+    .site-header__end {
+      gap: var(--space-1);
+    }
+  }
+  @media (min-width: 48em) {
+    .site-header__kiln:not([hidden]) {
+      display: block;
+    }
+  }
+  @media (min-width: 64em) {
+    .site-header__nav {
+      display: block;
+    }
+    .site-header__menu-button {
+      display: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:general.header",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "t:labels.menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_next_kiln",
+      "label": "t:labels.show_next_kiln",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

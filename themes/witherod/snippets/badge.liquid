@@ -1,0 +1,21 @@
+{%- doc -%}
+  Small tag: "In the next kiln" (celadon), "Seconds" (oat), "Sold out" (ink outline)
+  or "This piece" (bisque fill, line border: marks a highlighted size guide row).
+
+  @param {string} type - "next_kiln", "seconds", "sold_out" or "this_piece"
+  @param {string} [class] - Extra classes
+{%- enddoc -%}
+{%- liquid
+  case type
+    when 'next_kiln'
+      assign modifier = 'badge--kiln'
+    when 'seconds'
+      assign modifier = 'badge--seconds'
+    when 'this_piece'
+      assign modifier = 'badge--piece'
+    else
+      assign modifier = 'badge--sold-out'
+  endcase
+  assign key = 'badges.' | append: type
+-%}
+<span class="badge {{ modifier }}{% if class != blank %} {{ class }}{% endif %}">{{ key | t }}</span>

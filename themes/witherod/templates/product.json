@@ -1,0 +1,113 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "product",
+      "settings": {}
+    },
+    "size-guide": {
+      "type": "sp-size-guide",
+      "settings": {
+        "trigger_style": "none",
+        "default_unit": "imperial"
+      }
+    },
+    "sticky-atc": {
+      "type": "sp-sticky-atc",
+      "settings": {
+        "after_add": "redirect",
+        "color_scheme": "scheme-1"
+      }
+    },
+    "made": {
+      "type": "how-its-made",
+      "settings": {}
+    },
+    "trust": {
+      "type": "sp-trust-badges",
+      "settings": {
+        "layout": "grid",
+        "columns_desktop": 2,
+        "color_scheme": "scheme-3",
+        "padding_top": 48,
+        "padding_bottom": 48
+      },
+      "blocks": {
+        "b1": {
+          "type": "badge",
+          "settings": {
+            "icon": "shield-check",
+            "heading": "Lead-free, food-⁠safe glazes",
+            "text": "Mixed in the studio from tested recipes."
+          }
+        },
+        "b2": {
+          "type": "badge",
+          "settings": {
+            "icon": "flame",
+            "heading": "Fired to cone 6",
+            "text": "Stoneware that holds up to daily use."
+          }
+        },
+        "b3": {
+          "type": "badge",
+          "settings": {
+            "icon": "package-check",
+            "heading": "Arrives broken? We replace it",
+            "text": "Send us a photo within 7 days of delivery."
+          }
+        },
+        "b4": {
+          "type": "badge",
+          "settings": {
+            "icon": "truck",
+            "heading": "Free US shipping over $120",
+            "text": "Flat $8 below that. Ships in 2⁠–⁠4 business days."
+          }
+        }
+      },
+      "block_order": ["b1", "b2", "b3", "b4"]
+    },
+    "faq": {
+      "type": "sp-faq",
+      "settings": {
+        "heading": "Care questions",
+        "padding_top": 0,
+        "padding_bottom": 0
+      },
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Is everything dishwasher safe?",
+            "answer": "<p>Mugs, cups, bowls and plates are dishwasher and microwave safe. Hand wash the Wide Serving Bowl because of its size. Vases and planters aren't meant for the dishwasher.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Can I put it in the oven?",
+            "answer": "<p>Not recommended. Stoneware can crack with sudden temperature changes, and we don't test for oven use.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Why doesn't my mug look exactly like the photo?",
+            "answer": "<p>Every piece is thrown by hand and glazes move in the kiln. Sizes vary by up to 5% and colour varies from piece to piece. We photograph pieces from the same kiln as the ones we ship.</p>"
+          }
+        }
+      },
+      "block_order": ["q1", "q2", "q3"]
+    }
+  },
+  "order": ["main", "size-guide", "sticky-atc", "made", "trust", "faq"]
+}

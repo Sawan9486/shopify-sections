@@ -1,0 +1,58 @@
+{%- doc -%}
+  Quantity stepper: a number input with 44px − and + buttons (behaviour in theme.js).
+  Without JS the number input still works on its own.
+
+  @param {string} id - Input id
+  @param {string} [name] - Input name (default "quantity")
+  @param {number} [value] - Start value (default 1)
+  @param {number} [min] - Minimum (default 1)
+  @param {number} [max] - Maximum, e.g. available stock
+  @param {boolean} [disabled] - Disable the whole stepper
+{%- enddoc -%}
+{%- liquid
+  assign input_name = name | default: 'quantity'
+  assign start = value | default: 1
+  assign lowest = min | default: 1
+-%}
+<div class="field">
+  <label class="field__label" for="{{ id }}">{{ 'general.quantity' | t }}</label>
+  <quantity-stepper class="stepper">
+    <button
+      class="stepper__button"
+      type="button"
+      data-step="-1"
+      aria-label="{{ 'accessibility.decrease_quantity' | t }}"
+      {% if disabled %}
+        disabled
+      {% endif %}
+    >
+      {%- render 'icon', name: 'minus' -%}
+    </button>
+    <input
+      class="stepper__input"
+      type="number"
+      inputmode="numeric"
+      id="{{ id }}"
+      name="{{ input_name | escape }}"
+      value="{{ start }}"
+      min="{{ lowest }}"
+      {% if max %}
+        max="{{ max }}"
+      {% endif %}
+      {% if disabled %}
+        disabled
+      {% endif %}
+    >
+    <button
+      class="stepper__button"
+      type="button"
+      data-step="1"
+      aria-label="{{ 'accessibility.increase_quantity' | t }}"
+      {% if disabled %}
+        disabled
+      {% endif %}
+    >
+      {%- render 'icon', name: 'plus' -%}
+    </button>
+  </quantity-stepper>
+</div>

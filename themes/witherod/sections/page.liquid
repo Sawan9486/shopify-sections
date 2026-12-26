@@ -1,0 +1,26 @@
+{% comment %}
+  Default page (e.g. Shipping & returns): left-aligned title and the page content as prose.
+{% endcomment %}
+<article class="page-default page-width">
+  <h1>{{ page.title | escape }}</h1>
+  <div class="prose rte">{{ page.content }}</div>
+</article>
+
+{% stylesheet %}
+  .page-default {
+    display: grid;
+    gap: var(--space-5);
+    padding-top: var(--space-7);
+  }
+  .rte a {
+    color: var(--brick);
+    text-underline-offset: 3px;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:general.page",
+  "settings": []
+}
+{% endschema %}

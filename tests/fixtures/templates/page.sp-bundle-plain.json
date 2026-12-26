@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "bundle": {
+      "type": "sp-bundle-builder",
+      "settings": {
+        "collection": "pick-any-3"
+      }
+    }
+  },
+  "order": ["bundle"]
+}

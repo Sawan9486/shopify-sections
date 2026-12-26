@@ -1,0 +1,27 @@
+{%- doc -%}
+  Colour schemes from theme settings, written as Dawn-style RGB triplets
+  (--color-background: 245 239 230) so pack sections read this theme exactly as they read Dawn.
+  scheme-1 also applies to :root. A section opts in with class="color-{{ section.settings.color_scheme }}".
+{%- enddoc -%}
+{% style %}
+  {%- for scheme in settings.color_schemes -%}
+    {%- if forloop.index == 1 -%}:root,{%- endif %}
+    .color-{{ scheme.id }} {
+      --color-background: {{ scheme.settings.background.rgb }};
+      --color-foreground: {{ scheme.settings.text.rgb }};
+      --color-button: {{ scheme.settings.button.rgb }};
+      --color-button-text: {{ scheme.settings.button_label.rgb }};
+      --color-secondary-button: {{ scheme.settings.background.rgb }};
+      --color-secondary-button-text: {{ scheme.settings.secondary_button_label.rgb }};
+      --color-link: {{ scheme.settings.link.rgb }};
+      --color-shadow: {{ scheme.settings.text.rgb }};
+      --gradient-background: rgb(var(--color-background));
+    }
+  {%- endfor %}
+  {%- for scheme in settings.color_schemes %}
+    .color-{{ scheme.id }} {
+      background-color: rgb(var(--color-background));
+      color: rgb(var(--color-foreground));
+    }
+  {%- endfor %}
+{% endstyle %}

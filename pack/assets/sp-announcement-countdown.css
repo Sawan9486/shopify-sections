@@ -1,0 +1,121 @@
+/* Announcement and countdown bar (sp-announcement-countdown.liquid).
+   Everything sits in @layer sp, so any theme rule wins. */
+@layer sp {
+  .sp-countdown {
+    display: block;
+    background: rgb(var(--color-background, 243 243 243));
+    color: rgb(var(--color-foreground, 18 18 18));
+  }
+
+  .sp-countdown[hidden],
+  .sp-countdown__warning[hidden] {
+    display: none;
+  }
+
+  .sp-countdown__inner {
+    display: grid;
+    align-items: center;
+    max-width: var(--page-width, 1200px);
+    min-height: 44px;
+    margin-inline: auto;
+  }
+
+  /* Equal side columns keep the text centred beside the button. */
+  .sp-countdown__inner--dismissible {
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+  }
+
+  .sp-countdown__inner--dismissible .sp-countdown__body {
+    grid-column: 2;
+  }
+
+  .sp-countdown__body {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0 1em;
+    padding-block: 8px;
+    font-size: 0.88em;
+    line-height: 1.4;
+    text-align: center;
+    text-wrap: pretty;
+  }
+
+  /* The text is centred, so it would jump if it were painted before the countdown arrives. */
+  .sp-countdown__body--timed:not(:has(.sp-countdown__value)) {
+    visibility: hidden;
+  }
+
+  .sp-countdown a {
+    color: inherit;
+  }
+
+  .sp-countdown__link {
+    /* Not flex: the message holds date slots, and its text must wrap as one line of text. */
+    display: inline-block;
+    padding-block: 4px;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+
+  .sp-countdown a:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .sp-countdown a:focus-visible,
+  .sp-countdown__dismiss:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+    box-shadow: none;
+  }
+
+  .sp-countdown__timer {
+    display: inline-grid;
+    justify-items: start;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .sp-countdown__timer > * {
+    grid-area: 1 / 1;
+  }
+
+  .sp-countdown__sample {
+    visibility: hidden;
+  }
+
+  .sp-countdown__dismiss {
+    display: grid;
+    grid-column: 3;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .sp-countdown__warning {
+    margin: 0;
+    padding: 8px 16px;
+    border-top: 1px dashed currentColor;
+    font-size: 0.88em;
+    text-align: center;
+  }
+
+  .sp-countdown--closing {
+    height: 0;
+    overflow: hidden;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sp-countdown--closing {
+      transition: height 200ms ease-out;
+    }
+  }
+}

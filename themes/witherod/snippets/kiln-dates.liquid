@@ -1,0 +1,41 @@
+{%- doc -%}
+  The kiln openings still to come, from Theme settings > Studio > Kiln openings (one per line,
+  "2027-01-08 10:00", in the store's time zone). Prints a JSON list of [unix seconds, "Fri 8 Jan"]
+  for theme.js, or only the next one's text. Prints nothing when none is left.
+
+  @param {boolean} [next_only] - Print the next opening as text, e.g. "Fri 8 Jan"
+{%- enddoc -%}
+{%- liquid
+  assign now = 'now' | date: '%s' | times: 1
+  assign lines = settings.kiln_openings | newline_to_br | split: '<br />'
+  assign keep = ''
+  for line in lines
+    assign wall = line | strip
+    # Anything that doesn't come back as itself is not a date and time: leave it out.
+    assign back = wall | date: '%s' | times: 1 | date: '%Y-%m-%d %H:%M'
+    if wall == back
+      assign keep = keep | append: wall | append: ','
+    endif
+  endfor
+  assign walls = keep | split: ',' | sort | uniq
+  assign out = ''
+  for wall in walls
+    assign stamp = wall | date: '%s' | times: 1
+    if stamp <= now
+      continue
+    endif
+    assign day = wall | date: '%a %-d %b'
+    if next_only
+      echo day
+      break
+    endif
+    assign day = day | json
+    assign out = out | append: ',[' | append: stamp | append: ',' | append: day | append: ']'
+  endfor
+  if out != ''
+    assign out = out | remove_first: ','
+    echo '['
+    echo out
+    echo ']'
+  endif
+-%}

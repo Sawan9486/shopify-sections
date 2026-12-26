@@ -1,0 +1,61 @@
+{
+  "sections": {
+    "first": {
+      "type": "sp-faq",
+      "settings": {
+        "heading": "Escaping",
+        "show_expand_all": true,
+        "open_first": true,
+        "intro": "<p>Three questions.</p>"
+      },
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Is \"food-safe\" <b>really</b> safe? </script><script>window.__pwned=1</script>",
+            "answer": "<p>Yes: \"tested\" &amp; fired. </p><p>Even &lt;/script&gt;&lt;script&gt;window.__pwned=2&lt;/script&gt; &lt;5% shrink, it's <strong>fine</strong>.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Back\\slash and 100% café?",
+            "answer": "<ul><li>One</li><li>Two</li></ul>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "No answer yet",
+            "answer": ""
+          }
+        }
+      },
+      "block_order": ["q1", "q2", "q3"]
+    },
+    "second": {
+      "type": "sp-faq",
+      "settings": {
+        "heading": "Second section"
+      },
+      "blocks": {
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "How long does shipping take?",
+            "answer": "<p>We ship within 2–4 business days by USPS Ground Advantage. Most orders arrive 3–6 days after that.</p>"
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "How much is shipping?",
+            "answer": "<p>Flat $8 in the US. Free over $120.</p>"
+          }
+        }
+      },
+      "block_order": ["q4", "q5"]
+    }
+  },
+  "order": ["first", "second"]
+}

@@ -1,0 +1,63 @@
+# Static checks on pull requests and on pushes to main. No secrets and no store needed.
+# The browser tests need a development store and its preview, so they run by hand: pnpm e2e.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  SHOPIFY_CLI_NO_ANALYTICS: '1'
+  PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+  DAWN_REF: v16.2.0
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Fetch Dawn
+        run: pnpm themes:fetch
+
+      - name: Sync the pack into both themes
+        run: |
+          pnpm sync witherod
+          pnpm sync dawn
+
+      - name: Theme Check (pack, witherod, dawn)
+        run: pnpm check
+
+      - name: Lint (ESLint, Prettier, hex check)
+        run: |
+          pnpm exec eslint .
+          pnpm format --check
+          pnpm check:hex
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Unit tests
+        run: pnpm test
+
+      - name: JS size budget
+        run: pnpm size

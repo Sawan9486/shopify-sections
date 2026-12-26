@@ -1,0 +1,76 @@
+{% comment %}
+  Styleguide part 2: every colour token with hex, use and contrast against paper (DESIGN.md 4),
+  then the glaze tokens as test tiles. Hex values here are text, not styles; chips use the tokens.
+{% endcomment %}
+{%- capture palette -%}
+paper|#F5EFE6|Page background|—~
+paper-raised|#FBF8F3|Cards, dialog, sticky bar|—~
+bisque|#EADFD0|Alternate band, table header|ink-soft 5.9:1~
+oat|#D8C9B2|Placeholders, skeletons, kraft tag|ink on oat 9.6:1~
+ink|#2B221D|Body text, headings|13.6:1~
+ink-soft|#5E5048|Captions, meta|6.8:1~
+line|#CDBBA5|Decorative rules|decorative~
+line-strong|#9B8672|Input borders, swatch outlines|3.0:1 (non-text)~
+brick|#9C4426|Primary buttons, links|paper on brick 5.6:1~
+brick-press|#7E351C|Button hover and pressed|paper on it 7.6:1~
+celadon|#A9C1AE|Accent: "In the next kiln", once per screen|ink on celadon 8.1:1~
+rutile|#2F5866|Announcement bar, scheme-2|paper on rutile 6.8:1~
+success|#3D6647|Added to cart, in stock|5.8:1~
+warning|#8A5A12|Deadline in the final hour|5.2:1~
+error|#A3382A|Form errors, "Just sold out"|5.8:1~
+focus|#2B221D|Focus outline|13.6:1
+{%- endcapture -%}
+{%- capture glazes -%}
+Shino White|#EDE4D6|Gas~
+Speckled Oat|#D3C2A4|Electric~
+Creek Celadon|#9DB8A5|Gas~
+Rutile Blue|#3F6B7A|Electric~
+Ash Green|#7A8460|Electric~
+Iron Red|#8E3B22|Gas~
+Tenmoku|#3B2418|Gas
+{%- endcapture -%}
+
+<section class="sg page-width" id="sg-colour" aria-labelledby="sg-colour-title">
+  <div class="sg__head">
+    <span class="sg__number">02</span>
+    <h2 id="sg-colour-title">Colour</h2>
+    <p class="sg__note">
+      Contrast is against paper unless the line says otherwise. No gradients, no pure black or white. Brick on one
+      button per screen region; celadon once per screen.
+    </p>
+  </div>
+
+  <ul class="sg-colours" role="list">
+    {%- assign rows = palette | strip | split: '~' -%}
+    {%- for row in rows -%}
+      {%- assign c = row | strip | split: '|' -%}
+      <li class="sg-colour">
+        <span class="sg-colour__chip" style="--chip: var(--{{ c[0] }});"></span>
+        <span class="sg-colour__name">--{{ c[0] }}</span>
+        <span class="sg-colour__meta">{{ c[1] }} · {{ c[3] }}</span>
+        <span>{{ c[2] }}</span>
+      </li>
+    {%- endfor -%}
+  </ul>
+
+  <h3 class="sg__sub">Glazes: product data only, never UI colour</h3>
+  <ul class="sg-glazes" role="list">
+    {%- assign rows = glazes | strip | split: '~' -%}
+    {%- for row in rows -%}
+      {%- assign g = row | strip | split: '|' -%}
+      {%- capture token -%}{%- render 'glaze-token', glaze: g[0] -%}{%- endcapture -%}
+      <li class="sg-glaze">
+        <span class="swatch__tile" style="--swatch: var({{ token | strip }});"></span>
+        <span class="swatch__label">{{ g[0] }}</span>
+        <span class="sg-glaze__hex">{{ g[1] }} · {{ g[2] }}</span>
+      </li>
+    {%- endfor -%}
+  </ul>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.styleguide.colour",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,200 @@
+{
+  "sections": {
+    "bar": {
+      "type": "sp-announcement-countdown",
+      "settings": {
+        "message": "Welcome to our store",
+        "deadline_date": "2035-06-15",
+        "deadline_time": "10:00",
+        "time_zone": "America/New_York",
+        "countdown_format": "none",
+        "color_scheme": "scheme-1"
+      }
+    },
+    "native-columns": {
+      "type": "multicolumn",
+      "settings": {
+        "title": "Good to know",
+        "heading_size": "h2",
+        "columns_desktop": 4,
+        "background_style": "none",
+        "column_alignment": "left",
+        "button_label": "",
+        "image_width": "third"
+      },
+      "blocks": {
+        "c0": {
+          "type": "column",
+          "settings": {
+            "title": "Made in West Asheville",
+            "text": "<p>Thrown, glazed and fired in our own shed.</p>"
+          }
+        },
+        "c1": {
+          "type": "column",
+          "settings": {
+            "title": "Lead-free, food-⁠safe glazes",
+            "text": "<p>Mixed in the studio from tested recipes.</p>"
+          }
+        },
+        "c2": {
+          "type": "column",
+          "settings": {
+            "title": "Arrives broken? We replace it",
+            "text": "<p>Send us a photo within 7 days of delivery.</p>"
+          }
+        },
+        "c3": {
+          "type": "column",
+          "settings": {
+            "title": "Free US shipping over $120",
+            "text": "<p>Flat $8 below that. Ships in 2⁠–⁠4 business days.</p>"
+          }
+        }
+      },
+      "block_order": ["c0", "c1", "c2", "c3"]
+    },
+    "pack-badges": {
+      "type": "sp-trust-badges",
+      "settings": {
+        "heading": "Good to know",
+        "layout": "grid"
+      },
+      "blocks": {
+        "b1": {
+          "type": "badge",
+          "settings": {
+            "icon": "map-pin",
+            "heading": "Made in West Asheville",
+            "text": "Thrown, glazed and fired in our own shed."
+          }
+        },
+        "b2": {
+          "type": "badge",
+          "settings": {
+            "icon": "shield-check",
+            "heading": "Lead-free, food-⁠safe glazes",
+            "text": "Mixed in the studio from tested recipes."
+          }
+        },
+        "b3": {
+          "type": "badge",
+          "settings": {
+            "icon": "package-check",
+            "heading": "Arrives broken? We replace it",
+            "text": "Send us a photo within 7 days of delivery."
+          }
+        },
+        "b4": {
+          "type": "badge",
+          "settings": {
+            "icon": "truck",
+            "heading": "Free US shipping over $120",
+            "text": "Flat $8 below that. Ships in 2⁠–⁠4 business days."
+          }
+        }
+      },
+      "block_order": ["b1", "b2", "b3", "b4"]
+    },
+    "native-faq": {
+      "type": "collapsible-content",
+      "settings": {
+        "caption": "",
+        "heading": "Care questions",
+        "heading_size": "h2",
+        "heading_alignment": "left",
+        "layout": "none",
+        "open_first_collapsible_row": true
+      },
+      "blocks": {
+        "q1": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Is everything dishwasher safe?",
+            "icon": "none",
+            "row_content": "<p>Mugs, cups, bowls and plates are dishwasher and microwave safe. Hand wash the Wide Serving Bowl because of its size. Vases and planters aren't meant for the dishwasher.</p>"
+          }
+        },
+        "q2": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Can I put it in the oven?",
+            "icon": "none",
+            "row_content": "<p>Not recommended. Stoneware can crack with sudden temperature changes, and we don't test for oven use.</p>"
+          }
+        },
+        "q3": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Why doesn't my mug look exactly like the photo?",
+            "icon": "none",
+            "row_content": "<p>Every piece is thrown by hand and glazes move in the kiln. Sizes vary by up to 5% and colour varies from piece to piece. We photograph pieces from the same kiln as the ones we ship.</p>"
+          }
+        }
+      },
+      "block_order": ["q1", "q2", "q3"]
+    },
+    "pack-faq": {
+      "type": "sp-faq",
+      "settings": {
+        "heading": "Care questions",
+        "open_first": true
+      },
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Is everything dishwasher safe?",
+            "answer": "<p>Mugs, cups, bowls and plates are dishwasher and microwave safe. Hand wash the Wide Serving Bowl because of its size. Vases and planters aren't meant for the dishwasher.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Can I put it in the oven?",
+            "answer": "<p>Not recommended. Stoneware can crack with sudden temperature changes, and we don't test for oven use.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Why doesn't my mug look exactly like the photo?",
+            "answer": "<p>Every piece is thrown by hand and glazes move in the kiln. Sizes vary by up to 5% and colour varies from piece to piece. We photograph pieces from the same kiln as the ones we ship.</p>"
+          }
+        }
+      },
+      "block_order": ["q1", "q2", "q3"]
+    },
+    "native-collection": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "Pick any 3",
+        "heading_size": "h2",
+        "collection": "pick-any-3",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "image_ratio": "portrait",
+        "show_view_all": false
+      }
+    },
+    "pack-bundle": {
+      "type": "sp-bundle-builder",
+      "settings": {
+        "heading": "Pick any 3, save 15%",
+        "collection": "pick-any-3",
+        "discount_percent": 15,
+        "columns_desktop": 4,
+        "products_limit": 8
+      }
+    }
+  },
+  "order": [
+    "bar",
+    "native-columns",
+    "pack-badges",
+    "native-faq",
+    "pack-faq",
+    "native-collection",
+    "pack-bundle"
+  ]
+}

@@ -1,0 +1,10 @@
+{%- doc -%}
+  Craft-fair price tag: oat card with a string hole. Used for the bundle summary and the next-kiln note.
+
+  @param {string} label - Small line on top
+  @param {string} value - The main line (price or date); tabular figures
+{%- enddoc -%}
+<p class="kraft-tag">
+  <span class="text-sm">{{ label | escape_once }}</span>
+  <span class="kraft-tag__value">{{ value | escape_once }}</span>
+</p>

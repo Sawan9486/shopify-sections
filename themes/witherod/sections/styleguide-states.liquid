@@ -1,0 +1,59 @@
+{% comment %}
+  Styleguide part 11: empty states and a 404 preview, with the same copy as the real pages.
+  The next kiln date comes from theme settings, never hardcoded.
+{% endcomment %}
+{%- capture kiln_date -%}{% render 'kiln-dates', next_only: true %}{%- endcapture -%}
+{%- liquid
+  if kiln_date != blank
+    assign cart_text = 'cart.empty_kiln' | t: date: kiln_date
+  else
+    assign cart_text = 'cart.empty_no_kiln' | t
+  endif
+  assign empty_title = 'cart.empty' | t
+-%}
+<section class="sg sg--roomy page-width" id="sg-states" aria-labelledby="sg-states-title">
+  <div class="sg__head">
+    <span class="sg__number">11</span>
+    <h2 id="sg-states-title">Empty states and 404</h2>
+  </div>
+
+  <div class="sg-split">
+    <div>
+      <h3 class="sg__sub">Empty cart</h3>
+      {% render 'empty-state',
+        title: empty_title,
+        text: cart_text,
+        button_label: "Shop what's in stock",
+        button_url: routes.all_products_collection_url,
+        heading_tag: 'h3'
+      %}
+    </div>
+    <div>
+      <h3 class="sg__sub">404 preview</h3>
+      <div class="sg-404">
+        <p class="h-xl">{{ '404.title' | t }}</p>
+        <p>{{ '404.not_found' | t }}</p>
+        <form class="field" action="{{ routes.search_url }}" method="get" role="search">
+          <label class="field__label" for="sg-404-search">{{ 'general.search_label' | t }}</label>
+          <input
+            class="field__input"
+            type="search"
+            id="sg-404-search"
+            name="q"
+            placeholder="{{ 'general.search_placeholder' | t }}"
+          >
+        </form>
+        <p>
+          <a class="link" href="{{ routes.all_products_collection_url }}">{{ '404.back_to_shopping' | t }}</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.styleguide.states",
+  "settings": []
+}
+{% endschema %}

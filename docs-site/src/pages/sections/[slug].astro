@@ -1,0 +1,64 @@
+---
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+import Loop from '../../components/Loop.astro';
+import Settings from '../../components/Settings.astro';
+import Docs from '../../layouts/Docs.astro';
+import { ROOT } from '../../../../scripts/lib/env.mjs';
+import { sectionParts } from '../../../../scripts/lib/section-files.mjs';
+import { REPO, kb, link, scriptSize, sections } from '../../lib/site.js';
+
+export function getStaticPaths() {
+  return sections.map((page) => ({ params: { slug: page.slug }, props: { page } }));
+}
+const { page } = Astro.props;
+const { Content } = page;
+const parts = sectionParts(path.join(ROOT, 'pack'), page.section);
+const shots = [
+  ['dawn', 'In Dawn'],
+  ['witherod', 'In the demo theme'],
+].filter(([theme]) =>
+  existsSync(path.join(ROOT, 'docs-site/public/media/sections', `${page.section}-${theme}.jpg`)),
+);
+const short = page.section.replace('sp-', '');
+---
+
+<Docs title={page.title} description={page.summary}>
+  <h1>{page.title}</h1>
+  <p class="lead">{page.summary}</p>
+  <dl class="facts">
+    <div><dt>Goes on</dt><dd>{page.template}</dd></div>
+    <div><dt>Script, gzipped</dt><dd>{kb(scriptSize(page.section))}</dd></div>
+  </dl>
+  {
+    shots.length > 0 && (
+      <div class="pair">
+        {shots.map(([theme, caption]) => (
+          <figure>
+            <img
+              src={link(`/media/sections/${page.section}-${theme}.jpg`)}
+              width="1200"
+              height="750"
+              alt={`${page.title} ${caption.toLowerCase()}`}
+            />
+            <figcaption>{caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    )
+  }
+  <Content />
+  <Loop name={page.section} label={`${page.title}: a short recording`} />
+  <h2 id="install">Install</h2>
+  <p>From a copy of <a href={REPO} rel="noopener">the repository</a>, one command puts everything in place:</p>
+  <pre><code>{`pnpm install-section ${short} path/to/your-theme`}</code></pre>
+  <p>
+    Add <code>--dry-run</code> to see what it would do. By hand, copy these files into the same folders of your theme,
+    then add the text keys as described in <a href={link('/install/')}>Install</a>:
+  </p>
+  <ul class="files">
+    {parts.files.map((file) => <li><code>{file}</code></li>)}
+  </ul>
+  <h2 id="settings">Settings</h2>
+  <Settings section={page.section} />
+</Docs>

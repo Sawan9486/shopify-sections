@@ -1,0 +1,76 @@
+---
+import Docs from '../layouts/Docs.astro';
+import { link, sections } from '../lib/site.js';
+
+// Placeholders on purpose until the demo store has its throwaway password and these are filled in.
+const store = import.meta.env.PUBLIC_DEMO_STORE_URL || '';
+const password = import.meta.env.PUBLIC_DEMO_STORE_PASSWORD || '';
+const dawn = import.meta.env.PUBLIC_DAWN_PREVIEW_URL || '';
+const video = import.meta.env.PUBLIC_DEMO_VIDEO || '';
+const by = Object.fromEntries(sections.map((s) => [s.section, s]));
+const looks = [
+  ['Home', ['sp-announcement-countdown', 'sp-trust-badges']],
+  ['Everyday Mug', ['sp-sticky-atc', 'sp-size-guide', 'sp-faq']],
+  ['Pick any 3', ['sp-bundle-builder']],
+  ['FAQ', ['sp-faq']],
+];
+---
+
+<Docs title="See it working" description="How to open the demo shop: its address, its password, and what to look at.">
+  <h1>See it working</h1>
+  <p class="lead">
+    The demo store is a Shopify development store, so it keeps a password.{' '}
+    {password ? "Here it is. It's shared on purpose." : 'The password and the links will be here once the demo is open.'}
+  </p>
+  <table role="table" aria-label="Where to look and how to get in">
+    <thead role="rowgroup">
+      <tr role="row"><th role="columnheader" scope="col">Where</th><th role="columnheader" scope="col">Password</th><th role="columnheader" scope="col">Open</th></tr>
+    </thead>
+    <tbody role="rowgroup">
+      <tr role="row">
+        <th role="rowheader" scope="row">The store<span class="settings__info">witherod-kiln-demo.myshopify.com</span></th>
+        <td role="cell" data-label="Password">
+          {password ? <span class="tag" data-copy={password}>{password}</span> : <span class="tag">Coming soon</span>}
+        </td>
+        <td role="cell" data-label="Open">{store ? <a href={store} rel="noopener">Open the store</a> : <span class="none">Link coming soon</span>}</td>
+      </tr>
+      <tr role="row">
+        <th role="rowheader" scope="row">The same sections in Dawn</th>
+        <td role="cell" data-label="Password">Uses the same password</td>
+        <td role="cell" data-label="Open">
+          {dawn ? <a href={dawn} rel="noopener">Open the Dawn preview</a> : <span class="none">Link coming soon</span>}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <p>{password && 'Shared on purpose. '}Demo store only: no real orders.</p>
+  <h2>Rather not type a password?</h2>
+  {
+    video ? (
+      <>
+        <p>This video shows every section. Each section page also has a short recording.</p>
+        <video controls preload="none" width="1280" height="800" src={link(video)} />
+      </>
+    ) : (
+      <p>Each section page has a short recording. A video of all six is coming.</p>
+    )
+  }
+  <h2>Where to look</h2>
+  <dl class="looks">
+    {
+      looks.map(([place, list]) => (
+        <div>
+          <dt>{place}</dt>
+          <dd>
+            {list.map((name, i) => (
+              <>
+                {i > 0 && ', '}
+                <a href={by[name].href}>{by[name].title}</a>
+              </>
+            ))}
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+</Docs>

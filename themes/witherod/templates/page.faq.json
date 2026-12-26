@@ -1,0 +1,165 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "faq-shell",
+      "settings": {},
+      "blocks": {
+        "c1": {
+          "type": "category",
+          "settings": {
+            "title": "Care"
+          }
+        },
+        "c2": {
+          "type": "category",
+          "settings": {
+            "title": "Shipping"
+          }
+        },
+        "c3": {
+          "type": "category",
+          "settings": {
+            "title": "Breakage and returns"
+          }
+        },
+        "c4": {
+          "type": "category",
+          "settings": {
+            "title": "Visiting and custom work"
+          }
+        }
+      },
+      "block_order": ["c1", "c2", "c3", "c4"]
+    },
+    "faq": {
+      "type": "sp-faq",
+      "settings": {
+        "heading": "",
+        "padding_top": 0,
+        "padding_bottom": 0
+      },
+      "blocks": {
+        "g1": {
+          "type": "group",
+          "settings": {
+            "title": "Care"
+          }
+        },
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Is everything dishwasher safe?",
+            "answer": "<p>Mugs, cups, bowls and plates are dishwasher and microwave safe. Hand wash the Wide Serving Bowl because of its size. Vases and planters aren't meant for the dishwasher.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Can I put it in the oven?",
+            "answer": "<p>Not recommended. Stoneware can crack with sudden temperature changes, and we don't test for oven use.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Why doesn't my mug look exactly like the photo?",
+            "answer": "<p>Every piece is thrown by hand and glazes move in the kiln. Sizes vary by up to 5% and colour varies from piece to piece. We photograph pieces from the same kiln as the ones we ship.</p>"
+          }
+        },
+        "g2": {
+          "type": "group",
+          "settings": {
+            "title": "Shipping"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "How long does shipping take?",
+            "answer": "<p>We ship within 2–4 business days by USPS Ground Advantage. Most orders arrive 3–6 days after that.</p>"
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "How much is shipping?",
+            "answer": "<p>Flat $8 in the US. Free over $120.</p>"
+          }
+        },
+        "q6": {
+          "type": "question",
+          "settings": {
+            "question": "Do you ship outside the US?",
+            "answer": "<p>Not yet. Packing for international transit costs more than most pieces.</p>"
+          }
+        },
+        "g3": {
+          "type": "group",
+          "settings": {
+            "title": "Breakage and returns"
+          }
+        },
+        "q7": {
+          "type": "question",
+          "settings": {
+            "question": "What if it arrives broken?",
+            "answer": "<p>Email a photo of the piece and the box to hello@witherodkiln.example.com within 7 days of delivery. We'll send a replacement or refund you, your choice.</p>"
+          }
+        },
+        "q8": {
+          "type": "question",
+          "settings": {
+            "question": "Can I return something I don't like?",
+            "answer": "<p>Yes, within 30 days, unused. You pay return shipping. We refund the item price once it's back.</p>"
+          }
+        },
+        "g4": {
+          "type": "group",
+          "settings": {
+            "title": "Visiting and custom work"
+          }
+        },
+        "q9": {
+          "type": "question",
+          "settings": {
+            "question": "Can I visit?",
+            "answer": "<p>Yes. The studio shop is open Thursday to Saturday 11–5 and Sunday 12–4. Closed the day after a kiln opening.</p>"
+          }
+        },
+        "q10": {
+          "type": "question",
+          "settings": {
+            "question": "Do you take custom orders or wholesale?",
+            "answer": "<p>We take a few wedding and restaurant orders each year, booked about four months ahead. Email us with quantities and dates.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "g1",
+        "q1",
+        "q2",
+        "q3",
+        "g2",
+        "q4",
+        "q5",
+        "q6",
+        "g3",
+        "q7",
+        "q8",
+        "g4",
+        "q9",
+        "q10"
+      ]
+    }
+  },
+  "order": ["main", "faq"]
+}

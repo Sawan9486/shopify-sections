@@ -1,0 +1,24 @@
+{%- doc -%}
+  Price in the store's money format, tabular figures. Sale prices show the compare-at price struck through.
+
+  @param {number} price - Price in cents
+  @param {number} [compare_at] - Compare-at price in cents
+  @param {boolean} [from] - Prefix "From" (products whose variants differ in price)
+  @param {string} [note] - Small text after the price, e.g. "est."
+{%- enddoc -%}
+<span class="price">
+  {%- if compare_at > price -%}
+    <span class="visually-hidden">{{ 'product.sale_price' | t }}</span>
+    <span class="price__regular">{{ price | money }}</span>
+    <span class="visually-hidden">{{ 'product.regular_price' | t }}</span>
+    <s class="price__compare">{{ compare_at | money }}</s>
+  {%- elsif from -%}
+    {%- assign money = price | money -%}
+    <span class="price__regular">{{ 'product.from_price_html' | t: price: money }}</span>
+  {%- else -%}
+    <span class="price__regular">{{ price | money }}</span>
+  {%- endif -%}
+  {%- if note != blank -%}
+    <span class="price__note">{{ note | escape_once }}</span>
+  {%- endif -%}
+</span>

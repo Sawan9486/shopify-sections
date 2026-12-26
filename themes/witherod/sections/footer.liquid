@@ -1,0 +1,141 @@
+{% comment %}
+  Footer (DEMO_DATA.md 8): Shop (collections) · Studio (pages) · Visit (hours, place) ·
+  Contact (email, phone), then the fictional-studio line with the photo credits link.
+  Contact details are plain text on purpose: the business is fictional.
+{% endcomment %}
+<footer class="site-footer band-bisque">
+  <div class="site-footer__inner page-width">
+    <p class="site-footer__name">
+      {% render 'chop-mark' %}
+      <span>{{ shop.name | escape }}</span>
+    </p>
+
+    <div class="site-footer__columns">
+      {%- comment -%}
+        Shop lists the children of the main menu's nested items (the collections); a menu
+        without nested items is listed as it is.
+      {%- endcomment -%}
+      {%- assign menu_ids = 'shop_menu,studio_menu' | split: ',' -%}
+      {%- for menu_id in menu_ids -%}
+        {%- assign menu = section.settings[menu_id] -%}
+        {%- assign nested = menu.links | where: 'levels', 1 -%}
+        {%- if menu.links.size > 0 -%}
+          {%- assign heading_key = 'footer.' | append: menu_id -%}
+          <nav class="site-footer__column" aria-labelledby="Footer-{{ menu_id }}">
+            <h2 class="site-footer__heading text-xs" id="Footer-{{ menu_id }}">{{ heading_key | t }}</h2>
+            <ul class="site-footer__links" role="list">
+              {%- for link in menu.links -%}
+                {%- if nested.size > 0 -%}
+                  {%- for child in link.links -%}
+                    <li>
+                      <a class="link-nav" href="{{ child.url }}">{{ child.title | escape }}</a>
+                    </li>
+                  {%- endfor -%}
+                {%- else -%}
+                  <li>
+                    <a class="link-nav" href="{{ link.url }}">{{ link.title | escape }}</a>
+                  </li>
+                {%- endif -%}
+              {%- endfor -%}
+            </ul>
+          </nav>
+        {%- endif -%}
+      {%- endfor -%}
+
+      <div class="site-footer__column">
+        <h2 class="site-footer__heading text-xs">{{ 'footer.visit' | t }}</h2>
+        <p class="text-sm">{{ settings.studio_hours_short | escape }}</p>
+        <p class="text-sm">{{ settings.studio_location | escape }}</p>
+      </div>
+
+      <div class="site-footer__column">
+        <h2 class="site-footer__heading text-xs">{{ 'footer.contact' | t }}</h2>
+        <p class="text-sm">{{ settings.studio_email | escape }}</p>
+        <p class="text-sm tabular">{{ settings.studio_phone | escape }}</p>
+      </div>
+    </div>
+
+    <p class="site-footer__line text-sm text-soft">
+      {{ 'footer.fictional' | t }}
+      {% if settings.credits_url != blank -%}
+        {{ 'footer.photos_html' | t: url: settings.credits_url }}
+      {%- endif %}
+    </p>
+  </div>
+</footer>
+
+{% stylesheet %}
+  .site-footer {
+    margin-top: var(--space-9);
+  }
+  .site-footer__inner {
+    display: grid;
+    gap: var(--space-6);
+    padding-block: var(--space-7);
+  }
+  .site-footer__name {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-family: var(--font-display);
+    font-size: var(--text-md);
+  }
+  .site-footer__columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6) var(--gutter);
+  }
+  .site-footer__column {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: var(--space-1);
+  }
+  .site-footer__heading {
+    margin-bottom: var(--space-1);
+    color: var(--ink-soft);
+    font-family: var(--font-text);
+    font-size: var(--text-sm);
+  }
+  .site-footer__links {
+    padding: 0;
+    list-style: none;
+  }
+  .site-footer__line {
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--line);
+  }
+  .site-footer__column:last-child {
+    grid-column: 1 / -1;
+  }
+  @media (min-width: 48em) {
+    .site-footer__column:last-child {
+      grid-column: auto;
+    }
+    .site-footer__columns {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:general.footer",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "shop_menu",
+      "label": "t:sections.footer.shop_menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "link_list",
+      "id": "studio_menu",
+      "label": "t:sections.footer.studio_menu",
+      "default": "footer"
+    }
+  ]
+}
+{% endschema %}

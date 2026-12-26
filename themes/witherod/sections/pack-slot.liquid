@@ -1,0 +1,41 @@
+{% comment %}
+  Marks where a pack section goes later, so templates keep their final
+  order. Shows a dashed note in the theme editor only; shoppers see nothing and no space.
+{% endcomment %}
+{%- if request.design_mode -%}
+  <div class="pack-slot page-width">
+    <p class="text-sm">
+      {{ 'sections.pack_slot.note' | t: name: section.settings.name, phase: section.settings.phase }}
+    </p>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .pack-slot {
+    margin-block: var(--space-5);
+    padding: var(--space-4);
+    border: 1px dashed var(--line-strong);
+    color: var(--ink-soft);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.pack_slot.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "name",
+      "label": "t:sections.pack_slot.section",
+      "default": "sp-trust-badges"
+    },
+    {
+      "type": "text",
+      "id": "phase",
+      "label": "t:sections.pack_slot.phase",
+      "default": "Coming next"
+    }
+  ],
+  "presets": [{ "name": "t:sections.pack_slot.name" }]
+}
+{% endschema %}

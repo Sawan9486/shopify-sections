@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+
+# Secrets: only .env.example is committed
+.env
+.env.*
+!.env.example
+
+# Dawn is fetched by `pnpm themes:fetch` and never committed (Shopify licence, not ours)
+themes/dawn/
+
+# Pack files synced into themes by `pnpm sync`: pack/ is the source of truth
+themes/*/sections/sp-*
+themes/*/snippets/sp-*
+themes/*/assets/sp-*
+themes/*/blocks/sp-*
+# Test pages from tests/fixtures/ (dev servers only)
+themes/*/templates/page.sp-*.json
+themes/*/templates/product.sp-*.json
+
+# Shopify CLI state
+.shopify/
+
+# Test and build output
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+coverage/
+dist/
+release/
+*.tsbuildinfo
+.lighthouse/
+
+# Editors and OS
+.DS_Store
+*.swp
+*.swo
+*~
+
+# Docs site build output
+docs-site/dist/
+docs-site/.astro/

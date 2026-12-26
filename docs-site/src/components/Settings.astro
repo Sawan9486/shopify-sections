@@ -1,0 +1,57 @@
+---
+import { sectionSchema } from '../../../scripts/lib/schema.mjs';
+const { section } = Astro.props;
+// IDs and lists may wrap after a dot, comma, slash or underscore, not inside a word.
+const parts = (value) => String(value).split(/(?<=[._,/])(?=\S)/);
+const schema = sectionSchema(section);
+const tables = [
+  { title: null, settings: schema.settings },
+  ...schema.blocks.map((b) => {
+    const limit = b.limit ?? schema.maxBlocks;
+    return { title: `${b.name} block${limit ? `, up to ${limit}` : ''}`, settings: b.settings };
+  }),
+];
+---
+
+{
+  tables.map(({ title, settings }) => (
+    <>
+      {title && <h3>{title}</h3>}
+      <table class="settings" role="table" aria-label={`${title ?? 'Section'} settings`}>
+        <thead role="rowgroup">
+          <tr role="row">
+            <th role="columnheader" scope="col">Setting</th>
+            <th role="columnheader" scope="col">Type</th>
+            <th role="columnheader" scope="col">Default</th>
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          {settings.map((s) => (
+            <tr role="row">
+              <th role="rowheader" scope="row">
+                {s.label}
+                <code>{s.id}</code>
+                {s.info && <span class="settings__info">{s.info}</span>}
+              </th>
+              <td role="cell" data-label="Type">
+                {s.type}
+                {s.options.length > 0 && (
+                  <span class="settings__info">
+                    {s.options.length > 8 ? `${s.options.length} choices` : s.options.join(', ')}
+                  </span>
+                )}
+              </td>
+              <td role="cell" data-label="Default">
+                {s.default ? (
+                  parts(s.default).map((part, i) => (i > 0 ? <><wbr />{part}</> : part))
+                ) : (
+                  <span class="none">empty</span>
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
+  ))
+}

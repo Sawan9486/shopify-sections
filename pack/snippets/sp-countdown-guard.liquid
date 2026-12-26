@@ -1,0 +1,11 @@
+{%- doc -%}
+  Runs before the bar is painted. It finds the first date still to come (b.spAt) and hides its
+  parent when there is none, or when the shopper dismissed the bar for that date. So an old bar
+  never flashes and nothing moves. Under 400 bytes. Everything it needs is in the parent's data
+  attributes: data-dates, data-zone, data-zone-override, data-key.
+  It compares wall-clock text in the dates' own zone ("sv" prints 2027-01-08 10:00:00), so it
+  needs no offset maths. An invalid override zone throws and the next zone is used. Without
+  dates, "~" sorts after any date.
+{%- enddoc -%}
+{% # prettier-ignore %}
+<script>(b=>{let s=b.dataset,n,z,d=JSON.parse(s.dates||'[["~"]]');for(z of[s.zoneOverride,s.zone])try{n=new Date().toLocaleString("sv",{timeZone:z||"-"});break}catch{}b.spAt=d.findIndex(x=>x[0]>(n||""));b.hidden=b.spAt<0;try{sessionStorage[s.key]==d[b.spAt][0]&&(b.hidden=!0)}catch{}})(document.currentScript.parentNode)</script>

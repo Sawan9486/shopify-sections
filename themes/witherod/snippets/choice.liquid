@@ -1,0 +1,36 @@
+{%- doc -%}
+  A text radio for non-glaze options (Size): a ruled box with the value. Sold out works like
+  the swatch: the line through the text and the words "sold out", still focusable.
+
+  @param {string} name - Radio group name
+  @param {string} value - Input value, also the visible label
+  @param {string} id - Unique input id
+  @param {number} index - Option position (0-based), for the variant picker
+  @param {boolean} [checked] - Selected
+  @param {boolean} [sold_out] - No stock for this value with the other selections
+{%- enddoc -%}
+<label class="choice{% if sold_out %} choice--sold-out{% endif %}" for="{{ id }}">
+  <input
+    class="choice__input"
+    type="radio"
+    id="{{ id }}"
+    name="{{ name | escape }}"
+    value="{{ value | escape }}"
+    data-option-index="{{ index }}"
+    {% if checked %}
+      checked
+    {% endif %}
+    {% if sold_out %}
+      aria-disabled="true"
+    {% endif %}
+  >
+  <span class="choice__label">{{ value | escape }}</span>
+  <span
+    class="choice__note"
+    {% unless sold_out %}
+      hidden
+    {% endunless %}
+  >
+    {{- 'product.swatch_sold_out' | t -}}
+  </span>
+</label>

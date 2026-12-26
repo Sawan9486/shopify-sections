@@ -1,0 +1,303 @@
+{% comment %}
+  Collection (DESIGN.md 8): title and one-line description on the left, then a row of glaze
+  test tiles that filter by tag (/collections/<handle>/glaze-<name>, no app needed).
+  Grid: 2 columns on mobile, 3 on desktop, with one break: a "how we glaze" note that spans 2
+  columns after the 4th card (so neither the 2- nor the 3-column grid leaves a hole). Sold-out products stay, at the end of the page, with their tag.
+  Until products are imported, /collections/all shows sample cards so the layout can be
+  checked; any other empty collection shows the empty state.
+{% endcomment %}
+{%- liquid
+  assign glaze_tags = ''
+  for tag in collection.all_tags
+    if tag contains 'glaze-'
+      assign glaze_tags = glaze_tags | append: tag | append: ','
+    endif
+  endfor
+  assign glaze_tags = glaze_tags | split: ','
+  assign base_url = collection.url
+-%}
+<div class="collection page-width">
+  <div class="collection__head">
+    <h1>{{ collection.title | escape }}</h1>
+    {%- if collection.description != blank -%}
+      <div class="collection__description prose">{{ collection.description }}</div>
+    {%- endif -%}
+  </div>
+
+  {%- if glaze_tags.size > 0 -%}
+    <nav class="collection__filter" aria-label="{{ 'collection.filter_glaze' | t }}">
+      <ul class="collection__filter-list" role="list">
+        <li>
+          <a
+            class="filter-tile"
+            href="{{ base_url }}"
+            {% if current_tags == blank %}
+              aria-current="page"
+            {% endif %}
+          >
+            <span class="filter-tile__swatch filter-tile__swatch--all"></span>
+            <span>{{ 'collection.all_glazes' | t }}</span>
+          </a>
+        </li>
+        {%- for tag in glaze_tags -%}
+          {%- assign glaze = tag | remove_first: 'glaze-' | replace: '-', ' ' -%}
+          {%- capture token -%}{%- render 'glaze-token', glaze: glaze -%}{%- endcapture -%}
+          <li>
+            <a
+              class="filter-tile"
+              href="{{ base_url }}/{{ tag }}"
+              {% if current_tags contains tag %}
+                aria-current="page"
+              {% endif %}
+            >
+              <span class="filter-tile__swatch" style="--swatch: var({{ token | strip }});"></span>
+              <span class="filter-tile__label">{{ glaze }}</span>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+  {%- endif -%}
+
+  {%- capture note -%}
+    <li class="collection__note">
+      {% render 'photo',
+        image: section.settings.note_image,
+        asset: section.settings.note_image_asset,
+    asset_widths: '480,800,1200,1600',
+    asset_w: 8,
+    asset_h: 5,
+        alt: section.settings.note_image_alt,
+        w: 8,
+        h: 5,
+        height: 'calc((100cqi - var(--gutter)) * 5 / 8)',
+        sizes: '(min-width: 64em) 66vw, 100vw'
+      %}
+      <div class="collection__note-text">
+        <h2 class="h-lg">{{ section.settings.note_heading | escape }}</h2>
+        <p class="text-sm">{{ section.settings.note_text | escape }}</p>
+      </div>
+    </li>
+  {%- endcapture -%}
+
+  {%- paginate collection.products by 24 -%}
+    {%- if collection.products.size > 0 -%}
+      <ul class="collection__grid" role="list">
+        {%- assign shown = 0 -%}
+        {%- for pass in (1..2) -%}
+          {%- for product in collection.products -%}
+            {%- if pass == 1 and product.available == false -%}{%- continue -%}{%- endif -%}
+            {%- if pass == 2 and product.available -%}{%- continue -%}{%- endif -%}
+            {%- assign shown = shown | plus: 1 -%}
+            {%- if shown == 5 -%}{{ note }}{%- endif -%}
+            <li>
+              {%- if product.tags contains 'seconds' or product.handle == 'seconds-mug' -%}
+                {% render 'product-card', product: product, badge: 'seconds', heading_tag: 'h2' %}
+              {%- else -%}
+                {% render 'product-card', product: product, heading_tag: 'h2' %}
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        {%- endfor -%}
+      </ul>
+      {%- if paginate.pages > 1 -%}
+        <nav class="collection__pages" aria-label="{{ 'collection.pages' | t }}">
+          {{ paginate | default_pagination: next: '→', previous: '←' }}
+        </nav>
+      {%- endif -%}
+    {%- elsif collection.handle == 'all' and current_tags == blank -%}
+      <ul class="collection__grid" role="list">
+        <li>
+          {% render 'product-card',
+            title: 'Everyday Mug',
+            price: 3800,
+            url: '/products/everyday-mug',
+            meta: '4 glazes · 12 oz (355 ml)',
+            heading_tag: 'h2'
+          %}
+        </li>
+        <li>
+          {% render 'product-card',
+            title: 'Big Morning Mug',
+            price: 4400,
+            url: '/products/big-morning-mug',
+            meta: '3 glazes · 16 oz (475 ml)',
+            heading_tag: 'h2'
+          %}
+        </li>
+        <li>
+          {% render 'product-card',
+            title: 'Cereal Bowl',
+            price: 3600,
+            url: '/products/cereal-bowl',
+            meta: '3 glazes · 22 oz (650 ml)',
+            heading_tag: 'h2'
+          %}
+        </li>
+        <li>
+          {% render 'product-card',
+            title: 'Bud Vase',
+            price: 2800,
+            url: '/products/bud-vase',
+            meta: 'Short and tall',
+            heading_tag: 'h2'
+          %}
+        </li>
+        {{ note }}
+        <li>
+          {% render 'product-card',
+            title: 'Seconds Mug',
+            price: 2400,
+            url: '/products/seconds-mug',
+            meta: 'Mixed glazes',
+            badge: 'seconds',
+            heading_tag: 'h2'
+          %}
+        </li>
+        <li>
+          {% render 'product-card',
+            title: 'Ring Dish',
+            price: 2400,
+            url: '/products/ring-dish',
+            meta: '10 cm across',
+            sold_out: true,
+            heading_tag: 'h2'
+          %}
+        </li>
+      </ul>
+    {%- else -%}
+      {%- liquid
+        assign empty_title = 'collection.empty' | t
+        assign empty_text = 'collection.empty_text' | t
+        assign empty_button = 'general.shop_in_stock' | t
+      -%}
+      {% render 'empty-state',
+        title: empty_title,
+        text: empty_text,
+        button_label: empty_button,
+        button_url: routes.all_products_collection_url
+      %}
+    {%- endif -%}
+  {%- endpaginate -%}
+</div>
+
+{% stylesheet %}
+  .collection {
+    display: grid;
+    /* minmax(0, ...): the glaze filter scrolls inside its row instead of widening the page. */
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+    padding-block: var(--space-6) 0;
+  }
+  .collection__head {
+    display: grid;
+    gap: var(--space-2);
+  }
+  .collection__description {
+    color: var(--ink-soft);
+  }
+  .collection__filter-list {
+    display: flex;
+    gap: var(--space-2);
+    padding: 0 0 var(--space-2);
+    margin: 0;
+    list-style: none;
+    overflow-x: auto;
+  }
+  .filter-tile {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--tap);
+    padding: var(--space-1) var(--space-3) var(--space-1) var(--space-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-1);
+    color: var(--ink);
+    font-size: var(--text-sm);
+    text-decoration: none;
+    text-transform: capitalize;
+    white-space: nowrap;
+  }
+  .filter-tile:hover {
+    border-color: var(--line-strong);
+  }
+  .filter-tile[aria-current='page'] {
+    border-color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--ink);
+    font-weight: 600;
+  }
+  .filter-tile__swatch {
+    flex: none;
+    width: 1.25rem;
+    aspect-ratio: 4 / 5;
+    background: var(--swatch);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-1);
+  }
+  .filter-tile__swatch--all {
+    background: linear-gradient(90deg, var(--glaze-shino) 33%, var(--glaze-rutile) 33% 66%, var(--glaze-iron) 66%);
+  }
+  .collection__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-7) var(--gutter);
+    padding: 0;
+    list-style: none;
+  }
+  /* The note spans 2 columns + 1 gutter. Its photo is as tall as a 4:5 card photo in the
+     same row: one column is (100cqi - gutter) / 2 wide, so the height is that x 5/4. */
+  .collection__note {
+    container-type: inline-size;
+    grid-column: span 2;
+    display: grid;
+    align-content: start;
+    gap: var(--space-4);
+  }
+  .collection__note-text {
+    display: grid;
+    gap: var(--space-2);
+    max-width: 34rem;
+  }
+  .collection__pages {
+    padding-top: var(--space-6);
+  }
+  @media (min-width: 64em) {
+    .collection__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:general.collection",
+  "settings": [
+    {
+      "type": "text",
+      "id": "note_heading",
+      "label": "t:sections.collection.note_heading",
+      "default": "Shaped by hand, then glazed"
+    },
+    {
+      "type": "textarea",
+      "id": "note_text",
+      "label": "t:sections.collection.note_text",
+      "default": "Any carving goes in while the clay is still soft. After the first firing, Teo dips each piece in glaze by hand. Glazes move in the kiln, so no two pieces match exactly. We photograph pieces from the same kiln as the ones we ship."
+    },
+    { "type": "image_picker", "id": "note_image", "label": "t:sections.collection.note_image" },
+    {
+      "type": "text",
+      "id": "note_image_asset",
+      "label": "t:sections.photo_asset.label",
+      "info": "t:sections.photo_asset.info",
+      "default": "collection-how-we-glaze"
+    },
+    {
+      "type": "text",
+      "id": "note_image_alt",
+      "label": "t:sections.collection.note_image_alt",
+      "default": "A potter carving a line in raw clay beside unglazed bowls."
+    }
+  ]
+}
+{% endschema %}

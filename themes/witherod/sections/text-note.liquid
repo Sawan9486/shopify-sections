@@ -1,0 +1,30 @@
+{% comment %}
+  A short heading and paragraph on the page grid (e.g. "What if something sells out?").
+{% endcomment %}
+<section class="text-note section page-width" aria-labelledby="Note-{{ section.id }}">
+  <div class="prose">
+    <h2 id="Note-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+    <p>{{ section.settings.text | escape }}</p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.text_note.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.text_note.heading",
+      "default": "What if something sells out?"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:sections.text_note.text",
+      "default": "We only show pieces we have. If one sells out while you're choosing, we'll tell you which one and keep the other two picked. Nothing goes in your cart until all three can. If you later remove a piece from your cart, the 15% comes off only while three or more from this shelf remain."
+    }
+  ],
+  "presets": [{ "name": "t:sections.text_note.name" }]
+}
+{% endschema %}

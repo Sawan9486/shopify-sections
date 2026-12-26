@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "product",
+      "settings": {}
+    },
+    "made": {
+      "type": "how-its-made",
+      "settings": {}
+    }
+  },
+  "order": ["main", "made"]
+}

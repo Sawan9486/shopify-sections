@@ -1,0 +1,46 @@
+{%- doc -%}
+  FAQPage structured data for one sp-faq section: every question with its answer as plain text.
+  Prints nothing when no block has both a question and an answer.
+
+  Escaping: Shopify's `json` filter quotes each value and writes < > & as unicode escapes, so an
+  answer containing a closing script tag can't end this script (checked on a real store,
+  24 Dec 2026; tests/e2e/pack-content.spec.js covers it).
+
+  One FAQPage per page: sections render in isolation, so Liquid can't see that an earlier FAQ
+  section already printed its data (same check: neither assign nor increment carries over). The
+  inline script removes this block when it isn't the first. To keep a second block out of the
+  HTML source too, turn the setting off in that section.
+
+  @param {object} blocks - section.blocks of an sp-faq section
+{%- enddoc -%}
+{%- assign any = false -%}
+{%- capture entities -%}
+  {%- for block in blocks -%}
+    {%- liquid
+      if block.type != 'question'
+        continue
+      endif
+      # A space where a block or line ends, so two paragraphs don't run together without tags.
+      # &amp; is decoded last: "&amp;lt;" must become "&lt;", not "<".
+      assign answer = block.settings.answer | replace: '</p>', '</p> ' | replace: '</li>', '</li> ' | replace: '<br', ' <br'
+      assign answer = answer | strip_html | replace: '&nbsp;', ' ' | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '&quot;', '"' | replace: '&#39;', "'" | replace: '&amp;', '&' | strip_newlines | strip
+      assign question = block.settings.question | strip
+      if question == blank or answer == blank
+        continue
+      endif
+    -%}
+    {%- if any -%},{%- endif -%}
+    {%- assign any = true -%}
+    {"@type":"Question","name":{{ question | json }},"acceptedAnswer":{"@type":"Answer","text":{{ answer | json }}}}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if any -%}
+  <script type="application/ld+json" data-sp-faq-jsonld>
+    {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{{ entities }}]}
+  </script>
+  <script>
+    ((s) => document.querySelector('[data-sp-faq-jsonld]') !== s && s.remove())(
+      document.currentScript.previousElementSibling,
+    );
+  </script>
+{%- endif -%}

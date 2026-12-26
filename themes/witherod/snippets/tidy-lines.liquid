@@ -1,0 +1,28 @@
+{%- doc -%}
+  Escaped heading text whose lines never end on a small word ("and", "the", "in", "We";
+  "West" too, so "West Asheville" stays whole): each
+  one is tied to the word after it with a no-break space. For large type, where it shows.
+
+  @param {string} text - Plain text
+{%- enddoc -%}
+{%- liquid
+  assign small = 'a,an,and,by,for,from,in,of,or,the,to,we,west,with' | split: ','
+  assign words = text | strip | split: ' '
+  for word in words
+    assign plain = word | downcase
+    # "Forty mugs in, eleven out.": a small word before a comma belongs to the word before it.
+    assign next = words[forloop.index] | downcase
+    assign next_word = next | remove: ','
+    echo word | escape
+    if forloop.last
+      break
+    endif
+    if small contains plain
+      echo '&nbsp;'
+    elsif next contains ',' and small contains next_word
+      echo '&nbsp;'
+    else
+      echo ' '
+    endif
+  endfor
+-%}

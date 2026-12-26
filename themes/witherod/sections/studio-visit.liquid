@@ -1,0 +1,99 @@
+{% comment %}
+  Studio page, visiting (DESIGN.md 8): hours, place, parking and a static map. The map is a
+  committed OpenStreetMap image export of the West Asheville neighbourhood (no pin on a
+  house, no map script, no key), tinted toward the palette with a --paper overlay at 20%.
+  Without a map file the address stands on its own beside the hours, with no empty frame.
+{% endcomment %}
+{%- capture address -%}
+  <p class="text-md">{{ settings.studio_location | escape }}</p>
+  <p>{{ settings.studio_parking | escape }}</p>
+  <p class="text-sm text-soft">{{ settings.studio_hours_note | escape }}</p>
+{%- endcapture -%}
+<section class="studio-visit section page-width" aria-labelledby="Visit-{{ section.id }}">
+  <div class="studio-visit__text">
+    <h2 id="Visit-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+    {% render 'studio-hours' %}
+    {%- if section.settings.map_asset != blank -%}
+      {{ address }}
+    {%- endif -%}
+  </div>
+  {%- if section.settings.map_asset != blank -%}
+    <figure class="studio-visit__map">
+      <div class="studio-visit__map-frame photo" style="aspect-ratio: 3 / 2;">
+        <img
+          class="photo__img"
+          src="{{ section.settings.map_asset | asset_url }}"
+          width="1200"
+          height="800"
+          loading="lazy"
+          alt="{{ section.settings.map_alt | escape }}"
+        >
+      </div>
+      <figcaption class="text-xs text-soft">{{ 'studio.map_credit' | t }}</figcaption>
+    </figure>
+  {%- else -%}
+    <div class="studio-visit__address">{{ address }}</div>
+  {%- endif -%}
+</section>
+
+{% stylesheet %}
+  .studio-visit {
+    display: grid;
+    gap: var(--space-6);
+  }
+  .studio-visit__text {
+    display: grid;
+    align-content: start;
+    gap: var(--space-4);
+  }
+  .studio-visit__address {
+    display: grid;
+    align-content: start;
+    gap: var(--space-3);
+    max-width: 30rem;
+  }
+  .studio-visit__map {
+    display: grid;
+    gap: var(--space-2);
+  }
+  .studio-visit__map-frame::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--paper);
+    opacity: 0.2;
+    pointer-events: none;
+  }
+  @media (min-width: 64em) {
+    .studio-visit {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      column-gap: var(--space-8);
+    }
+    /* Level with the first row of hours, under the heading. */
+    .studio-visit__address {
+      padding-top: calc(var(--text-lg) * var(--leading-heading) + var(--space-5));
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.studio_visit.name",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "t:sections.studio_visit.heading", "default": "Visit the shed" },
+    {
+      "type": "text",
+      "id": "map_asset",
+      "label": "t:sections.studio_visit.map_asset",
+      "info": "t:sections.studio_visit.map_asset_info"
+    },
+    {
+      "type": "text",
+      "id": "map_alt",
+      "label": "t:sections.studio_visit.map_alt",
+      "default": "Street map of the West Asheville neighbourhood."
+    }
+  ],
+  "presets": [{ "name": "t:sections.studio_visit.name" }]
+}
+{% endschema %}

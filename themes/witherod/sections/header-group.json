@@ -1,0 +1,37 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "header",
+  "name": "t:general.header",
+  "sections": {
+    "announcement": {
+      "type": "sp-announcement-countdown",
+      "settings": {
+        "message": "Kiln opening {date}, {time} Eastern. New glazes go online then.",
+        "link": "shopify://collections/all",
+        "time_zone": "America/New_York",
+        "countdown_format": "dhm",
+        "deadline_label": "Opens",
+        "after_deadline": "message",
+        "expired_message": "The kiln is open. New glazes go online this week.",
+        "color_scheme": "scheme-2",
+        "dates_setting": "kiln_openings"
+      }
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "menu": "main-menu",
+        "show_next_kiln": true
+      }
+    }
+  },
+  "order": ["announcement", "header"]
+}

@@ -1,0 +1,98 @@
+{% comment %}
+  Styleguide part 3: the type scale with real copy from DEMO_DATA.md, a 66ch body paragraph,
+  tabular prices, and Fraunces SOFT 100 (used) next to SOFT 0 (not used).
+{% endcomment %}
+<section class="sg sg--roomy page-width" id="sg-type" aria-labelledby="sg-type-title">
+  <div class="sg__head">
+    <span class="sg__number">03</span>
+    <h2 id="sg-type-title">Type</h2>
+    <p class="sg__note">
+      Fraunces for display, soft and light, never heavy or all caps. Instrument Sans for text. Sizes in px, mobile then
+      desktop.
+    </p>
+  </div>
+
+  <div class="sg-type">
+    <div class="sg-type__row">
+      <span class="sg-type__label"><code>--text-3xl</code> · 48 / 88 · Fraunces 300 italic · one use</span>
+      <p class="sg-type__sample sg-sample-3xl">Forty mugs in, eleven out.</p>
+    </div>
+    <div class="sg-type__row">
+      <span class="sg-type__label"><code>--text-2xl</code> · 38 / 60 · Fraunces 300</span>
+      <p class="sg-type__sample sg-sample-2xl">
+        Mugs, bowls and planters, thrown and glazed by two people in West Asheville.
+      </p>
+    </div>
+    <div class="sg-type__row">
+      <span class="sg-type__label"><code>--text-xl</code> · 30 / 40 · Fraunces 400</span>
+      <p class="sg-type__sample sg-sample-xl">The shed in West Asheville</p>
+    </div>
+    <div class="sg-type__row">
+      <span class="sg-type__label"><code>--text-lg</code> · 24 / 28 · Fraunces 400</span>
+      <p class="sg-type__sample sg-sample-lg">Seven glazes, all fired to cone 6</p>
+    </div>
+    <div class="sg-type__row">
+      <span class="sg-type__label"><code>--text-md</code> · 19 / 21 · Instrument 500</span>
+      <p class="sg-type__sample sg-sample-md">Holds a full 12 oz pour-over with room for milk.</p>
+    </div>
+    <div class="sg-type__row">
+      <span class="sg-type__label"><code>--text-base</code> · 17 · Instrument 400 · 1.55</span>
+      <p class="sg-type__sample prose">
+        Our most-made mug. Holds a full 12 oz pour-over with room for milk. The handle fits three fingers, and the foot
+        is left unglazed so you can see the clay. Dishwasher and microwave safe.
+      </p>
+    </div>
+    <div class="sg-type__row">
+      <span class="sg-type__label"><code>--text-sm</code> · 15 · Instrument 400</span>
+      <p class="sg-type__sample sg-sample-sm">
+        Capacity is filled to the brim. Handmade: each piece varies by up to 5%.
+      </p>
+    </div>
+    <div class="sg-type__row">
+      <span class="sg-type__label"><code>--text-xs</code> · 13 · Instrument 500 · +0.06em, test tiles only</span>
+      <p class="sg-type__sample sg-sample-xs">Rutile Blue · cone 6</p>
+    </div>
+  </div>
+
+  <h3 class="sg__sub">Body at 66 characters</h3>
+  <p class="prose">
+    June and Teo met in 2017 at a community clay studio in Asheville, both on the Tuesday night wheel. June kept
+    throwing mugs. Teo kept testing glazes on the backs of June's failures. In 2019 they bought a used electric kiln and
+    fired it in June's garage. The first batch was forty mugs. Eleven survived.
+  </p>
+
+  <h3 class="sg__sub">Tabular figures</h3>
+  <dl class="sg-prices">
+    <dt>Everyday Mug</dt>
+    <dd>{{ 3800 | money }}</dd>
+    <dt>Bud Vase, Short</dt>
+    <dd>{{ 2800 | money }}</dd>
+    <dt>Wide Serving Bowl</dt>
+    <dd>{{ 12000 | money }}</dd>
+    <dt>Subtotal, two mugs and a vase</dt>
+    <dd>{{ 10400 | money }}</dd>
+    <dt>You save (est.)</dt>
+    <dd>{{ 1560 | money }}</dd>
+    <dt>Total (est.)</dt>
+    <dd>{{ 8840 | money }}</dd>
+  </dl>
+
+  <h3 class="sg__sub">Fraunces SOFT 100 (used) and SOFT 0 (not used)</h3>
+  <div class="sg-soft">
+    <figure>
+      <p>Speckled Oat</p>
+      <figcaption class="sg__note">SOFT 100: rounded, clay-soft terminals</figcaption>
+    </figure>
+    <figure>
+      <p class="is-soft-0">Speckled Oat</p>
+      <figcaption class="sg__note">SOFT 0: sharp terminals, for comparison only</figcaption>
+    </figure>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.styleguide.type",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,95 @@
+{%- doc -%}
+  Product card: 4:5 image (second image crossfades on hover), title, price, short meta line.
+  Pass a product, or the parts (title, price, url) when showing a card without store data,
+  as the styleguide does. Sold-out cards dim the image and show the "Sold out" tag.
+
+  @param {object} [product] - A product object
+  @param {string} [title] - Title when no product is given
+  @param {number} [price] - Price in cents when no product is given
+  @param {string} [url] - Link when no product is given
+  @param {string} [meta] - Line under the price, e.g. "4 glazes · 12 oz (355 ml)"
+  @param {boolean} [sold_out] - Force the sold-out state
+  @param {boolean} [loading] - Render the loading skeleton instead
+  @param {string} [badge] - "next_kiln" or "seconds"
+  @param {string} [heading_tag] - h3 (default) or h2
+{%- enddoc -%}
+{%- liquid
+  assign tag = heading_tag | default: 'h3'
+  if product
+    assign card_title = product.title
+    assign card_price = product.price_min
+    assign card_url = product.url
+    assign is_sold_out = false
+    unless product.available
+      assign is_sold_out = true
+    endunless
+    if product.price_varies
+      assign from = true
+    endif
+  else
+    assign card_title = title
+    assign card_price = price
+    assign card_url = url | default: routes.all_products_collection_url
+    assign is_sold_out = sold_out
+  endif
+-%}
+{%- if loading -%}
+  <div class="product-card product-card--loading" aria-hidden="true">
+    <div class="product-card__media"></div>
+    <span class="skeleton-line" style="width: 70%;"></span>
+    <span class="skeleton-line" style="width: 30%;"></span>
+  </div>
+{%- else -%}
+  <div class="product-card{% if is_sold_out %} product-card--sold-out{% endif %}">
+    <div class="product-card__media">
+      {%- if product.featured_media -%}
+        {{
+          product.featured_media
+          | image_url: width: 900
+          | image_tag:
+            widths: '300, 450, 600, 900',
+            sizes: '(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw',
+            loading: 'lazy',
+            alt: product.featured_media.alt
+        }}
+        {%- if product.media[1] -%}
+          {{
+            product.media[1]
+            | image_url: width: 900
+            | image_tag:
+              widths: '300, 450, 600, 900',
+              sizes: '(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw',
+              loading: 'lazy',
+              alt: ''
+          }}
+        {%- endif -%}
+      {%- else -%}
+        {%- comment -%} No product photo yet: a plain oat block (DESIGN.md 7), not Shopify's stock drawing. {%- endcomment -%}
+      {%- endif -%}
+      {%- if is_sold_out -%}
+        {% render 'badge', type: 'sold_out', class: 'product-card__badge' %}
+      {%- elsif badge != blank -%}
+        {% render 'badge', type: badge, class: 'product-card__badge' %}
+      {%- endif -%}
+    </div>
+    {%- liquid
+      # Three words or more: tie the last two, so no line holds one word alone. The join uses a
+      # literal no-break space (U+00A0): the filters would escape an &nbsp; into visible text.
+      assign words = card_title | split: ' '
+      assign shown_title = card_title
+      if words.size > 2
+        assign last_two = words | slice: -2, 2
+        assign plain = last_two | join: ' '
+        assign tied = last_two | join: ' '
+        assign shown_title = card_title | replace_last: plain, tied
+      endif
+    -%}
+    <{{ tag }} class="product-card__title">
+      <a class="product-card__link" href="{{ card_url }}">{{ shown_title | escape }}</a>
+    </{{ tag }}>
+    {% render 'price', price: card_price, from: from %}
+    {%- if meta != blank -%}
+      <p class="product-card__meta">{{ meta | escape_once }}</p>
+    {%- endif -%}
+  </div>
+{%- endif -%}

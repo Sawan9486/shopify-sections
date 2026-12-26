@@ -1,0 +1,57 @@
+{% comment %}
+  Styleguide part 1: title, version, date and contents. Also loads styleguide.css for the page.
+{% endcomment %}
+{{ 'styleguide.css' | asset_url | stylesheet_tag }}
+
+<div class="sg-intro page-width">
+  <div class="prose">
+    <h1 class="h-2xl">Witherod Kiln: styleguide</h1>
+    <p class="text-md">Sections inherit the theme; this page shows them in the Witherod theme.</p>
+  </div>
+  <dl class="sg-intro__meta">
+    <dt>Version</dt>
+    <dd>{{ section.settings.version | escape }}</dd>
+    <dt>Updated</dt>
+    <dd>{{ section.settings.date | escape }}</dd>
+    <dt>Fonts</dt>
+    <dd>Fraunces, Instrument Sans</dd>
+    <dt>Icons</dt>
+    <dd>Lucide, stroke 1.5</dd>
+  </dl>
+</div>
+
+<nav class="page-width" aria-label="Styleguide parts">
+  <ol class="sg-toc">
+    <li><a class="link-nav" href="#sg-colour">Colour</a></li>
+    <li><a class="link-nav" href="#sg-type">Type</a></li>
+    <li><a class="link-nav" href="#sg-space">Spacing</a></li>
+    <li><a class="link-nav" href="#sg-buttons">Buttons and links</a></li>
+    <li><a class="link-nav" href="#sg-inputs">Inputs</a></li>
+    <li><a class="link-nav" href="#sg-swatches">Swatches</a></li>
+    <li><a class="link-nav" href="#sg-cards">Product card</a></li>
+    <li><a class="link-nav" href="#sg-components">Tags, table, dialog</a></li>
+    <li><a class="link-nav" href="#sg-pack">The six sections</a></li>
+    <li><a class="link-nav" href="#sg-icons">Icons</a></li>
+    <li><a class="link-nav" href="#sg-states">Empty states</a></li>
+  </ol>
+</nav>
+
+{% schema %}
+{
+  "name": "t:sections.styleguide.header",
+  "settings": [
+    {
+      "type": "text",
+      "id": "version",
+      "label": "t:sections.styleguide.version",
+      "default": "0.1"
+    },
+    {
+      "type": "text",
+      "id": "date",
+      "label": "t:sections.styleguide.date",
+      "default": "17 Dec 2026"
+    }
+  ]
+}
+{% endschema %}

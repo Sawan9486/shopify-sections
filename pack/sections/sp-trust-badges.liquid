@@ -1,0 +1,206 @@
+{% comment %}
+  Trust badges: up to six short promises, each with an icon, a heading and a line of
+  text. No JavaScript. Colours, fonts and radius come from the theme: the wrapper uses the
+  theme's color_scheme class, headings use its .h4 class where it has one.
+  Needs: snippets/sp-icon.liquid, assets/sp-trust-badges.css.
+{% endcomment %}
+{{ 'sp-trust-badges.css' | asset_url | stylesheet_tag }}
+
+{%- if section.blocks.size > 0 -%}
+  <div
+    class="sp-trust-badges sp-trust-badges--{{ section.settings.layout }} sp-trust-badges--{{ section.settings.alignment }} color-{{ section.settings.color_scheme }} gradient"
+    style="--sp-columns: {{ section.settings.columns_desktop }}; --sp-count: {{ section.blocks.size }}; --sp-icon-size: {{ section.settings.icon_size | divided_by: 100.0 }}em; --sp-padding-top: {{ section.settings.padding_top }}px; --sp-padding-bottom: {{ section.settings.padding_bottom }}px;"
+  >
+    <div class="sp-trust-badges__inner page-width">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="sp-trust-badges__title h2">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      {%- comment -%}
+        The row scrolls sideways on small screens, so it takes keyboard focus there. role="list"
+        keeps list semantics in Safari, which drops them with list-style: none.
+      {%- endcomment -%}
+      <ul
+        class="sp-trust-badges__list"
+        role="list"
+        {% if section.settings.layout == 'row' %}
+          tabindex="0"
+          aria-label="{{ section.settings.heading | default: 'section_pack.trust_badges.label' | t | escape }}"
+        {% endif %}
+      >
+        {%- for block in section.blocks -%}
+          <li class="sp-trust-badges__item" {{ block.shopify_attributes }}>
+            {%- if block.settings.custom_icon != blank -%}
+              <span class="sp-trust-badges__icon" aria-hidden="true">
+                {{-
+                  block.settings.custom_icon
+                  | image_url: width: 96
+                  | image_tag: alt: '', loading: 'lazy', class: 'sp-trust-badges__image'
+                -}}
+              </span>
+            {%- elsif block.settings.icon != 'none' -%}
+              <span class="sp-trust-badges__icon">{% render 'sp-icon', name: block.settings.icon %}</span>
+            {%- endif -%}
+            <div class="sp-trust-badges__content">
+              {%- if block.settings.heading != blank -%}
+                <p class="sp-trust-badges__heading h4">
+                  {%- if block.settings.link != blank -%}
+                    <a class="sp-trust-badges__link" href="{{ block.settings.link }}">
+                      {{- block.settings.heading | escape -}}
+                    </a>
+                  {%- else -%}
+                    {{- block.settings.heading | escape -}}
+                  {%- endif -%}
+                </p>
+              {%- endif -%}
+              {%- if block.settings.text != blank -%}
+                <div class="sp-trust-badges__text inline-richtext">{{ block.settings.text }}</div>
+              {%- endif -%}
+            </div>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.sp_trust_badges.name",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": { "groups": ["header"] },
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "t:sections.sp_trust_badges.settings.heading.label" },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:sections.sp_trust_badges.settings.layout.label",
+      "options": [
+        { "value": "row", "label": "t:sections.sp_trust_badges.settings.layout.row" },
+        { "value": "grid", "label": "t:sections.sp_trust_badges.settings.layout.grid" }
+      ],
+      "default": "row"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "t:sections.sp_trust_badges.settings.columns_desktop.label",
+      "info": "t:sections.sp_trust_badges.settings.columns_desktop.info",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "icon_size",
+      "label": "t:sections.sp_trust_badges.settings.icon_size.label",
+      "info": "t:sections.sp_trust_badges.settings.icon_size.info",
+      "min": 100,
+      "max": 200,
+      "step": 25,
+      "unit": "%",
+      "default": 125
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "t:sections.sp_trust_badges.settings.alignment.label",
+      "options": [
+        { "value": "left", "label": "t:sections.sp_trust_badges.settings.alignment.left" },
+        { "value": "center", "label": "t:sections.sp_trust_badges.settings.alignment.center" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.sp_all.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:sections.sp_all.padding_top",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:sections.sp_all.padding_bottom",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    }
+  ],
+  "blocks": [
+    {
+      "type": "badge",
+      "name": "t:sections.sp_trust_badges.blocks.badge.name",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "t:sections.sp_trust_badges.blocks.badge.icon.label",
+          "options": [
+            { "value": "none", "label": "t:sections.sp_trust_badges.blocks.badge.icon.none" },
+            { "value": "truck", "label": "t:sections.sp_trust_badges.blocks.badge.icon.truck" },
+            { "value": "package-check", "label": "t:sections.sp_trust_badges.blocks.badge.icon.package_check" },
+            { "value": "shield-check", "label": "t:sections.sp_trust_badges.blocks.badge.icon.shield_check" },
+            { "value": "hand", "label": "t:sections.sp_trust_badges.blocks.badge.icon.hand" },
+            { "value": "flame", "label": "t:sections.sp_trust_badges.blocks.badge.icon.flame" },
+            { "value": "leaf", "label": "t:sections.sp_trust_badges.blocks.badge.icon.leaf" },
+            { "value": "recycle", "label": "t:sections.sp_trust_badges.blocks.badge.icon.recycle" },
+            { "value": "refresh-ccw", "label": "t:sections.sp_trust_badges.blocks.badge.icon.refresh_ccw" },
+            { "value": "ruler", "label": "t:sections.sp_trust_badges.blocks.badge.icon.ruler" },
+            { "value": "clock", "label": "t:sections.sp_trust_badges.blocks.badge.icon.clock" },
+            { "value": "map-pin", "label": "t:sections.sp_trust_badges.blocks.badge.icon.map_pin" },
+            { "value": "gift", "label": "t:sections.sp_trust_badges.blocks.badge.icon.gift" },
+            { "value": "heart-handshake", "label": "t:sections.sp_trust_badges.blocks.badge.icon.heart_handshake" },
+            { "value": "droplets", "label": "t:sections.sp_trust_badges.blocks.badge.icon.droplets" },
+            { "value": "microwave", "label": "t:sections.sp_trust_badges.blocks.badge.icon.microwave" },
+            { "value": "sprout", "label": "t:sections.sp_trust_badges.blocks.badge.icon.sprout" }
+          ],
+          "default": "truck"
+        },
+        {
+          "type": "image_picker",
+          "id": "custom_icon",
+          "label": "t:sections.sp_trust_badges.blocks.badge.custom_icon.label",
+          "info": "t:sections.sp_trust_badges.blocks.badge.custom_icon.info"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:sections.sp_trust_badges.blocks.badge.heading.label",
+          "default": "Free shipping over $100"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "text",
+          "label": "t:sections.sp_trust_badges.blocks.badge.text.label"
+        },
+        { "type": "url", "id": "link", "label": "t:sections.sp_trust_badges.blocks.badge.link.label" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.sp_trust_badges.name",
+      "blocks": [
+        { "type": "badge", "settings": { "icon": "truck", "heading": "Free shipping over $100" } },
+        { "type": "badge", "settings": { "icon": "refresh-ccw", "heading": "30-day returns" } },
+        { "type": "badge", "settings": { "icon": "shield-check", "heading": "Secure checkout" } },
+        { "type": "badge", "settings": { "icon": "hand", "heading": "Made to last" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

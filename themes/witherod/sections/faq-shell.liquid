@@ -1,0 +1,108 @@
+{% comment %}
+  FAQ page shell (DESIGN.md 8): two columns on desktop. Left 4 columns: category links;
+  right 8 columns: the intro, then the FAQ section (sp-faq) grouped by category.
+  On mobile the categories become a horizontal scroller. The links point at the anchors that
+  sp-faq gives its group titles (#faq-<category>).
+{% endcomment %}
+<div class="faq-shell page-width">
+  <nav class="faq-shell__nav" aria-label="{{ 'faq.categories' | t }}">
+    <ul class="faq-shell__list" role="list">
+      {%- for block in section.blocks -%}
+        <li {{ block.shopify_attributes }}>
+          <a class="link-nav" href="#faq-{{ block.settings.title | handleize }}">{{ block.settings.title | escape }}</a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </nav>
+  <div class="faq-shell__main">
+    <h1>{{ section.settings.heading | escape }}</h1>
+    <p class="prose">{{ section.settings.intro | escape }}</p>
+  </div>
+</div>
+
+{% stylesheet %}
+  .faq-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+    padding-top: var(--space-7);
+  }
+  .faq-shell__list {
+    display: flex;
+    gap: var(--space-2) var(--space-5);
+    padding: 0 0 var(--space-2);
+    margin: 0;
+    list-style: none;
+    overflow-x: auto;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--line);
+  }
+  .faq-shell__main {
+    display: grid;
+    gap: var(--space-4);
+  }
+  /* The accordion is a section of its own, so the page's <main> carries the two columns. */
+  @media (min-width: 64em) {
+    main:has(.faq-shell) {
+      display: grid;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      grid-template-rows: auto 1fr;
+      column-gap: var(--gutter);
+      width: min(100% - 2 * var(--page-margin), var(--page-max));
+      margin-inline: auto;
+    }
+    main:has(.faq-shell) > .shopify-section:has(.faq-shell),
+    .faq-shell {
+      display: contents;
+    }
+    main:has(.faq-shell) > * {
+      grid-column: 2;
+    }
+    .faq-shell__nav {
+      position: sticky;
+      top: calc(4rem + var(--space-5));
+      grid-column: 1;
+      grid-row: 1 / span 2;
+      align-self: start;
+      margin-top: var(--space-7);
+    }
+    .faq-shell__main {
+      grid-column: 2;
+      margin-top: var(--space-7);
+    }
+    main:has(.faq-shell) .sp-faq-section .page-width {
+      width: 100%;
+    }
+    .faq-shell__list {
+      display: grid;
+      border-bottom: 0;
+      border-top: 1px solid var(--line);
+    }
+    .faq-shell__list > li {
+      border-bottom: 1px solid var(--line);
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.faq_shell.name",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "t:sections.faq_shell.heading", "default": "Questions" },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "t:sections.faq_shell.intro",
+      "default": "If your question isn't here, email hello@witherodkiln.example.com. We answer within two working days."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "t:sections.faq_shell.category",
+      "settings": [{ "type": "text", "id": "title", "label": "t:sections.faq_shell.category", "default": "Care" }]
+    }
+  ],
+  "presets": [{ "name": "t:sections.faq_shell.name" }]
+}
+{% endschema %}

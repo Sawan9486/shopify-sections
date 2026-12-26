@@ -1,0 +1,17 @@
+node_modules/
+pnpm-lock.yaml
+themes/dawn/
+# Synced copies of pack/ files
+themes/*/sections/sp-*
+themes/*/snippets/sp-*
+themes/*/assets/sp-*
+# Theme data written by the theme editor
+themes/*/config/settings_data.json
+# Written by hand; keep their tables as authored
+docs/
+test-results/
+playwright-report/
+# Binary-ish or generated
+*.woff2
+# Skeleton upstream docs, kept as shipped
+themes/witherod/*.md

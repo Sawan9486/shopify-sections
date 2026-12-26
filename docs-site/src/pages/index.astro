@@ -1,0 +1,56 @@
+---
+import Docs from '../layouts/Docs.astro';
+import { kb, link, scriptSize, sections } from '../lib/site.js';
+---
+
+<Docs
+  title="Shopify section pack"
+  description="Six sections for Online Store 2.0 themes: sticky add to cart, size guide, bundle builder, trust badges, FAQ and countdown bar. Liquid and small vanilla JavaScript, MIT licence."
+  wide
+>
+  <h1>Six sections for Online Store 2.0 themes</h1>
+  <p class="lead">
+    Liquid and small vanilla JS components. Tested on Dawn and a custom theme. MIT licence.
+  </p>
+  <table class="overview" role="table" aria-label="The six sections">
+    <thead role="rowgroup">
+      <tr role="row">
+        <th role="columnheader" scope="col">Section</th>
+        <th role="columnheader" scope="col">What it does</th>
+        <th role="columnheader" scope="col">Goes on</th>
+        <th role="columnheader" scope="col" class="num">Script, gzipped</th>
+      </tr>
+    </thead>
+    <tbody role="rowgroup">
+      {
+        sections.map((s) => (
+          <tr role="row">
+            <th role="rowheader" scope="row"><a href={s.href}>{s.title}</a></th>
+            <td role="cell">{s.summary}</td>
+            <td role="cell" data-label="Goes on">{s.template}</td>
+            <td role="cell" class="num" data-label="Script, gzipped">{kb(scriptSize(s.section))}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  <p>
+    Each script loads only on pages that use its section. The FAQ needs one only for its "Expand all" button.
+  </p>
+  <img
+    class="strip"
+    src={link('/media/docs-strip.jpg')}
+    width="1600"
+    height="300"
+    alt="Wooden studio shelves full of unglazed pots, bowls and mugs."
+  />
+  <h2>Why a pack and not an app</h2>
+  <p>
+    These sections are theme files. There is nothing to subscribe to and nothing that loads on pages that don't use it.
+    They take their fonts, colours, buttons and corners from your theme, and every text is a setting or a translation
+    key.
+  </p>
+  <p>
+    Start with <a href={link('/install/')}>Install</a>, or <a href={link('/demo/')}>see it working</a> in a demo shop.
+  </p>
+</Docs>

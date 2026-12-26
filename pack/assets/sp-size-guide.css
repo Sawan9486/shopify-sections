@@ -1,0 +1,311 @@
+/* Size guide (sp-size-guide.liquid). Everything sits in @layer sp, so any theme rule wins.
+   A theme can tune it without editing this file: --sp-line, --sp-size-guide-head. */
+@layer sp {
+  .sp-size-guide {
+    --sp-rule: 1px solid var(--sp-line, color-mix(in srgb, currentColor 14%, transparent));
+    --sp-surface: rgb(var(--color-background, 255 255 255));
+    display: block;
+  }
+
+  /* Room for the focus ring: the next section may paint right up to this one. */
+  .sp-size-guide__trigger {
+    padding-block: 4px;
+  }
+
+  .sp-size-guide__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    cursor: pointer;
+  }
+
+  .sp-size-guide__link:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .sp-size-guide__icon {
+    flex: none;
+    width: 1.25em;
+    height: 1.25em;
+  }
+
+  .sp-size-guide :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+    box-shadow: none;
+  }
+
+  /* Only the script gives the title focus, so that it is read out. It is not a control: no ring.
+     (Safari counts focus from a script as :focus-visible, also after a tap.)
+     !important: a theme's own :focus-visible rule would win over this layer. */
+  .sp-size-guide__title:focus {
+    outline: none !important;
+    box-shadow: none !important;
+  }
+
+  .sp-size-guide__dialog {
+    width: min(100% - 24px, 640px);
+    max-width: none;
+    max-height: min(100% - 24px, 760px);
+    /* !important: some themes reset every margin to 0, which un-centres a <dialog>. */
+    margin: auto !important;
+    padding: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 0;
+    border-radius: var(--popup-corner-radius, 4px);
+    background: var(--sp-surface);
+    color: rgb(var(--color-foreground, 18 18 18));
+    box-shadow: 0 24px 64px rgb(0 0 0 / 0.2);
+  }
+
+  .sp-size-guide__dialog::backdrop {
+    background: rgb(0 0 0 / 0.5);
+  }
+
+  .sp-size-guide__panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .sp-size-guide__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .sp-size-guide__title {
+    margin: 0;
+    padding-block: 8px;
+    text-wrap: balance;
+  }
+
+  .sp-size-guide__close {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .sp-size-guide__units {
+    display: inline-flex;
+    justify-self: start;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: var(--sp-rule);
+    border-color: color-mix(in srgb, currentColor 55%, transparent);
+    border-radius: var(--inputs-radius, 4px);
+  }
+
+  .sp-size-guide__unit {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-width: 56px;
+    min-height: 44px;
+    padding-inline: 12px;
+    cursor: pointer;
+  }
+
+  .sp-size-guide__radio {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .sp-size-guide__unit:has(:checked) {
+    background: rgb(var(--color-foreground, 18 18 18));
+    color: rgb(var(--color-background, 255 255 255));
+  }
+
+  .sp-size-guide__unit:has(:focus-visible) {
+    outline: 2px solid rgb(var(--color-foreground, 18 18 18));
+    outline-offset: 2px;
+  }
+
+  .sp-size-guide__image {
+    width: 100%;
+    height: auto;
+  }
+
+  /* The table scrolls inside the dialog; the page never scrolls sideways. */
+  .sp-size-guide__frame {
+    position: relative;
+  }
+
+  /* Shade on the side where more columns are hidden (data-more is set by the script). */
+  .sp-size-guide__frame[data-more]::after {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    width: 12px;
+    border-inline-end: 2px solid currentColor;
+    background: color-mix(in srgb, currentColor 14%, transparent);
+    pointer-events: none;
+  }
+
+  .sp-size-guide__scroller {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    border-top: var(--sp-rule);
+  }
+
+  .sp-size-guide__table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.94em;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
+  }
+
+  .sp-size-guide__table th,
+  .sp-size-guide__table td {
+    padding: 12px 8px;
+    border: 0;
+    border-bottom: var(--sp-rule);
+    text-align: start;
+    /* Whole pixels keep the sticky first column's lines level with the rest of the row. */
+    line-height: 22px;
+    vertical-align: top;
+  }
+
+  .sp-size-guide__table th {
+    font-weight: 600;
+  }
+
+  .sp-size-guide__table thead th {
+    background: var(--sp-size-guide-head, transparent);
+    vertical-align: bottom;
+  }
+
+  .sp-size-guide__table .sp-size-guide__number {
+    text-align: end;
+  }
+
+  /* A long heading wraps once or twice instead of a word per line. */
+  .sp-size-guide__long {
+    display: inline-block;
+    min-width: 5em;
+  }
+
+  .sp-size-guide__unit-name {
+    white-space: nowrap;
+  }
+
+  .sp-size-guide__table tr > :first-child {
+    position: sticky;
+    inset-inline-start: 0;
+    min-width: 104px;
+    background: var(--sp-surface);
+  }
+
+  .sp-size-guide__this > * {
+    font-weight: 600;
+  }
+
+  .sp-size-guide__tag {
+    display: block;
+    width: max-content;
+    margin-top: 4px;
+    padding: 0 6px;
+    border: 1px solid currentColor;
+    border-radius: 2px;
+    font-size: max(14px, 0.82em);
+    font-weight: 500;
+    line-height: 18px;
+  }
+
+  .sp-size-guide__notes {
+    font-size: 0.94em;
+  }
+
+  .sp-size-guide__hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Phones: five columns fit from 360 px. Long headings wrap at every word; type stays 14 px. */
+  @media (max-width: 479px) {
+    .sp-size-guide__panel {
+      padding-inline: 12px;
+    }
+
+    .sp-size-guide__table {
+      font-size: max(14px, 0.875em);
+      letter-spacing: 0;
+    }
+
+    .sp-size-guide__table th,
+    .sp-size-guide__table td {
+      padding-inline: 3px;
+      line-height: 20px;
+    }
+
+    .sp-size-guide__long,
+    .sp-size-guide__table tr > :first-child {
+      min-width: 0;
+    }
+
+    .sp-size-guide__tag {
+      padding-inline: 3px;
+    }
+  }
+
+  @media (min-width: 750px) {
+    .sp-size-guide__panel {
+      padding: 24px;
+    }
+
+    .sp-size-guide__table th,
+    .sp-size-guide__table td {
+      padding-inline: 10px;
+    }
+
+    .sp-size-guide__table tbody th {
+      white-space: nowrap;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sp-size-guide__dialog[open] {
+      animation: sp-size-guide-in 180ms ease-out;
+    }
+
+    @keyframes sp-size-guide-in {
+      from {
+        opacity: 0;
+        transform: scale(0.98);
+      }
+    }
+  }
+}

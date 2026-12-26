@@ -1,0 +1,63 @@
+{% comment %}
+  Styleguide part 9: the six pack sections. The live sections follow it in the template; the
+  others stay listed until their phase (DESIGN.md 14 item 9). One-liners from DEMO_DATA.md section 10.
+{% endcomment %}
+<section class="sg page-width" id="sg-pack" aria-labelledby="sg-pack-title">
+  <div class="sg__head">
+    <span class="sg__number">09</span>
+    <h2 id="sg-pack-title">The six sections</h2>
+    <p class="sg__note">
+      The finished ones render live under this list, with this theme's colour schemes, fonts and buttons. The others
+      join them as their phase lands.
+    </p>
+  </div>
+
+  <ol class="sg-pack" role="list">
+    <li>
+      <code>sp-announcement-countdown</code>
+      <span> An announcement bar that counts down to a deadline in the time zone you choose, then hides itself. </span>
+      <span class="text-sm text-soft">Live below</span>
+    </li>
+    <li>
+      <code>sp-trust-badges</code>
+      <span>Two to six short promises with an icon each. No JavaScript.</span>
+      <span class="text-sm text-soft">Live below</span>
+    </li>
+    <li>
+      <code>sp-faq</code>
+      <span>Questions and answers on native details elements, with FAQPage structured data.</span>
+      <span class="text-sm text-soft">Live below</span>
+    </li>
+    <li>
+      <code>sp-size-guide</code>
+      <span>
+        A dialog with a size table from a metaobject, so one table serves many products. Shoppers switch between cm and
+        inches.
+      </span>
+      <span class="text-sm text-soft">Live on product pages</span>
+    </li>
+    <li>
+      <code>sp-sticky-atc</code>
+      <span>
+        A bar at the bottom of product pages that appears after the main Add to cart button scrolls away. Follows the
+        selected variant and sold-out state.
+      </span>
+      <span class="text-sm text-soft">Live on product pages</span>
+    </li>
+    <li>
+      <code>sp-bundle-builder</code>
+      <span>
+        Shoppers pick any N products from a collection and add them in one tap. A native automatic discount does the
+        maths in the cart.
+      </span>
+      <span class="text-sm text-soft">Live on Pick any 3</span>
+    </li>
+  </ol>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.styleguide.pack",
+  "settings": []
+}
+{% endschema %}

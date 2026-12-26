@@ -1,0 +1,118 @@
+{% comment %}
+  Styleguide part 5: every button variant in every state, forced with classes
+  (.is-hover, .is-focus, .is-pressed, .is-loading), then links.
+{% endcomment %}
+{%- capture states -%}default,is-hover,is-focus,is-pressed,disabled,is-loading{%- endcapture -%}
+{%- assign states = states | split: ',' -%}
+
+<section class="sg page-width" id="sg-buttons" aria-labelledby="sg-buttons-title">
+  <div class="sg__head">
+    <span class="sg__number">05</span>
+    <h2 id="sg-buttons-title">Buttons and links</h2>
+    <p class="sg__note">
+      States are forced with classes so they show side by side. All buttons are at least 44px tall. Pressed is a 1px
+      inset, never a scale.
+    </p>
+  </div>
+
+  <div class="sg-matrix">
+    {%- for variant in (1..3) -%}
+      {%- case variant -%}
+        {%- when 1 -%}
+          {%- assign v_class = '' -%}
+          {%- assign v_name = 'Primary' -%}
+          {%- assign v_label = 'Add to cart' -%}
+        {%- when 2 -%}
+          {%- assign v_class = 'button--secondary' -%}
+          {%- assign v_name = 'Secondary' -%}
+          {%- assign v_label = "Shop what's in stock" -%}
+        {%- else -%}
+          {%- assign v_class = 'button--text' -%}
+          {%- assign v_name = 'Text button' -%}
+          {%- assign v_label = 'Size guide' -%}
+      {%- endcase -%}
+      <div class="sg-matrix__row">
+        <span class="sg-matrix__label">{{ v_name }}</span>
+        <div class="sg-cluster">
+          {%- for state in states -%}
+            <div class="sg-state">
+              <span class="sg-state__name">{{ state | remove: 'is-' }}</span>
+              <button
+                type="button"
+                class="button {{ v_class }}{% if state contains 'is-' %} {{ state }}{% endif %}"
+                {% if state == 'disabled' %}
+                  disabled
+                {% endif %}
+                {% if state == 'is-loading' %}
+                  aria-disabled="true"
+                {% endif %}
+                tabindex="-1"
+              >
+                {%- if variant == 3 -%}
+                  {%- render 'icon', name: 'ruler' -%}
+                {%- endif -%}
+                <span class="button__label">{{ v_label }}</span>
+                {%- if state == 'is-loading' -%}
+                  <span class="button__loading">{{ 'general.loading' | t }}</span>
+                {%- endif -%}
+              </button>
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endfor -%}
+
+    <div class="sg-matrix__row">
+      <span class="sg-matrix__label">Live, for keyboard testing</span>
+      <div class="sg-cluster">
+        <button type="button" class="button">Add to cart</button>
+        <button type="button" class="button button--secondary">Shop what's in stock</button>
+        <button type="button" class="button button--text">
+          {%- render 'icon', name: 'ruler' -%}
+          Size guide
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="sg__sub">Links</h3>
+  <div class="sg-matrix">
+    <p class="prose">
+      Arrives broken? Send a photo within 7 days and we'll send another. Read the
+      <a class="link" href="{{ routes.root_url }}">shipping and returns</a> page for the details.
+    </p>
+    <div class="sg-cluster">
+      <div class="sg-state">
+        <span class="sg-state__name">inline</span>
+        <a class="link" href="{{ routes.root_url }}" tabindex="-1">Studio</a>
+      </div>
+      <div class="sg-state">
+        <span class="sg-state__name">inline hover</span>
+        <a class="link is-hover" href="{{ routes.root_url }}" tabindex="-1">Studio</a>
+      </div>
+      <div class="sg-state">
+        <span class="sg-state__name">inline focus</span>
+        <a class="link is-focus" href="{{ routes.root_url }}" tabindex="-1">Studio</a>
+      </div>
+      <div class="sg-state">
+        <span class="sg-state__name">nav</span>
+        <a class="link-nav" href="{{ routes.root_url }}" tabindex="-1">Pick any 3</a>
+      </div>
+      <div class="sg-state">
+        <span class="sg-state__name">nav hover</span>
+        <a class="link-nav is-hover" href="{{ routes.root_url }}" tabindex="-1">Pick any 3</a>
+      </div>
+      <div class="sg-state">
+        <span class="sg-state__name">nav focus</span>
+        <a class="link-nav is-focus" href="{{ routes.root_url }}" tabindex="-1">Pick any 3</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.styleguide.buttons",
+  "settings": []
+}
+{% endschema %}

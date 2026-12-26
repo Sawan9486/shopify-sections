@@ -1,0 +1,95 @@
+---
+import '../styles/tokens.css';
+import '../styles/docs.css';
+import { REPO, credits, link, sections } from '../lib/site.js';
+
+const { title, description, wide = false } = Astro.props;
+const here = Astro.url.pathname;
+const pages = [
+  ['Overview', link('/')],
+  ['Install', link('/install/')],
+  ['See it working', link('/demo/')],
+];
+const current = (href) => (here === href ? 'page' : undefined);
+const authors = [...new Set(credits.map((c) => c.author))].sort((a, b) => a.localeCompare(b));
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title === 'Shopify section pack' ? title : `${title} · Shopify section pack`}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(here, Astro.site)} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(link('/media/docs-strip.jpg'), Astro.site)} />
+    <link rel="icon" href={link('/favicon.svg')} type="image/svg+xml" />
+    <link rel="preload" href={link('/fonts/instrument-sans.woff2')} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={link('/fonts/fraunces-roman.woff2')} as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="top">
+      <a class="top__name" href={link('/')}>Section pack</a>
+      <span class="top__note">Six sections for Online Store 2.0 themes</span>
+    </header>
+    <div class="frame">
+      <nav class="side" aria-label="Docs">
+        <ul>
+          {pages.map(([name, href]) => <li><a href={href} aria-current={current(href)}>{name}</a></li>)}
+        </ul>
+        <p class="side__label" id="side-sections">Sections</p>
+        <ul aria-labelledby="side-sections">
+          {sections.map((s) => <li><a href={s.href} aria-current={current(s.href)}>{s.title}</a></li>)}
+        </ul>
+        <ul>
+          <li><a href={link('/styleguide/')} aria-current={current(link('/styleguide/'))}>Styleguide</a></li>
+          <li><a href={REPO} rel="noopener">Code on GitHub</a></li>
+        </ul>
+      </nav>
+      <main id="content" class:list={['main', { 'main--wide': wide }]} tabindex="-1">
+        <slot />
+      </main>
+    </div>
+    <footer class="foot">
+      <p>
+        The sections are free to use under the MIT licence. Witherod Kiln, the shop in the screenshots, is fictional: no real orders, products or people.
+      </p>
+      <details>
+        <summary>Photo credits</summary>
+        <p>All photos are from Unsplash, under the Unsplash License. Thank you to {authors.join(', ')}.</p>
+        <ul>
+          {credits.map((c) => <li>{c.use}: <a href={c.source} rel="noopener">{c.author}</a></li>)}
+        </ul>
+      </details>
+    </footer>
+    <script>
+      // The only script on the site: a Copy button on each code block and on the password.
+      document.querySelectorAll('pre, [data-copy]').forEach((el) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'copy';
+        button.textContent = 'Copy';
+        button.addEventListener('click', async () => {
+          const text = el.dataset.copy ?? el.querySelector('code')?.textContent ?? '';
+          try {
+            await navigator.clipboard.writeText(text.trimEnd());
+            button.textContent = 'Copied';
+          } catch {
+            button.textContent = 'Press Ctrl+C';
+            getSelection()?.selectAllChildren(el);
+          }
+          setTimeout(() => (button.textContent = 'Copy'), 2500);
+        });
+        if (el.matches('pre')) {
+          const box = document.createElement('div');
+          box.className = 'code';
+          el.replaceWith(box);
+          box.append(el, button);
+        } else el.after(button);
+      });
+    </script>
+  </body>
+</html>
