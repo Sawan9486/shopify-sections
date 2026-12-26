@@ -14,6 +14,8 @@
     "sync": "node scripts/sync.mjs",
     "dev:witherod": "node scripts/dev.mjs witherod",
     "dev:dawn": "node scripts/dev.mjs dawn",
+    "push:witherod": "node scripts/push.mjs witherod",
+    "push:dawn": "node scripts/push.mjs dawn",
     "check": "node scripts/check.mjs",
     "check:hex": "node scripts/check-hex.mjs",
     "lint": "eslint . && prettier --check . && tsc -p tsconfig.json && node scripts/check-hex.mjs",

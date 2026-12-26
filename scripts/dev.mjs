@@ -2,6 +2,7 @@
 // pnpm dev:<witherod|dawn>: sync pack/ into the theme, keep syncing, and run
 // `shopify theme dev` against that theme's own unpublished theme on the dev store.
 //
+// It refuses to start on the live theme, because it writes into the theme it previews.
 // Each server needs its own theme ID: without --theme the CLI shares one development theme
 // per store, so the two servers would overwrite each other.
 // The storefront password goes through SHOPIFY_FLAG_STORE_PASSWORD, never argv, so it does not
@@ -10,6 +11,7 @@ import { spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { ROOT, STORE, cliEnv, isTheme, loadEnv } from './lib/env.mjs';
+import { refuseLiveTheme } from './lib/theme-guard.mjs';
 import { syncTestPages, watchSync } from './sync.mjs';
 
 /** @type {Record<string, { port: number, idVar: string }>} */
@@ -58,6 +60,7 @@ if (!process.env.SHOPIFY_STOREFRONT_PASSWORD) {
   process.exit(1);
 }
 
+refuseLiveTheme(themeId);
 syncTestPages(themeDir, name);
 const stopSync = watchSync(path.join(ROOT, 'pack'), themeDir, name);
 

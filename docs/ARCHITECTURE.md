@@ -365,7 +365,7 @@ Validation in Liquid: if `columns.size` ≠ `column_units.size`, or rows aren't 
 | `SHOPIFY_STOREFRONT_PASSWORD` | local, CI | Password-protected dev store preview (`shopify theme dev --store-password`) |
 | `SHOPIFY_CLI_THEME_TOKEN` | where nobody can log in | Theme Access password for the CLI |
 | `DAWN_REF` | local, CI | Dawn git tag to fetch, e.g. the latest release at start |
-| `WITHEROD_THEME_ID` | local | Theme ID for `shopify theme push --theme` |
+| `WITHEROD_THEME_ID` | local | Unpublished copy of the demo theme, for `pnpm dev:witherod` and `pnpm push:witherod`. Never the live theme |
 | `DAWN_THEME_ID` | local | Unpublished Dawn copy with the pack |
 | `E2E_BASE_URL_WITHEROD` | local, CI | Default `http://127.0.0.1:9292` |
 | `E2E_BASE_URL_DAWN` | local, CI | Default `http://127.0.0.1:9293` |
@@ -409,7 +409,7 @@ E2E runs against the **local** `shopify theme dev` preview (localhost), which pr
 
 | Target | How |
 | --- | --- |
-| Demo theme | `pnpm sync witherod && shopify theme push --path themes/witherod --theme $WITHEROD_THEME_ID`, then publish it as the dev store's live theme |
+| Demo theme | `pnpm push:witherod` writes to an unpublished copy (`WITHEROD_THEME_ID`) and refuses the live theme. Publishing is done by hand in the admin |
 | Dawn + pack | `pnpm sync dawn && shopify theme push --path themes/dawn --unpublished` named "Dawn + section pack"; share its preview link (`?preview_theme_id=`) in the docs |
 | Docs | `pnpm docs:build` writes static files to `docs-site/dist`, for any static host |
 | Releases | `pnpm package` zips each section (section + snippets + assets + locale fragment) and a full-pack zip; attached to a GitHub Release `v1.0.0` |

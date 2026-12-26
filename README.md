@@ -71,7 +71,10 @@ For previews and browser tests, copy `.env.example` to `.env`, set your store's 
 pnpm dev:witherod      # demo theme with the sections, http://127.0.0.1:9292
 pnpm dev:dawn          # Dawn with the sections, http://127.0.0.1:9293
 pnpm e2e
+pnpm push:witherod     # pushes to that same theme ID; push:dawn does it for Dawn
 ```
+
+Use the IDs of unpublished themes. The preview and the push both write into the theme, so they refuse to touch a live one.
 
 The browser tests expect the demo shop's data: import `store-data/products.csv`, create the metaobject and its entries from `store-data/metaobjects.json`, and add the collections and the discount described in [docs/DEMO_DATA.md](docs/DEMO_DATA.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
